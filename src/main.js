@@ -788,7 +788,7 @@ async function sportVandaagHtml() {
   const nu = Date.now();
   const nogTeGaan = (x) => !x.tijd || new Date(x.start).getTime() + 2 * 3600000 > nu;
   const gewicht = (x) =>
-    x.mijnClub ? 6 : x.soort === 'oranje' || x.land ? (x.land === 'NL' ? 5 : 3) : ['f1', 'motor'].includes(x.soort) ? (/^(Race|Sprint)/.test(x.sessie) ? (x.soort === 'f1' ? 4.5 : 4) : 2) : x.soort === 'voetbal' ? 2 : 1;
+    x.mijnClub ? 6 : x.soort === 'oranje' || x.land ? (isOranje(x.land) ? 5 : 3) : ['f1', 'motor'].includes(x.soort) ? (/^(Race|Sprint)/.test(x.sessie) ? (x.soort === 'f1' ? 4.5 : 4) : 2) : x.soort === 'voetbal' ? 2 : 1;
   const [groot] = [...items].sort((a, b) => nogTeGaan(b) - nogTeGaan(a) || gewicht(b) - gewicht(a) || a.start.localeCompare(b.start));
   // Rust: alleen de belangrijkste groot; de rest staat in Sport.
   const rest = items.length - 1;
@@ -815,8 +815,8 @@ function sportKaart(x, mijn) {
     return `<a class="kijktip sportkaart racekaart livery livery-${veilig(serie)}" href="#/sport">${RACE_TEKENING}<span class="livery-merk" aria-hidden="true">${veilig(RACE_MERK[serie] ?? '')}</span>${tekst(`${x.sub}${x.ronde ? ` · ronde ${x.ronde}` : ''} · ${x.sessie}`, x.race ?? x.naam)}</a>`;
   }
   if (x.soort === 'oranje') {
-    const nl = x.land === 'NL';
-    return `<a class="kijktip sportkaart landkaart-groot${nl ? ' is-oranje' : ''}" href="#/sport"><span class="livery-merk" aria-hidden="true">${veilig(x.land ?? 'NL')}</span>${tekst(`${nl ? 'Oranje' : VOLG_LANDEN[x.land]?.naam ?? ''} · ${x.sub}`, x.naam)}</a>`;
+    const nl = isOranje(x.land);
+    return `<a class="kijktip sportkaart landkaart-groot${nl ? ' is-oranje' : ''}" href="#/sport"><span class="livery-merk" aria-hidden="true">${veilig(x.land === 'NLV' ? 'NL' : x.land ?? 'NL')}</span>${tekst(`${x.land === 'NL' || !x.land ? 'Oranje' : VOLG_LANDEN[x.land]?.naam ?? ''} · ${x.sub}`, x.naam)}</a>`;
   }
   if (SPORT_TEKENING[x.soort]) {
     const [tekening, klasse] = SPORT_TEKENING[x.soort];
@@ -2321,6 +2321,9 @@ function competitieVan(w) {
 }
 
 // De volgende interland van elk land dat je volgt, één keer per dag per land.
+// Oranje: het mannen- en het vrouwenelftal (de Leeuwinnen) krijgen allebei de oranje kaart.
+const isOranje = (land) => land === 'NL' || land === 'NLV';
+
 async function haalInterlandsVanDaag() {
   const lijst = await Promise.all(
     leesVoetbalKeuzes().landen.map(async (land) => {
@@ -2331,7 +2334,7 @@ async function haalInterlandsVanDaag() {
   );
   // Twee van je landen tegen elkaar: één keer.
   // Oranje voorop, dan op datum.
-  return lijst.filter((x, i) => x && lijst.findIndex((y) => y?.id === x.id) === i).sort((a, b) => (b.land === 'NL') - (a.land === 'NL') || a.start.localeCompare(b.start));
+  return lijst.filter((x, i) => x && lijst.findIndex((y) => y?.id === x.id) === i).sort((a, b) => isOranje(b.land) - isOranje(a.land) || a.start.localeCompare(b.start));
 }
 
 // De avonden op NPO 1, 2 en 3 die GitHub dagelijks klaarzet. Null als het (nog) niet bestaat.
@@ -2377,7 +2380,7 @@ async function toonVoetbal(nr, mijn) {
   const keuzes = leesVoetbalKeuzes();
   const oranjeHtml = interlands
     .map(
-      (l) => `<div class="oranje oranjekaart${l.land === 'NL' ? '' : ' landkaart'}">
+      (l) => `<div class="oranje oranjekaart${isOranje(l.land) ? '' : ' landkaart'}">
          <span class="koers-soort">${l.land === 'NL' ? 'Oranje' : veilig(VOLG_LANDEN[l.land].naam)} · volgende interland</span>
          <strong>${veilig(l.thuis)} – ${veilig(l.uit)}</strong>
          <span class="zacht">${veilig(dagNaam(nlDagVan(l), vandaag()))} · ${veilig(aftrap(l.start))} · ${veilig(l.competitie)}</span>
@@ -2448,7 +2451,7 @@ async function toonVoetbal(nr, mijn) {
         : `<p class="leeg">Geen wedstrijden ${voetbalWeek === 'deze' ? 'meer deze week' : 'volgende week'} bij jouw keuzes.</p>`
     }
     <div class="oranje-onder">${oranjeHtml}</div>
-    <p class="bron">Bron: football-data.org en TheSportsDB · bijgewerkt ${veilig(new Date(schema.op).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' }))}</p>`;
+    <p class="bron">Bron: football-data.org, TheSportsDB en ESPN · bijgewerkt ${veilig(new Date(schema.op).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' }))}</p>`;
   document.getElementById('voetbal-week').addEventListener('click', (e) => {
     const knop = e.target.closest('[data-week]');
     if (!knop || knop.dataset.week === voetbalWeek) return;

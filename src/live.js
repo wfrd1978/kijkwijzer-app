@@ -8,6 +8,7 @@ const OLDB = (liga) => ({ bron: 'oldb', liga });
 const ESPN = (liga, reserve = null) => ({ bron: 'espn', liga, reserve });
 export const LIVE_BRON = {
   DED: ESPN('ned.1'),
+  VED: ESPN('ned.w.1'),
   SA: ESPN('ita.1'),
   CL: ESPN('uefa.champions', OLDB('ucl')),
   PL: ESPN('eng.1', OLDB('pl')),

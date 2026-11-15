@@ -217,6 +217,36 @@ for (const [code, liga] of Object.entries(UEFA)) {
   }
 }
 
+// Vrouwen Eredivisie (november 2026): het programma van ESPN, per dag (een hele periode in één keer
+// weigert ESPN). Het scorebord is geen officieel aangeboden dienst (bewuste keuze van de eigenaar,
+// zoals bij de live standen); lukt het niet, dan blijft de vorige versie staan.
+try {
+  const hier = [];
+  for (let d = new Date(van); d <= tot; d = new Date(d.getTime() + 86400000)) {
+    const datum = dag(d).replaceAll('-', '');
+    const antwoord = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/ned.w.1/scoreboard?dates=${datum}`, { signal: AbortSignal.timeout(30000) });
+    if (!antwoord.ok) throw new Error(`ESPN status ${antwoord.status}`);
+    for (const e of (await antwoord.json()).events ?? []) {
+      const c = e.competitions?.[0]?.competitors ?? [];
+      const ploeg = (kant) => {
+        const t = c.find((x) => x.homeAway === kant)?.team ?? {};
+        const naam = nlNaam(String(t.displayName ?? '').replace(/\s+(Women|Vrouwen|W)$/i, ''));
+        return { id: null, naam, vol: t.displayName ?? naam, logo: /^https:\/\//.test(t.logo ?? '') ? t.logo : '' };
+      };
+      const start = new Date(e.date);
+      if (Number.isNaN(start.getTime()) || start < van || start > tot) continue;
+      hier.push({ id: `espn-${e.id}`, competitie: 'VED', start: start.toISOString(), status: e.status?.type?.completed ? 'FINISHED' : 'TIMED', ronde: null, fase: '', thuis: ploeg('home'), uit: ploeg('away') });
+    }
+    await new Promise((klaar) => setTimeout(klaar, 400)); // rustig aan
+  }
+  wedstrijden.push(...hier);
+  console.log(`VED: ${hier.length} wedstrijden (ESPN)`);
+  gelukt += 1;
+} catch (fout) {
+  console.log(`VED: niet gelukt (${fout.message})`);
+  mislukt.push('VED');
+}
+
 if (!gelukt) {
   console.log('Geen enkele competitie opgehaald: voetbal.json niet opnieuw geschreven.');
   await houdVorige('voetbal');

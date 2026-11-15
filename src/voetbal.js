@@ -6,6 +6,8 @@ export const VOETBAL_GECONTROLEERD = 'oktober 2026';
 
 export const COMPETITIES = {
   DED: { naam: 'Eredivisie', kort: 'Eredivisie', zenders: [{ naam: 'ESPN', zeker: true }] },
+  // Vrouwen Eredivisie (november 2026): programma van ESPN, 's nachts opgehaald (scripts/voetbal.mjs). Alle duels bij ESPN.
+  VED: { naam: 'Vrouwen Eredivisie', kort: 'Vrouwen Eredivisie', zenders: [{ naam: 'ESPN', zeker: true }] },
   CL: { naam: 'Champions League', kort: 'CL', zenders: [{ naam: 'Ziggo Sport', zeker: true }], noot: 'Duels van Nederlandse clubs gratis via Ziggo Sport Free' },
   PL: { naam: 'Premier League', kort: 'PL', zenders: [{ naam: 'Viaplay', zeker: false }], noot: 'Gaat mogelijk naar Videoland; één duel per speelronde bij Amazon Prime' },
   BL1: { naam: 'Bundesliga', kort: 'Bundesliga', zenders: [{ naam: 'Viaplay', zeker: false }], noot: 'Gaat mogelijk naar Videoland' },
@@ -27,6 +29,7 @@ export const COMPETITIE_PER_NAAM = { 'Europa League': 'EL', 'Conference League':
 // id: het nummer bij TheSportsDB.
 export const VOLG_LANDEN = {
   NL: { naam: 'Nederland', id: 133905 },
+  NLV: { naam: 'Oranje Leeuwinnen', id: 136818 }, // Nederlands vrouwenelftal (TheSportsDB 'Netherlands Women')
   BE: { naam: 'België', id: 134515 },
   DE: { naam: 'Duitsland', id: 133907 },
   FR: { naam: 'Frankrijk', id: 133913 },
@@ -139,6 +142,8 @@ export function dagNaam(dag, vandaag) {
 // Oranje: Nations League en kwalificatie bij Ziggo Sport, de rest (EK, WK, oefenduels) bij de NOS.
 // Andere landen: alleen EK en WK zijn zeker op tv (NOS); de rest is onbekend.
 export function oranjeZender(competitie, land = 'NL') {
+  // De Oranje Leeuwinnen: kwalificatie, EK en WK bij de NOS.
+  if (land === 'NLV') return [{ naam: 'NOS', zeker: true }];
   if (land !== 'NL') return /^(FIFA World Cup|UEFA European Championships?)$/i.test(competitie ?? '') ? [{ naam: 'NOS', zeker: false }] : [];
   return /nations league|qualif|kwalificatie/i.test(competitie ?? '')
     ? [{ naam: 'Ziggo Sport', zeker: true }]
@@ -177,7 +182,11 @@ export async function haalInterland(land = 'NL', { fetcher = fetch } = {}) {
   if (!antwoord.ok) throw new Error(`TheSportsDB gaf ${antwoord.status}`);
   const e = (await antwoord.json()).events?.[0];
   if (!e?.strTimestamp) return null;
-  const nl = (naam) => LANDEN[naam] ?? naam;
+  // Bij vrouwenelftallen zonder 'Women' ('Netherlands Women' → 'Nederland').
+  const nl = (naam) => {
+    const kaal = String(naam ?? '').replace(/\s+Women$/i, '');
+    return LANDEN[kaal] ?? kaal;
+  };
   return {
     land,
     id: `tsdb-${e.idEvent}`,

@@ -23,6 +23,7 @@ Adres: https://wfrd1978.github.io/kijkwijzer-app/
 | Film- en seriegegevens | TMDB, standaard met de gedeelde sleutel van de eigenaar (GitHub-geheim `TMDB_SLEUTEL`, bij het bouwen meegegeven als `VITE_TMDB_STANDAARD`); wie wil, plakt een eigen sleutel | Beste gratis bron, met Nederlandse streaminginformatie; gebruikers hoeven niets in te stellen |
 | Online zetten | GitHub Pages via GitHub Actions, bij elke push en elke nacht | Gratis; geen server nodig |
 | Voetbalschema | football-data.org, nachtelijks opgehaald door GitHub (`scripts/voetbal.mjs`), sleutel als GitHub-geheim `FOOTBALL_DATA_KEY` | De app mag football-data niet zelf aanroepen |
+| Vrouwen Eredivisie | Het scorebord van ESPN, per dag nachtelijks opgehaald door GitHub (`scripts/voetbal.mjs`) | Geen gratis officiële bron; ESPN wordt al gebruikt voor de live standen |
 | Bekers en Europa League | TheSportsDB, vanuit de app, per club de eerstvolgende wedstrijd | Gratis aanvulling op football-data |
 | Sportnieuws | Koppen uit de RSS-feeds van NOS Sport, elk uur opgehaald door GitHub (`scripts/nieuws.mjs` → `nieuws.json`) | Volgens artikel 7 van de NOS-voorwaarden alleen de kop, letterlijk, met bronvermelding en link |
 | Nations League, EK, WK en interlands | TheSportsDB (gratis sleutel '123'); toernooien 's nachts via `scripts/voetbal.mjs`, de eerstvolgende interland per gekozen land vanuit de app | Gratis en open |

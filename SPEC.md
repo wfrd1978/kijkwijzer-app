@@ -118,6 +118,11 @@ Posters worden 'open' opgehaald (TMDB staat dat toe) en met hun echte grootte be
 - Is er vandaag niets bij jouw sportkeuzes, dan staat er geen melding meer: het blok Sport vandaag verdwijnt en Vanavond op de NPO schuift naar die plek.
 - Onder Vanavond op de NPO een rij van drie posters 'Nieuw op NPO Plus': films en series van het afgelopen halfjaar die bij NPO Plus of NPO Start te zien zijn (JustWatch via TMDB), één keer per dag opgehaald. Wat al op je lijst staat valt weg; nieuws, praatprogramma's, soaps en kinderseries tellen niet mee. TMDB kent vooral drama, films en documentaireseries; 'nieuw' is benaderd met de verschijningsdatum.
 
+## Vrouwenvoetbal (november 2026, alleen in deze app)
+
+- **Vrouwen Eredivisie** bij Hele competities: het programma komt elke nacht van het scorebord van ESPN (per dag opgehaald door `scripts/voetbal.mjs`, competitiecode `VED`); alle duels bij ESPN. Live standen ook via ESPN (`ned.w.1`). Clubs kies je hier niet los: je volgt de hele competitie.
+- **Oranje Leeuwinnen** bij Landen en toernooien (`NLV`, TheSportsDB 'Netherlands Women'): de eerstvolgende interland, met Nederlandse landnamen, op een oranje kaart, bij de NOS (kwalificatie, EK en WK). TheSportsDB zet de interlands soms pas laat in zijn schema.
+
 ## Werklijst
 
 (Nog leeg. Wensen van de eigenaar of van gebruikers komen hier.)

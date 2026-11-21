@@ -123,6 +123,10 @@ Posters worden 'open' opgehaald (TMDB staat dat toe) en met hun echte grootte be
 - **Vrouwen Eredivisie** bij Hele competities: het programma komt elke nacht van het scorebord van ESPN (per dag opgehaald door `scripts/voetbal.mjs`, competitiecode `VED`); alle duels bij ESPN. Live standen ook via ESPN (`ned.w.1`). Clubs kies je hier niet los: je volgt de hele competitie.
 - **Oranje Leeuwinnen** bij Landen en toernooien (`NLV`, TheSportsDB 'Netherlands Women'): de eerstvolgende interland, met Nederlandse landnamen, op een oranje kaart, bij de NOS (kwalificatie, EK en WK). TheSportsDB zet de interlands soms pas laat in zijn schema.
 
+## Laatste F1-uitslag (november 2026, overgenomen uit de eigen app)
+
+Onderaan het tabblad Motorsport een kaart 'Formule 1 · Laatste uitslag': plaats en sessie (race, sprint of kwalificatie, de nieuwste die er is) en de top drie naast elkaar met groot nummer, rondje in de teamkleur, vlaggetje, naam en tijd; de rest van de top tien in te klappen. Bron: Jolpica (gratis; een uitslag verschijnt daar soms pas een paar uur na de sessie). Foto's alleen als vrije foto van Wikipedia/Wikimedia Commons, met maker en licentie in de bronregel; anders de afkorting van de coureur. In Instellingen → Sport → Motorsport zet je 'Uitslagen Formule 1' aan of uit (standaard aan; gaat mee in de backup). De uitleg bij de Formule 1 (live-zender, meer raceklassen kiezen) blijft in deze app staan, voor nieuwe gebruikers.
+
 ## Werklijst
 
 (Nog leeg. Wensen van de eigenaar of van gebruikers komen hier.)

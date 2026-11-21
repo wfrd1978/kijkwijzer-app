@@ -8,6 +8,7 @@ import { kiesFavorieten, combineerTips } from './tips.js';
 import { haalF1, komendeRaces, nlTijd, F1_ZENDERS, ZENDER_GIDS, SPORTZENDERS, leesSportzenders, zetSportzenders } from './sport.js';
 import { WIELRENNEN, VELDRIJDEN, MOUNTAINBIKE, FIETS_DELEN, leesFietsKeuzes, zetFietsKeuzes, komendeKoersen, kanIkKijken, koersDatum } from './wielrennen.js';
 import { SCHAATSEN, schaatsenVolgen } from './schaatsen.js';
+import { haalF1Uitslag, haalCoureurFotos } from './uitslag.js';
 import { TENNIS, DARTEN, GLORY, naarUfc, ANDERE_SPORTEN, volgSport } from './sporten.js';
 import {
   COMPETITIES, COMPETITIE_PER_NAAM, leesVoetbalKeuzes, zetVoetbalKeuzes, mijnWedstrijden, ploegenPerCompetitie,
@@ -1029,6 +1030,8 @@ function nieuwVoorJouHtml(tips) {
 // niets op Vandaag en in Deze week, niets ophalen), en op Vandaag kijktips op die plek.
 const sportOpVandaag = () => onthoud('vandaagSport', 'aan', ['aan', 'uit']) === 'aan';
 const sportnieuwsAan = () => onthoud('sportnieuws', 'aan', ['aan', 'uit']) === 'aan';
+// De laatste F1-uitslag onderaan Motorsport: aan of uit in Instellingen (standaard aan).
+const f1UitslagAan = () => onthoud('f1Uitslag', 'aan', ['aan', 'uit']) === 'aan';
 
 // De waardering van kijkers (0 tot 10) als vijf sterren, met het cijfer erbij.
 function scoreHtml(score) {
@@ -2500,7 +2503,8 @@ async function toonSport() {
              </section>`
           : ''
       }
-      <div id="motor"></div>`
+      <div id="motor"></div>
+      ${f1Volgen() && f1UitslagAan() ? '<div id="f1-uitslag"></div>' : ''}`
     )}
     ${tabs.includes('wielrennen') ? blok('wielrennen', fietsenHtml(mijn)) : ''}
     ${tabs.includes('schaatsen') ? blok('schaatsen', kalenderHtml(SCHAATSEN, mijn, { tekening: IJSBAAN, kaartKlasse: 'ijskaart', pauze: 'Het schaatsseizoen moet nog beginnen.' })) : ''}
@@ -2545,6 +2549,15 @@ async function toonSport() {
     return;
   }
   if (nr !== schermNr) return;
+  // Onderaan Motorsport: de nieuwste uitslag (race, sprint of kwalificatie).
+  haalF1Uitslag(schema.races).then(async (u) => {
+    const vak = document.getElementById('f1-uitslag');
+    if (!u || !vak || nr !== schermNr) return;
+    vak.innerHTML = uitslagHtml(u);
+    // Daarna de vrije foto's van Wikipedia voor de top drie (lukt dat niet, dan blijven de rondjes).
+    const fotos = await haalCoureurFotos(u.coureurs.slice(0, 3).map((c) => c.wiki));
+    if (Object.keys(fotos).length && nr === schermNr && vak.isConnected) vak.innerHTML = uitslagHtml(u, fotos);
+  });
   const komend = komendeRaces(schema.races);
   const [volgende, ...rest] = komend;
   document.getElementById('f1').innerHTML = volgende
@@ -2568,6 +2581,50 @@ async function toonSport() {
       }
       <p class="bron">Bron: Jolpica F1</p>`
     : '<p class="leeg">Het seizoen zit erop. Het schema voor volgend jaar verschijnt hier zodra het bekend is.</p>';
+}
+
+// De laatste uitslag van de Formule 1: de top drie naast elkaar, de rest van de top tien in te klappen.
+function uitslagHtml(u, fotos = {}) {
+  const rondje = (c) => {
+    const f = fotos[c.wiki];
+    const foto = f && veiligeUrl(f.foto);
+    return `<span class="podium-rondje${foto ? ' met-foto' : ''}" style="--team:${veilig(c.kleur)}">${foto ? `<img src="${foto}" alt="" loading="lazy" />` : `<b>${veilig(c.code)}</b>`}${c.vlag ? `<span class="podium-vlag" aria-hidden="true">${c.vlag}</span>` : ''}</span>`;
+  };
+  const [een, twee, drie, ...rest] = u.coureurs;
+  // Foto's van Wikimedia Commons: maker en licentie erbij, zoals de licentie vraagt.
+  const credits = [een, twee, drie]
+    .filter((c) => c && fotos[c.wiki])
+    .map((c) => {
+      const f = fotos[c.wiki];
+      const pagina = veiligeUrl(f.pagina);
+      const tekst = `${veilig(c.naam)}: ${veilig(f.maker)}, ${veilig(f.licentie)}`;
+      return pagina && /^https:\/\/commons\.wikimedia\.org\//.test(pagina) ? `<a href="${pagina}" target="_blank" rel="noopener noreferrer">${tekst}</a>` : tekst;
+    });
+  return `
+    <section class="uitslag-kaart">
+      <p class="label sport-label uitslag-kop">Formule 1 · Laatste uitslag</p>
+      <p class="uitslag-plaats">${veilig(u.plaats || u.race)}</p>
+      <p class="uitslag-sessie">${veilig(u.soort)} · Eindstand</p>
+      <ol class="podium">${[een, twee, drie]
+        .filter(Boolean)
+        .map(
+          (c) => `
+        <li>
+          <div class="podium-boven"><span class="podium-nr">${c.positie}</span>${rondje(c)}</div>
+          <strong>${veilig(c.naam)}</strong>
+          <span class="podium-tijd">${veilig(c.tijd)}</span>
+        </li>`
+        )
+        .join('')}</ol>
+      ${
+        rest.length
+          ? `<details class="uitslag-meer"><summary class="stil-link">Top tien ›</summary><ol class="uitslag-lijst">${rest
+              .map((c) => `<li><span class="uitslag-nr">${c.positie}</span><span class="uitslag-stip" style="--team:${veilig(c.kleur)}"></span><span class="uitslag-naam">${c.vlag} ${veilig(c.naam)}</span><span class="uitslag-tijd">${veilig(c.tijd)}</span></li>`)
+              .join('')}</ol></details>`
+          : ''
+      }
+      <p class="bron">Bron: Jolpica F1${credits.length ? ` · Foto's (Wikimedia Commons): ${credits.join(' · ')}` : ''}</p>
+    </section>`;
 }
 
 // Motorsport: per gekozen raceklasse het eerstvolgende weekend met alle onderdelen, en wat daarna komt.
@@ -3256,6 +3313,13 @@ async function toonInstellingen({ welkom = null } = {}) {
           .join(' · ')}</p>
       </details>
       </div>
+      <div data-groep="f1uitslag" class="rij">
+        <span><span class="rij-kop">Uitslagen Formule 1</span><span class="zacht rij-stand uitleg">De laatste uitslag onderaan Motorsport</span></span>
+        <div class="keuzes schakelaar" id="f1-uitslag-keuze">
+          <button class="keuze${f1UitslagAan() ? ' actief' : ''}" data-f1u="aan">Aan</button>
+          <button class="keuze${f1UitslagAan() ? '' : ' actief'}" data-f1u="uit">Uit</button>
+        </div>
+      </div>
       <p class="label instel-sub">Andere sporten</p>
       <div data-groep="fietsen">
       <details class="uitklap" id="fietsen-uitklap">
@@ -3401,6 +3465,13 @@ async function toonInstellingen({ welkom = null } = {}) {
     if (knop.dataset.volg === 'schaatsen' || knop.dataset.volg in ANDERE_SPORTEN) bewaarKeuze(knop.dataset.volg, aan ? 'aan' : 'uit');
     else zetFietsKeuzes([...document.querySelectorAll('#fietsen-keuze .actief')].map((k) => k.dataset.volg).filter((k) => k in FIETS_DELEN));
     document.getElementById('fietsen-stand').textContent = fietsenStand();
+  });
+
+  document.getElementById('f1-uitslag-keuze').addEventListener('click', (e) => {
+    const knop = e.target.closest('[data-f1u]');
+    if (!knop) return;
+    bewaarKeuze('f1Uitslag', knop.dataset.f1u);
+    document.querySelectorAll('#f1-uitslag-keuze .keuze').forEach((k) => k.classList.toggle('actief', k === knop));
   });
 
   document.getElementById('motorsport-keuze').addEventListener('click', (e) => {

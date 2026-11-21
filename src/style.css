@@ -943,3 +943,36 @@ body:not(.welkom-modus) .uitleg { display: none; }
 /* Nieuw op NPO Plus: drie posters onder Vanavond op de NPO */
 .npo-plus { margin-top: 18px; }
 .label.npo-plus-kop { margin: 0 0 10px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--zacht); }
+
+/* Formule 1: laatste uitslag (top drie naast elkaar) */
+.uitslag-kaart { margin-top: 28px; padding: 16px 14px 6px; border-radius: 18px; background: linear-gradient(180deg, #16301f, var(--vlak) 85%); text-align: center; }
+.label.uitslag-kop { margin: 0 0 10px; text-align: left; color: var(--tekst); }
+.uitslag-plaats { margin: 0; font-size: 0.9rem; color: var(--zacht); }
+.uitslag-sessie { margin: 2px 0 14px; font-weight: 700; }
+.podium { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.podium li { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.podium-boven { display: flex; align-items: center; gap: 6px; }
+.podium-nr { font-family: var(--kop); font-weight: 800; font-size: 2.4rem; line-height: 1; }
+.podium-rondje {
+  position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  background: var(--team); color: #0f1013; font-family: var(--kop); font-weight: 800; font-size: 1.05rem; letter-spacing: 0.03em;
+}
+.podium-vlag { position: absolute; right: -6px; bottom: -4px; font-size: 1.25rem; line-height: 1; }
+.podium li strong { font-size: 0.9rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.podium-tijd { font-size: 0.82rem; color: var(--zacht); font-variant-numeric: tabular-nums; }
+.uitslag-meer { margin-top: 10px; text-align: left; }
+.uitslag-lijst { list-style: none; margin: 6px 0 0; padding: 0; }
+.uitslag-lijst li { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid var(--lijn); font-size: 0.9rem; }
+.uitslag-nr { width: 1.6em; font-family: var(--kop); font-weight: 800; font-size: 1.1rem; }
+.uitslag-stip { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--team); }
+.uitslag-naam { flex: 1; min-width: 0; }
+.uitslag-tijd { color: var(--zacht); font-variant-numeric: tabular-nums; }
+
+/* Uitslagkaart lichter en beter te zien (november 2026), met foto's in de rondjes */
+.uitslag-kaart { background: linear-gradient(180deg, #2f6b45 0%, #224f33 100%); border: 1px solid rgb(255 255 255 / 0.14); color: #ffffff; }
+.uitslag-kaart .label.uitslag-kop, .uitslag-kaart .uitslag-sessie, .uitslag-kaart .podium-nr, .uitslag-kaart .podium li strong { color: #ffffff; }
+.uitslag-kaart .uitslag-plaats, .uitslag-kaart .podium-tijd, .uitslag-kaart .uitslag-tijd, .uitslag-kaart .bron, .uitslag-kaart .stil-link { color: rgb(255 255 255 / 0.75); }
+.uitslag-kaart .bron a { color: inherit; }
+.uitslag-kaart .uitslag-lijst li { border-top-color: rgb(255 255 255 / 0.15); }
+.podium-rondje.met-foto { overflow: visible; }
+.podium-rondje img { position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%; object-fit: cover; object-position: 50% 15%; border: 3px solid var(--team); background: var(--team); }

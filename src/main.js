@@ -1979,12 +1979,11 @@ async function sportnieuwsHtml() {
   ];
   const items = nieuwsVoorJou(data.items ?? [], { clubs, alles: keuzes.alles, f1: f1Volgen() }, 3).filter((x) => /^https:\/\/nos\.nl\//.test(veiligeUrl(x.link) ?? ''));
   if (!items.length) return '';
-  // Zonder plaatjes: grote nummers en koppen in de koppenletter, zoals de voorpagina van een sportkrant.
+  // Zonder plaatjes en zonder nummers: koppen in de koppenletter, met een dun rood streepje ervoor.
   return `<ol class="sportnieuws">${items
     .map(
       (x, i) => `
       <li><a class="nieuws-regel" href="${veiligeUrl(x.link)}" target="_blank" rel="noopener noreferrer">
-        <span class="nieuws-nr" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
         <span class="nieuws-wat">
           <span class="nieuws-meta"><b class="nieuws-bron">NOS</b> · ${veilig(nieuwsTijd(x.tijd))}${x.waarom ? ` · ${veilig(x.waarom)}` : ''}</span>
           <strong>${veilig(x.titel)}</strong>

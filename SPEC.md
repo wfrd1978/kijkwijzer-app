@@ -131,6 +131,10 @@ Onderaan het tabblad Motorsport een kaart 'Formule 1 · Laatste uitslag': plaats
 
 Volgorde van de balk onderin (december 2026): Vandaag · Mijn lijst · Sport · Deze week (Deze week helemaal rechts, op verzoek van de eigenaar).
 
+## Sportnieuws zonder nummers (december 2026, overgenomen uit de eigen app)
+
+De nummers 01–03 bij het sportnieuws zijn weg; het rood komt subtiel terug in een dun rood streepje links van elke kop en in de bron 'NOS'.
+
 ## Werklijst
 
 (Nog leeg. Wensen van de eigenaar of van gebruikers komen hier.)

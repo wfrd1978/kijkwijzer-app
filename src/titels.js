@@ -44,12 +44,10 @@ export function vandaag(nu = new Date()) {
   return `${nu.getFullYear()}-${twee(nu.getMonth() + 1)}-${twee(nu.getDate())}`;
 }
 
-// Wat er verandert als je een andere status kiest. Zet je iets op 'Gezien' zonder kijkdatum,
-// dan wordt dat vandaag (je kunt hem daarna gewoon aanpassen).
-export function statusWijziging(titel, status, nu = new Date()) {
-  const wijziging = { status };
-  if ((status === 'Gezien' || status === 'Gestopt') && !titel.kijkdatum) wijziging.kijkdatum = vandaag(nu);
-  return wijziging;
+// Wat er verandert als je een andere status kiest. Sinds november 2026 vult de app geen datum
+// meer in: 'Gezien op' vul je zelf in (de automatische datum klopte niet bij titels die je eerder zag).
+export function statusWijziging(titel, status) {
+  return { status };
 }
 
 // '2026-10-26' wordt '26 oktober 2026'.
@@ -67,6 +65,11 @@ export function kaal(tekst) {
 }
 
 export const SOORTEN = { alle: 'Films en series', film: 'Films', serie: 'Series' };
+// Sorteren per tabblad van Mijn lijst, in gewone woorden.
+export const SORTEREN_PER_TAB = {
+  wil: { toegevoegd: 'Nieuwste', titel: 'Titel', diensten: 'Bij mijn diensten' },
+  gezien: { gezien: 'Laatst gezien', sterren: 'Sterren', titel: 'Titel' },
+};
 export const SORTERINGEN = {
   toegevoegd: 'Laatst toegevoegd',
   gezien: 'Laatst gezien',
@@ -100,12 +103,20 @@ export function gevondenActeur(t, zoek) {
 
 const opTitel = (a, b) => a.titel.localeCompare(b.titel, 'nl', { sensitivity: 'base' });
 
-export function sorteerTitels(titels, sortering = 'toegevoegd') {
+// Kun je hem nu kijken bij een van je eigen abonnementen (of gratis)? Volgens de laatst opgehaalde diensten.
+export function kijkbaarBijJou(t, eigen = new Set()) {
+  return (t.diensten?.gratis ?? []).length > 0 || (t.diensten?.abonnement ?? []).some((d) => eigen.has(d.id));
+}
+
+export function sorteerTitels(titels, sortering = 'toegevoegd', { eigen = new Set() } = {}) {
   const kopie = [...titels];
+  // Eerst wat je nu bij je eigen diensten kunt kijken, daarna de rest; binnen elk deel de nieuwste eerst.
+  if (sortering === 'diensten') return kopie.sort((a, b) => kijkbaarBijJou(b, eigen) - kijkbaarBijJou(a, eigen) || b.toegevoegdOp.localeCompare(a.toegevoegdOp));
   if (sortering === 'titel') return kopie.sort(opTitel);
   // Bij gelijke sterren of zonder kijkdatum: op titel, zodat de volgorde vast blijft.
   if (sortering === 'sterren') return kopie.sort((a, b) => (b.sterren || 0) - (a.sterren || 0) || opTitel(a, b));
-  if (sortering === 'gezien') return kopie.sort((a, b) => (b.kijkdatum || '').localeCompare(a.kijkdatum || '') || opTitel(a, b));
+  // Laatst gezien: eerst wat een datum heeft (nieuwste eerst), daarna de rest in de volgorde van toevoegen.
+  if (sortering === 'gezien') return kopie.sort((a, b) => (b.kijkdatum || '').localeCompare(a.kijkdatum || '') || b.toegevoegdOp.localeCompare(a.toegevoegdOp));
   return kopie.sort((a, b) => b.toegevoegdOp.localeCompare(a.toegevoegdOp));
 }
 

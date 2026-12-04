@@ -26,8 +26,7 @@ const ploeg = (t) => ({ id: t?.id ?? null, naam: t?.shortName || t?.name || 'Nog
 const wacht = (ms) => new Promise((klaar) => setTimeout(klaar, ms));
 // Eén competitie ophalen. Te veel vragen (429, bijvoorbeeld omdat de andere app net dezelfde
 // sleutel gebruikte): één minuut wachten en het nog één keer proberen.
-async function haalCompetitie(code) {
-  const adres = `https://api.football-data.org/v4/competitions/${code}/matches?dateFrom=${dag(van)}&dateTo=${dag(tot)}`;
+async function haalCompetitie(code, adres = `https://api.football-data.org/v4/competitions/${code}/matches?dateFrom=${dag(van)}&dateTo=${dag(tot)}`) {
   for (let poging = 1; ; poging++) {
     const antwoord = await fetch(adres, { headers: { 'X-Auth-Token': SLEUTEL }, signal: AbortSignal.timeout(30000) });
     if (antwoord.status === 429 && poging === 1) {
@@ -73,8 +72,20 @@ for (const [i, code] of COMPETITIES.entries()) {
 // TheSportsDB (gratis, zonder eigen sleutel) geeft per speelronde het hele programma:
 // we halen de ronde van de eerstvolgende wedstrijd op, en de ronde daarna.
 const TSDB = 'https://www.thesportsdb.com/api/v1/json/123';
-const UEFA = { EL: 4481, ECL: 5071, UNL: 4490, EC: 4502, WC: 4429 };
+// KNVB: de KNVB Beker (4902); ronde 32 = 1/16 finales, daarna 16, 8, 4, 2.
+const UEFA = { KNVB: 4902, EL: 4481, ECL: 5071, UNL: 4490, EC: 4502, WC: 4429 };
 const LANDENTOERNOOI = new Set(['UNL', 'EC', 'WC']);
+// Bekers: de hele lopende ronde (ook gespeelde duels, met uitslag) voor de bekerpagina in de app.
+const BEKERS = new Set(['KNVB']);
+const bekers = {};
+const score = (x) => (x === null || x === undefined || x === '' ? null : Number(x));
+const bekerDuel = (e) => ({
+  start: e.strTimestamp ? new Date(`${e.strTimestamp.replace(/Z?$/, '')}Z`).toISOString() : `${e.dateEvent}T12:00:00.000Z`,
+  klaar: /finished|FT|AET|PEN/i.test(e.strStatus ?? '') || (score(e.intHomeScore) !== null && new Date(`${e.dateEvent}T23:59:00Z`) < new Date()),
+  strafschoppen: /PEN/i.test(e.strStatus ?? ''),
+  thuis: { naam: e.strHomeTeam, logo: e.strHomeTeamBadge || '', score: score(e.intHomeScore) },
+  uit: { naam: e.strAwayTeam, logo: e.strAwayTeamBadge || '', score: score(e.intAwayScore) },
+});
 const tsdbPloeg = (id, naam, logo, vol = naam) => ({ id: id ? `tsdb-${id}` : null, naam: naam || 'Nog onbekend', vol: vol || '', logo: logo || '' });
 async function haalTsdb(pad, poging = 1) {
   await wacht(2100); // rustig aan: de gratis versie staat niet veel vragen per minuut toe
@@ -167,6 +178,16 @@ async function vulLogosAan(lijst) {
 for (const [code, liga] of Object.entries(UEFA)) {
   try {
     const eerst = (await haalTsdb(`eventsnextleague.php?id=${liga}`)).events?.[0];
+    // Beker zonder komende wedstrijden: de laatst gespeelde ronde laten zien.
+    if (BEKERS.has(code)) {
+      const basis = eerst ?? (await haalTsdb(`eventspastleague.php?id=${liga}`)).events?.[0];
+      if (basis) {
+        const r = Number(basis.intRound);
+        const duels = ((await haalTsdb(`eventsround.php?id=${liga}&r=${r}&s=${encodeURIComponent(basis.strSeason)}`)).events ?? []).map(bekerDuel).sort((a, b) => a.start.localeCompare(b.start));
+        bekers[code] = { seizoen: basis.strSeason, ronde: r, duels };
+        console.log(`${code}: ronde ${r} met ${duels.length} duels voor de bekerpagina`);
+      }
+    }
     if (!eerst) {
       console.log(`${code}: geen wedstrijden gepland`);
       gelukt += 1;
@@ -258,7 +279,8 @@ if (mislukt.length) {
   const aangevuld = (vorige?.wedstrijden ?? []).filter((w) => mislukt.includes(w.competitie));
   wedstrijden.push(...aangevuld);
   console.log(`Aangevuld uit de vorige versie: ${aangevuld.length} wedstrijden (${mislukt.join(', ')}).`);
+  for (const code of mislukt) if (BEKERS.has(code) && !bekers[code] && vorige?.bekers?.[code]) bekers[code] = vorige.bekers[code];
 }
 wedstrijden.sort((a, b) => a.start.localeCompare(b.start));
-await writeFile(new URL('../public/voetbal.json', import.meta.url), JSON.stringify({ op: new Date().toISOString(), van: dag(van), tot: dag(tot), wedstrijden }));
+await writeFile(new URL('../public/voetbal.json', import.meta.url), JSON.stringify({ op: new Date().toISOString(), van: dag(van), tot: dag(tot), wedstrijden, bekers }));
 console.log(`voetbal.json geschreven: ${wedstrijden.length} wedstrijden.`);

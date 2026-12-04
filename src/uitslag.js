@@ -18,6 +18,8 @@ const VLAG = {
   Japanese: '🇯🇵', Mexican: '🇲🇽', Monegasque: '🇲🇨', 'New Zealander': '🇳🇿', Polish: '🇵🇱', Spanish: '🇪🇸', Swedish: '🇸🇪', Swiss: '🇨🇭', Thai: '🇹🇭',
 };
 
+export const vlagVan = (nationaliteit) => VLAG[nationaliteit] ?? '';
+
 const komma = (t) => String(t ?? '').replace('.', ',');
 
 // Tijd of verschil in gewone woorden: '1:33,893', '+14,602', '+1 ronde', 'Uitgevallen'.

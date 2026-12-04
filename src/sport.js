@@ -35,6 +35,7 @@ export function naarRaces(data) {
       return {
         ronde: Number(r.round),
         naam: (r.raceName ?? '').replace(/Grand Prix/, 'GP'),
+        circuit: r.Circuit?.circuitId ?? '',
         plaats: r.Circuit?.Location?.locality ?? '',
         land: r.Circuit?.Location?.country ?? '',
         sessies: [...sessies.sort((a, b) => a.start.localeCompare(b.start)), { naam: 'Race', ...race }],
@@ -57,7 +58,7 @@ export function nlTijd(sessie) {
   return `${dag} ${d.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' })}`;
 }
 
-const BEWAARD = 'sportF1';
+const BEWAARD = 'sportF1-v2'; // v2: met circuit (voor de foto)
 
 // Het schema wordt bewaard, zodat het ook zonder internet te zien is; eens per dag verversen.
 export async function haalF1({ fetcher = fetch } = {}) {

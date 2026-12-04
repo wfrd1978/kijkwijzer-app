@@ -7,5 +7,7 @@ public/espn.json
 
 # Testafbeeldingen horen niet in de repository
 /*.png
-public/motorsport.json
 public/nieuws.json
+public/motorsport.json
+public/standen.json
+public/fotos.json

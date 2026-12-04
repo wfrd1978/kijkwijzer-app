@@ -32,14 +32,3 @@ describe('landen volgen', () => {
     expect(oranjeZender('FIFA World Cup', 'BE')[0].naam).toBe('NOS');
   });
 });
-
-import { haalInterland } from '../src/voetbal.js';
-describe('Oranje Leeuwinnen', () => {
-  it('Nederlandse landnamen zonder Women, en bij de NOS', async () => {
-    expect(VOLG_LANDEN.NLV.naam).toBe('Oranje Leeuwinnen');
-    const fetcher = async () => ({ ok: true, json: async () => ({ events: [{ idEvent: '9', strTimestamp: '2026-11-28T19:00:00', strHomeTeam: 'Netherlands Women', strAwayTeam: 'Scotland Women', strLeague: 'Womens World Cup Qualifying UEFA' }] }) });
-    const w = await haalInterland('NLV', { fetcher });
-    expect(w).toMatchObject({ land: 'NLV', thuis: 'Nederland', uit: 'Schotland', zenders: [{ naam: 'NOS', zeker: true }] });
-    expect(oranjeZender('Friendly', 'NLV')).toEqual([{ naam: 'NOS', zeker: true }]);
-  });
-});

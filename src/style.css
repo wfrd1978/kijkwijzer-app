@@ -976,3 +976,8 @@ body:not(.welkom-modus) .uitleg { display: none; }
 .uitslag-kaart .uitslag-lijst li { border-top-color: rgb(255 255 255 / 0.15); }
 .podium-rondje.met-foto { overflow: visible; }
 .podium-rondje img { position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%; object-fit: cover; object-position: 50% 15%; border: 3px solid var(--team); background: var(--team); }
+
+/* Sportnieuws zonder nummers (december 2026): het rood subtiel terug in een streepje en de bron */
+.sportnieuws .nieuws-regel { gap: 12px; padding: 14px 0; align-items: stretch; }
+.sportnieuws .nieuws-regel::before { content: ''; flex: none; width: 3px; border-radius: 2px; background: var(--accent); opacity: 0.85; }
+.sportnieuws .nieuws-bron { color: var(--accent); }

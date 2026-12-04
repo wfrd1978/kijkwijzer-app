@@ -27,12 +27,12 @@
       #opening {
         position: fixed; inset: 0; z-index: 9999; background: #fff; color: #111;
         display: grid; place-items: center; align-content: center; gap: 14px;
-        animation: opening-weg 0.45s ease-in 1.75s forwards;
+        animation: opening-weg 0.45s ease-in 4s forwards;
       }
       .geen-opening #opening { display: none; }
       #opening .o-naam {
         position: relative; margin: 0; font: 900 clamp(2.8rem, 15vw, 5rem)/0.9 'Spotlight Opening', 'Arial Narrow', sans-serif;
-        text-transform: uppercase; letter-spacing: 0.02em; display: flex; animation: opening-zoom 2.2s cubic-bezier(.2,.7,.2,1) both;
+        text-transform: uppercase; letter-spacing: 0.02em; display: flex;
       }
       #opening .o-naam span { display: inline-block; opacity: 0; transform: translateY(0.45em); filter: blur(6px);
         animation: opening-letter 0.55s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(0.12s + var(--i) * 0.055s); }
@@ -50,7 +50,6 @@
       @keyframes opening-licht { to { transform: translateX(100%); } }
       @keyframes opening-lijn { to { width: 64px; } }
       @keyframes opening-in { to { opacity: 1; } }
-      @keyframes opening-zoom { from { transform: scale(0.96); } to { transform: scale(1.03); } }
       @keyframes opening-weg { to { opacity: 0; visibility: hidden; } }
       @media (prefers-reduced-motion: reduce) {
         #opening, #opening * { animation-duration: 0.01s !important; animation-delay: 0s !important; }

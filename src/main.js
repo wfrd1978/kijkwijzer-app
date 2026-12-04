@@ -91,15 +91,61 @@ async function kijkNaarNieuweVersie() {
   });
   document.body.append(knop);
 }
-// Openingsscherm (staat in index.html en verdwijnt vanzelf met CSS): daarna weghalen; tikken slaat het over.
-{
-  const opening = document.getElementById('opening');
-  if (opening) {
-    const weg = () => opening.remove();
-    opening.addEventListener('animationend', (e) => e.target === opening && weg());
-    opening.addEventListener('pointerdown', weg);
-    setTimeout(weg, 3000);
-  }
+// Openingsscherm (staat in index.html, zodat het er vanaf het eerste beeld is). Na ruim anderhalve
+// seconde schuift de naam KIJKWIJZER naar zijn plek bovenin Vandaag en krimpt daar tot de echte kop,
+// terwijl streep, ondertitel en de witte achtergrond wegvallen: het startscherm wordt de app (zoals in
+// de boekenapp). Met de Web Animations-functie van de browser (betrouwbaar op de iPhone). Opent de app
+// op een andere pagina, of staat 'minder beweging' aan, dan alleen vervagen. Tikken slaat het over.
+// Lukt JavaScript niet, dan vervaagt het scherm na vier seconden vanzelf (CSS in index.html).
+const opening = document.getElementById('opening');
+let openingKlaar = false;
+const openingWeg = () => {
+  openingKlaar = true;
+  document.querySelector('.topbalk .logo-woord')?.style.removeProperty('opacity');
+  opening?.remove();
+};
+opening?.addEventListener('pointerdown', openingWeg);
+function openingNaarApp() {
+  if (!opening || openingKlaar) return;
+  setTimeout(() => {
+    if (openingKlaar || !opening.isConnected) return;
+    opening.style.pointerEvents = 'none';
+    const zacht = 'cubic-bezier(0.4, 0, 0.2, 1)';
+    const duur = 750;
+    const naam = opening.querySelector('.o-naam');
+    const doel = document.querySelector('.topbalk .logo-woord');
+    const rustig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Beide namen meten als regel tekst, zodat ze precies op elkaar vallen.
+    // Alleen de letters en de punt (niet de lichtbundel, die groter is dan de naam).
+    const bereik = document.createRange();
+    bereik.setStartBefore(naam.firstElementChild);
+    bereik.setEndAfter(naam.querySelector('.o-punt'));
+    const a = bereik.getBoundingClientRect();
+    const b = doel?.getBoundingClientRect();
+    if (!opening.animate || rustig || !b?.width || !a.width) {
+      if (!opening.animate) return openingWeg();
+      opening.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: zacht, fill: 'forwards' }).finished.then(openingWeg, openingWeg);
+      return;
+    }
+    // De echte kop blijft even onzichtbaar; de naam van het startscherm vliegt erheen en neemt zijn plek in.
+    doel.style.opacity = '0';
+    const blok = naam.getBoundingClientRect();
+    naam.style.transformOrigin = `${a.left - blok.left}px ${a.top - blok.top}px`;
+    const schaal = b.width / a.width;
+    naam.animate(
+      [
+        { transform: 'none', color: getComputedStyle(naam).color },
+        { transform: `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(${schaal})`, color: getComputedStyle(doel).color },
+      ],
+      { duration: duur, easing: zacht, fill: 'forwards' }
+    );
+    for (const el of opening.querySelectorAll('.o-lijn, .o-payoff, .o-licht')) {
+      el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-12px)' }], { duration: 300, easing: zacht, fill: 'forwards' });
+    }
+    opening
+      .animate([{ backgroundColor: getComputedStyle(opening).backgroundColor }, { backgroundColor: 'rgba(255, 255, 255, 0)' }], { duration: duur - 150, delay: 150, easing: zacht, fill: 'forwards' })
+      .finished.then(openingWeg, openingWeg);
+  }, Math.max(0, 1700 - performance.now()));
 }
 // Of je sinds het openen (of terugkomen) al iets hebt aangetikt of getypt.
 let aangeraakt = false;
@@ -5356,7 +5402,7 @@ window.addEventListener('hashchange', () => {
   binnenApp = true;
   route();
 });
-route();
+Promise.resolve(route()).finally(openingNaarApp);
 
 // Wat is nieuw: met een foto van het stadion van je eerste club (of zomaar een), als die er is.
 async function laatWatIsNieuwZien() {

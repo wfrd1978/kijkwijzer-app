@@ -148,6 +148,10 @@ Nieuw voor gebruikers:
 
 Opslag: alleen nieuwe voorkeuren erbij (met `app:` ervoor); de lijst zelf is niet veranderd. Oude backups blijven werken; nieuwe backups nemen ook profielfoto, gevolgde sporters en de indeling van Vandaag mee.
 
+## Startscherm loopt over in de app (december 2026, overgenomen uit de eigen app)
+
+Na ruim anderhalve seconde vliegt de naam KIJKWIJZER. van het midden naar zijn plek bovenin Vandaag en krimpt daar tot de echte kop; streep en ondertitel vallen weg en de witte achtergrond wordt doorzichtig. Op een andere pagina of met 'minder beweging' alleen vervagen; zonder JavaScript vervaagt het na vier seconden vanzelf.
+
 ## Werklijst
 
 (Nog leeg. Wensen van de eigenaar of van gebruikers komen hier.)

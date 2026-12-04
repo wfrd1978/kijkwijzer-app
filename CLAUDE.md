@@ -12,7 +12,7 @@ De eigenaar heeft daarnaast een eigen Kijkwijzer (repository `kijkwijzer`, op /k
 
 Adres: https://wfrd1978.github.io/kijkwijzer-app/
 
-Naam in de app (sinds december 2026, zoals de eigen app): **Spotlight** — *Van aftrap tot aftiteling.* Repository, webadres, database en backup heten nog Kijkwijzer.
+Naam in de app: **Kijkwijzer** — *Van aftrap tot aftiteling.* (De eigen app heet bij wijze van proef Spotlight; deze app bewust niet.)
 
 ## Gekozen techniek (en waarom, in gewoon Nederlands)
 

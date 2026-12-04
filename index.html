@@ -14,11 +14,11 @@
     <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="Spotlight" />
+    <meta name="apple-mobile-web-app-title" content="Kijkwijzer" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-    <title>Spotlight</title>
+    <title>Kijkwijzer</title>
     <script src="thema.js"></script>
     <!-- Openingsscherm: helemaal in deze pagina (stijl en letter), zodat het er vanaf het eerste beeld staat. -->
     <link rel="preload" href="letters/opening.woff2" as="font" type="font/woff2" crossorigin />
@@ -31,13 +31,13 @@
       }
       .geen-opening #opening { display: none; }
       #opening .o-naam {
-        position: relative; margin: 0; font: 900 clamp(3.2rem, 17vw, 5.5rem)/0.9 'Spotlight Opening', 'Arial Narrow', sans-serif;
+        position: relative; margin: 0; font: 900 clamp(2.8rem, 15vw, 5rem)/0.9 'Spotlight Opening', 'Arial Narrow', sans-serif;
         text-transform: uppercase; letter-spacing: 0.02em; display: flex; animation: opening-zoom 2.2s cubic-bezier(.2,.7,.2,1) both;
       }
       #opening .o-naam span { display: inline-block; opacity: 0; transform: translateY(0.45em); filter: blur(6px);
         animation: opening-letter 0.55s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(0.12s + var(--i) * 0.055s); }
       #opening .o-punt { color: #e63b2e; opacity: 0; transform: scale(0); transform-origin: 50% 80%;
-        animation: opening-punt 0.5s cubic-bezier(.3,1.8,.5,1) 0.78s forwards; }
+        animation: opening-punt 0.5s cubic-bezier(.3,1.8,.5,1) 0.84s forwards; }
       /* Een lichtbundel die over de naam schuift, als een spot die aangaat. */
       #opening .o-licht { position: absolute; inset: -30% -20%; pointer-events: none; mix-blend-mode: screen;
         background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,.95) 50%, transparent 65%);
@@ -60,7 +60,7 @@
   </head>
   <body>
     <div id="opening" aria-hidden="true">
-      <p class="o-naam"><span style="--i:0">S</span><span style="--i:1">p</span><span style="--i:2">o</span><span style="--i:3">t</span><span style="--i:4">l</span><span style="--i:5">i</span><span style="--i:6">g</span><span style="--i:7">h</span><span style="--i:8">t</span><b class="o-punt">.</b><i class="o-licht"></i></p>
+      <p class="o-naam"><span style="--i:0">K</span><span style="--i:1">i</span><span style="--i:2">j</span><span style="--i:3">k</span><span style="--i:4">w</span><span style="--i:5">i</span><span style="--i:6">j</span><span style="--i:7">z</span><span style="--i:8">e</span><span style="--i:9">r</span><b class="o-punt">.</b><i class="o-licht"></i></p>
       <div class="o-lijn"></div>
       <p class="o-payoff">Van aftrap tot aftiteling</p>
     </div>

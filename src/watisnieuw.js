@@ -81,7 +81,7 @@ export function toonWatIsNieuw({ foto = '' } = {}) {
   laag.className = 'wn-laag';
   laag.innerHTML = `
     <div class="wn-venster" role="dialog" aria-modal="true" aria-labelledby="wn-titel-0">
-      <div class="wn-boven"><span class="wn-nieuw">Nieuw in Spotlight</span><button class="wn-sluit" aria-label="Sluiten">✕</button></div>
+      <div class="wn-boven"><span class="wn-nieuw">Nieuw in Kijkwijzer</span><button class="wn-sluit" aria-label="Sluiten">✕</button></div>
       <div class="wn-schermen" tabindex="-1">${schermen
         .map(
           (s, i) => `

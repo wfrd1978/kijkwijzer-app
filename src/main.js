@@ -171,7 +171,7 @@ function schermKop(titel, boven = '', onder = '', { balk = false, merk = false }
     ${
       balk
         ? `<div class="topbalk${merk ? ' met-merk' : ''}">
-             ${merk ? '<a class="logo" href="#/" aria-label="Spotlight"><span class="logo-woord">Spotlight<b>.</b></span></a>' : ''}
+             ${merk ? '<a class="logo" href="#/" aria-label="Kijkwijzer"><span class="logo-woord">Kijkwijzer<b>.</b></span></a>' : ''}
              <span class="topbalk-rechts">
                <a class="profiel-knop" href="#/profiel" aria-label="Je profiel">${avatarHtml('avatar-klein')}</a>
                <a class="tandwiel" href="#/instellingen" aria-label="Instellingen">${TANDWIEL}</a>
@@ -4226,13 +4226,13 @@ function backupKort() {
 
 // Uitleg en invulveld voor een eigen TMDB-sleutel.
 function eigenSleutelFormulier() {
-  return `<p>Spotlight haalt titels, posters en waar je iets kunt kijken op bij TMDB, een gratis filmdatabase. Daarvoor heb je een eigen, gratis sleutel nodig. Dat is eenmalig ongeveer vijf minuten werk.</p>
+  return `<p>Kijkwijzer haalt titels, posters en waar je iets kunt kijken op bij TMDB, een gratis filmdatabase. Daarvoor heb je een eigen, gratis sleutel nodig. Dat is eenmalig ongeveer vijf minuten werk.</p>
              <details class="uitklap stappen" open>
                <summary><span class="uitklap-kop">Zo vraag je de sleutel aan</span></summary>
                <ol>
                  <li>Maak een gratis account op <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener noreferrer">themoviedb.org</a> en bevestig je e-mailadres.</li>
                  <li>Ga naar <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer">Instellingen → API</a> en kies <b>Een API-sleutel aanvragen</b> (Create / Request an API key) en dan <b>Developer</b>.</li>
-                 <li>Vul het formulier in. Gebruik: <b>persoonlijk</b>. Naam van de app: <b>Spotlight</b>. Adres: <b>${veilig(location.origin + import.meta.env.BASE_URL)}</b>. Omschrijving: <b>Mijn eigen kijklijst</b>.</li>
+                 <li>Vul het formulier in. Gebruik: <b>persoonlijk</b>. Naam van de app: <b>Kijkwijzer</b>. Adres: <b>${veilig(location.origin + import.meta.env.BASE_URL)}</b>. Omschrijving: <b>Mijn eigen kijklijst</b>.</li>
                  <li>Kopieer daarna op dezelfde pagina het <b>API Read Access Token</b> (een lange tekst die begint met eyJ) en plak het hieronder.</li>
                </ol>
              </details>
@@ -4423,7 +4423,7 @@ async function toonInstellingen({ welkom = null } = {}) {
 
     <section class="blok" id="over-blok">
       <h2>Over de app</h2>
-      <p class="payoff-regel"><strong>Spotlight<b>.</b></strong> Van aftrap tot aftiteling.</p>
+      <p class="payoff-regel"><strong>Kijkwijzer<b>.</b></strong> Van aftrap tot aftiteling.</p>
       <div class="kaart">
       <details class="uitklap" id="backup-blok">
         <summary><span class="uitklap-kop">Backup</span><span class="zacht uitklap-stand" id="backup-stand">${veilig(backupKort())}</span></summary>
@@ -4959,11 +4959,11 @@ function toonInstalleren() {
     '<svg class="deel-icoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l4 4-1.4 1.4L13 6.8V15h-2V6.8L9.4 8.4 8 7z" /><path d="M5 10h4v2H7v8h10v-8h-2v-2h4v12H5z" /></svg>';
   const UITLEG = {
     ios: {
-      stappen: [`Tik onderin Safari op de deelknop ${deelIcoon}`, 'Scrol een stukje omlaag en kies <b>Zet op beginscherm</b>', 'Tik op <b>Voeg toe</b> en open Spotlight vanaf je beginscherm'],
+      stappen: [`Tik onderin Safari op de deelknop ${deelIcoon}`, 'Scrol een stukje omlaag en kies <b>Zet op beginscherm</b>', 'Tik op <b>Voeg toe</b> en open Kijkwijzer vanaf je beginscherm'],
       noot: 'Gebruik Safari: in andere browsers op de iPhone ontbreekt deze keuze soms.',
     },
     android: {
-      stappen: ['Tik in Chrome rechtsboven op het menu <b>⋮</b>', 'Kies <b>Toevoegen aan startscherm</b> of <b>App installeren</b>', 'Tik op <b>Installeren</b> en open Spotlight vanaf je startscherm'],
+      stappen: ['Tik in Chrome rechtsboven op het menu <b>⋮</b>', 'Kies <b>Toevoegen aan startscherm</b> of <b>App installeren</b>', 'Tik op <b>Installeren</b> en open Kijkwijzer vanaf je startscherm'],
       noot: 'Gebruik je Samsung Internet? Tik dan onderin op het menu en kies <b>Pagina toevoegen aan</b> en dan <b>Startscherm</b>.',
     },
   };
@@ -4971,8 +4971,8 @@ function toonInstalleren() {
   app.innerHTML = `
     <section class="welkom-stap">
       <p class="welkom-teller">Eerst even dit</p>
-      <h1>Zet Spotlight op je beginscherm</h1>
-      <p>Dan werkt Spotlight als een gewone app: met één tik open, ook zonder internet.</p>
+      <h1>Zet Kijkwijzer op je beginscherm</h1>
+      <p>Dan werkt Kijkwijzer als een gewone app: met één tik open, ook zonder internet.</p>
       <p class="label">Wat voor telefoon heb je?</p>
       <div class="keuzes" id="w-systeem">
         <button class="keuze" data-systeem="ios">iPhone of iPad</button>
@@ -4981,7 +4981,7 @@ function toonInstalleren() {
       <div id="w-uitleg"></div>
       <p class="zacht">Begin daarna in de app op je beginscherm.</p>
       <div class="waarschuwing browser-gevolg">
-        <p><strong>Ga je toch verder in de browser?</strong> Dan bewaart Spotlight je lijst alleen in deze browser:</p>
+        <p><strong>Ga je toch verder in de browser?</strong> Dan bewaart Kijkwijzer je lijst alleen in deze browser:</p>
         <ul>
           <li>je ziet hem niet terug in de app op je beginscherm;</li>
           <li>Safari wist hem vanzelf als je de site ongeveer een week niet opent;</li>
@@ -5015,7 +5015,7 @@ function browserHtml() {
   if (opBeginscherm() || !opTelefoon()) return '';
   return `
     <div class="herinnering browser-herinnering">
-      <p><strong>Je gebruikt Spotlight nu in de browser.</strong> De browser en de app op je beginscherm bewaren elk hun eigen lijst. Zet Spotlight op je beginscherm en open hem daarvandaan.</p>
+      <p><strong>Je gebruikt Kijkwijzer nu in de browser.</strong> De browser en de app op je beginscherm bewaren elk hun eigen lijst. Zet Kijkwijzer op je beginscherm en open hem daarvandaan.</p>
       <div class="herinnering-knoppen"><a href="#/welkom/installeren">Hoe dan?</a></div>
     </div>`;
 }
@@ -5104,7 +5104,7 @@ function toonWelkom(id) {
     app.innerHTML = `
       <section class="welkom-stap welkom-klaar">
         <h1>${naam ? `Klaar, ${veilig(naam)}!` : 'Klaar!'}</h1>
-        <p>${filmsAan() ? 'Spotlight staat op jou ingesteld. Zoek je eerste film of serie, of kijk wat er vandaag is.' : 'Spotlight staat op jou ingesteld. Kijk wat er vandaag is, of bekijk het hele schema in Sport.'}</p>
+        <p>${filmsAan() ? 'Kijkwijzer staat op jou ingesteld. Zoek je eerste film of serie, of kijk wat er vandaag is.' : 'Kijkwijzer staat op jou ingesteld. Kijk wat er vandaag is, of bekijk het hele schema in Sport.'}</p>
         <p class="zacht">Alles wat je net koos, pas je later aan via het tandwiel rechtsboven.</p>
         ${filmsAan() ? '<a class="hoofdknop" href="#/films" id="welkom-zoek">Zoek een film of serie</a>' : ''}
         <button class="${filmsAan() ? 'tweede-knop' : 'hoofdknop'}" id="welkom-vandaag">Naar Vandaag</button>
@@ -5118,7 +5118,7 @@ function toonWelkom(id) {
   app.innerHTML = `
     <section class="welkom-stap">
       ${welkomTeller('naam')}
-      <h1>Welkom bij Spotlight</h1>
+      <h1>Welkom bij Kijkwijzer</h1>
       <p>Je films, series en sport, rustig op één plek. In een paar korte stappen stel je de app op jou in.</p>
       <label class="veld">Hoe heet je?<input id="welkom-naam" value="${veilig(leesNaam())}" maxlength="40" placeholder="Je voornaam" autocomplete="given-name" enterkeyhint="next" /></label>
       <p class="zacht klein">Je naam blijft op deze telefoon. Hij staat bij je profiel, rechtsboven.</p>

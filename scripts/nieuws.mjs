@@ -36,6 +36,25 @@ const PERSONEN = [
   { wiki: 'Remco Evenepoel', woorden: ['Evenepoel'], sport: 'wielrennen' },
   { wiki: 'Demi Vollering', woorden: ['Vollering'], sport: 'wielrennen' },
   { wiki: 'Marianne Vos', woorden: ['Marianne Vos'], sport: 'wielrennen' },
+  { wiki: 'Fernando Alonso', woorden: ['Alonso'], sport: 'f1' },
+  { wiki: 'Carlos Sainz jr.', woorden: ['Sainz'], sport: 'f1' },
+  { wiki: 'Virgil van Dijk', woorden: ['Van Dijk'], sport: 'voetbal' },
+  { wiki: 'Cody Gakpo', woorden: ['Gakpo'], sport: 'voetbal' },
+  { wiki: 'Frenkie de Jong', woorden: ['Frenkie de Jong'], sport: 'voetbal' },
+  { wiki: 'Ronald Koeman', woorden: ['Koeman'], sport: 'voetbal' },
+  { wiki: 'Memphis Depay', woorden: ['Memphis'], sport: 'voetbal' },
+  { wiki: 'Xavi Simons', woorden: ['Xavi Simons'], sport: 'voetbal' },
+  { wiki: 'Tijjani Reijnders', woorden: ['Reijnders'], sport: 'voetbal' },
+  { wiki: 'Jutta Leerdam', woorden: ['Leerdam'], sport: 'sport' },
+  { wiki: 'Femke Kok', woorden: ['Femke Kok'], sport: 'sport' },
+  { wiki: 'Joy Beune', woorden: ['Beune'], sport: 'sport' },
+  { wiki: 'Luke Littler', woorden: ['Littler'], sport: 'sport' },
+  { wiki: 'Luke Humphries', woorden: ['Humphries'], sport: 'sport' },
+  { wiki: 'Michael van Gerwen', woorden: ['Van Gerwen'], sport: 'sport' },
+  { wiki: 'Jannik Sinner', woorden: ['Sinner'], sport: 'sport' },
+  { wiki: 'Carlos Alcaraz', woorden: ['Alcaraz'], sport: 'sport' },
+  { wiki: 'Sifan Hassan', woorden: ['Sifan Hassan'], sport: 'sport' },
+  { wiki: 'Femke Bol', woorden: ['Femke Bol'], sport: 'sport' },
 ];
 const VRIJ = /^(CC BY(-SA)? ?\d|CC0|Public domain|PD)/i;
 const zonderTags = (t) => (t ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -119,5 +138,27 @@ for (const x of items) {
   }
 }
 console.log(`Foto's: ${items.filter((x) => x.foto).length} (${[...new Set(items.filter((x) => x.foto).map((x) => x.foto.wie))].join(', ') || 'geen'})`);
-await writeFile(new URL('../public/nieuws.json', import.meta.url), JSON.stringify({ op: new Date().toISOString(), bron: 'NOS Sport', items }));
+// Liveblogs: de NOS zet ze niet in de RSS-feeds, en elke liveblog is een nieuwe pagina. Daarom per
+// sport de nieuwste liveblog-link van de sportpagina van de NOS, met alleen het tijdstip van begin en
+// laatste bijwerking (uit de pagina-gegevens). Geen kop en geen tekst: de app toont een eigen knop
+// 'Liveblog bij de NOS' die naar de NOS doorlinkt. Alleen liveblogs van de laatste 18 uur.
+const LIVEBLOG_PAGINAS = { f1: 'formule-1', voetbal: 'voetbal', wielrennen: 'wielrennen' };
+const liveblogs = {};
+for (const [sport, pagina] of Object.entries(LIVEBLOG_PAGINAS)) {
+  try {
+    const html = await (await fetch(`https://nos.nl/sport/${pagina}`, { headers: UA, signal: AbortSignal.timeout(20000) })).text();
+    const nummers = [...html.matchAll(/\/liveblog\/(\d+)/g)].map((m) => Number(m[1]));
+    if (!nummers.length) continue;
+    const link = `https://nos.nl/liveblog/${Math.max(...nummers)}`;
+    const blog = await (await fetch(link, { headers: UA, signal: AbortSignal.timeout(20000) })).text();
+    const tijd = (naam) => new Date(blog.match(new RegExp(`"${naam}":"([^"]+)"`))?.[1] ?? '');
+    const [begin, laatst] = [tijd('datePublished'), tijd('dateModified')];
+    if (Number.isNaN(laatst.getTime()) || Date.now() - laatst.getTime() > 18 * 3600000) continue;
+    liveblogs[sport] = { link, begin: (Number.isNaN(begin.getTime()) ? laatst : begin).toISOString(), laatst: laatst.toISOString() };
+  } catch (fout) {
+    console.log(`liveblog ${sport}: niet gelukt (${fout.message})`);
+  }
+}
+console.log(`Liveblogs: ${Object.keys(liveblogs).join(', ') || 'geen'}`);
+await writeFile(new URL('../public/nieuws.json', import.meta.url), JSON.stringify({ op: new Date().toISOString(), bron: 'NOS Sport', items, liveblogs }));
 console.log(`nieuws.json geschreven: ${items.length} koppen.`);

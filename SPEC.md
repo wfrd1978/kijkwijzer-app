@@ -135,6 +135,19 @@ Volgorde van de balk onderin (december 2026): Vandaag · Mijn lijst · Sport · 
 
 De nummers 01–03 bij het sportnieuws zijn weg; het rood komt subtiel terug in een dun rood streepje links van elke kop en in de bron 'NOS'.
 
+## Bijgewerkt naar de eigen app (december 2026, op verzoek van de eigenaar)
+
+De gedeelde app is in één keer gelijkgetrokken met de eigen app van de eigenaar. Daarbij bleef staan wat alleen hier hoort: de eigen opslag (database `kijkwijzer-app`, voorvoegsel `app:`), de gedeelde TMDB-sleutel met de keuze voor een eigen sleutel, de uitleg 'Zet op je beginscherm', de Vrouwen Eredivisie en de Oranje Leeuwinnen, en in Deze week de tv-tips (zonder sport) en het blok Daarna. Niet overgenomen: 'Alle kijkdata wissen' (een eenmalige knop van de eigenaar) en de aan/uit-knop voor de F1-uitslag (die staat nu altijd onderaan Motorsport, als je de Formule 1 volgt).
+
+Nieuw voor gebruikers:
+- **Naam en look:** de app heet nu ook hier **Spotlight** (*Van aftrap tot aftiteling*), met nieuwe letters, een nieuw icoon en een wit startscherm met animatie. Repository, webadres en database blijven Kijkwijzer.
+- **Vandaag:** zelf in te richten (blokken verslepen en aan/uit); bovenaan de belangrijkste sport van vandaag als grote kaart; De stand (top drie per competitie en F1, wisselt elke keer van competitie); link naar het NOS-liveblog.
+- **Sport:** voetbal als tegels zoals Sofascore, standen (football-data, elk uur via `scripts/standen.mjs` → `standen.json`, op minuut 17 zodat het niet botst met de eigen app), KNVB Beker als hele competitie met bekerpagina, vrije foto's van stadions en circuits (`scripts/fotos.mjs` → `fotos.json`, 's nachts), en sporters volgen: F1-coureurs, renners en vechters.
+- **Mijn lijst:** sorteren per tabblad, Zoek op maat, en 'Gezien op' vult de app niet meer zelf in.
+- **Instellingen:** in blokken, keuzes met tegels en logo's, soort app (Alles, Films & series of Sport), een profielpagina met foto, en 'Wat is nieuw'.
+
+Opslag: alleen nieuwe voorkeuren erbij (met `app:` ervoor); de lijst zelf is niet veranderd. Oude backups blijven werken; nieuwe backups nemen ook profielfoto, gevolgde sporters en de indeling van Vandaag mee.
+
 ## Werklijst
 
 (Nog leeg. Wensen van de eigenaar of van gebruikers komen hier.)

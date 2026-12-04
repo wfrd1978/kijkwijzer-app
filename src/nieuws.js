@@ -11,6 +11,7 @@ const COMPETITIE_WOORDEN = {
   SA: ['Serie A'],
   EL: ['Europa League'],
   ECL: ['Conference League'],
+  KNVB: ['KNVB'],
   UNL: ['Nations League'],
   EC: ['EK'],
   WC: ['WK'],

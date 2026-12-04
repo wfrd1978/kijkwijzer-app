@@ -21,7 +21,7 @@ function bewaar(alles) {
   }
 }
 
-// Series die je volgt: op je lijst en nog niet helemaal gezien.
+// Series die je volgt: op je lijst, nog niet helemaal gezien en niet gestopt.
 export function gevolgdeSeries(titels) {
   return titels.filter((t) => t.soort === 'serie' && t.status !== 'Gezien' && t.status !== 'Gestopt');
 }

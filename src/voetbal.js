@@ -13,9 +13,10 @@ export const COMPETITIES = {
   BL1: { naam: 'Bundesliga', kort: 'Bundesliga', zenders: [{ naam: 'Viaplay', zeker: false }], noot: 'Gaat mogelijk naar Videoland' },
   PD: { naam: 'LaLiga', kort: 'LaLiga', zenders: [{ naam: 'Ziggo Sport', zeker: true }] },
   SA: { naam: 'Serie A', kort: 'Serie A', zenders: [{ naam: 'Ziggo Sport', zeker: true }] },
-  // Deze twee komen van TheSportsDB (football-data heeft ze niet gratis).
+  // Deze drie komen van TheSportsDB (football-data heeft ze niet gratis).
   EL: { naam: 'Europa League', kort: 'EL', zenders: [{ naam: 'Ziggo Sport', zeker: false }] },
   ECL: { naam: 'Conference League', kort: 'Conference League', zenders: [{ naam: 'Ziggo Sport', zeker: false }] },
+  KNVB: { naam: 'KNVB Beker', kort: 'KNVB Beker', zenders: [{ naam: 'ESPN', zeker: false }] },
   // Landenteams, ook van TheSportsDB.
   UNL: { naam: 'Nations League', kort: 'Nations League', zenders: [{ naam: 'Ziggo Sport', zeker: false }], landen: true },
   EC: { naam: 'EK', kort: 'EK', zenders: [{ naam: 'NOS', zeker: false }], landen: true },
@@ -23,7 +24,7 @@ export const COMPETITIES = {
 };
 
 // Een losse clubwedstrijd van TheSportsDB in een competitie die we ook helemaal hebben.
-export const COMPETITIE_PER_NAAM = { 'Europa League': 'EL', 'Conference League': 'ECL', 'UEFA Nations League': 'UNL', 'FIFA World Cup': 'WC', 'UEFA European Championships': 'EC' };
+export const COMPETITIE_PER_NAAM = { 'KNVB Beker': 'KNVB', 'Europa League': 'EL', 'Conference League': 'ECL', 'UEFA Nations League': 'UNL', 'FIFA World Cup': 'WC', 'UEFA European Championships': 'EC' };
 
 // Landen die je kunt volgen: de eerstvolgende interland (ook oefen- en kwalificatieduels).
 // id: het nummer bij TheSportsDB.
@@ -197,4 +198,3 @@ export async function haalInterland(land = 'NL', { fetcher = fetch } = {}) {
     zenders: oranjeZender(e.strLeague, land),
   };
 }
-export const haalOranje = (opties) => haalInterland('NL', opties);

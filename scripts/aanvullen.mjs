@@ -3,7 +3,7 @@
 import { access } from 'node:fs/promises';
 import { houdVorige } from './vorige.mjs';
 
-for (const naam of ['voetbal', 'espn', 'npo', 'motorsport', 'nieuws']) {
+for (const naam of ['voetbal', 'espn', 'npo', 'nieuws', 'motorsport', 'standen', 'fotos']) {
   try {
     await access(new URL(`../public/${naam}.json`, import.meta.url));
   } catch {

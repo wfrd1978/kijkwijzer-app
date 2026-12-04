@@ -12,6 +12,8 @@ De eigenaar heeft daarnaast een eigen Kijkwijzer (repository `kijkwijzer`, op /k
 
 Adres: https://wfrd1978.github.io/kijkwijzer-app/
 
+Naam in de app (sinds december 2026, zoals de eigen app): **Spotlight** — *Van aftrap tot aftiteling.* Repository, webadres, database en backup heten nog Kijkwijzer.
+
 ## Gekozen techniek (en waarom, in gewoon Nederlands)
 
 | Onderdeel | Keuze | Waarom |
@@ -25,7 +27,9 @@ Adres: https://wfrd1978.github.io/kijkwijzer-app/
 | Voetbalschema | football-data.org, nachtelijks opgehaald door GitHub (`scripts/voetbal.mjs`), sleutel als GitHub-geheim `FOOTBALL_DATA_KEY` | De app mag football-data niet zelf aanroepen |
 | Vrouwen Eredivisie | Het scorebord van ESPN, per dag nachtelijks opgehaald door GitHub (`scripts/voetbal.mjs`) | Geen gratis officiële bron; ESPN wordt al gebruikt voor de live standen |
 | Bekers en Europa League | TheSportsDB, vanuit de app, per club de eerstvolgende wedstrijd | Gratis aanvulling op football-data |
-| Sportnieuws | Koppen uit de RSS-feeds van NOS Sport, elk uur opgehaald door GitHub (`scripts/nieuws.mjs` → `nieuws.json`) | Volgens artikel 7 van de NOS-voorwaarden alleen de kop, letterlijk, met bronvermelding en link |
+| Sportnieuws | Koppen uit de RSS-feeds van NOS Sport, elk uur opgehaald door GitHub (`scripts/nieuws.mjs` → `nieuws.json`), met alleen de link naar een lopend NOS-liveblog | Volgens artikel 7 van de NOS-voorwaarden alleen de kop, letterlijk, met bronvermelding en link |
+| Standen | football-data.org, elk uur (minuut 17) door GitHub (`scripts/standen.mjs` → `standen.json`), zelfde geheim `FOOTBALL_DATA_KEY` | De app mag football-data niet zelf aanroepen |
+| Sportfoto's en sporters | Vrije foto's van Wikimedia Commons (stadions en circuits 's nachts via `scripts/fotos.mjs`; sporters vanuit de app via Wikipedia), met maker en licentie | Gratis en vrij te gebruiken; geen persfoto's |
 | Nations League, EK, WK en interlands | TheSportsDB (gratis sleutel '123'); toernooien 's nachts via `scripts/voetbal.mjs`, de eerstvolgende interland per gekozen land vanuit de app | Gratis en open |
 | Motorsport (MotoGP, DTM, GT World Challenge, WEC) | TheSportsDB (gratis sleutel '123'), nachtelijks opgehaald door GitHub (`scripts/motorsport.mjs`) | Gratis, met tijden per onderdeel van het weekend |
 | Live standen | Het scorebord van ESPN voor alle competities (niet officieel aangeboden; bewuste keuze van de eigenaar), met OpenLigaDB als reserve; vanuit de app, alleen tijdens een wedstrijd | Alleen ESPN heeft alle competities snel; OpenLigaDB wordt buiten Duitsland nauwelijks bijgehouden |

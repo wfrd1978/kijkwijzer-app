@@ -127,6 +127,10 @@ Posters worden 'open' opgehaald (TMDB staat dat toe) en met hun echte grootte be
 
 Onderaan het tabblad Motorsport een kaart 'Formule 1 · Laatste uitslag': plaats en sessie (race, sprint of kwalificatie, de nieuwste die er is) en de top drie naast elkaar met groot nummer, rondje in de teamkleur, vlaggetje, naam en tijd; de rest van de top tien in te klappen. Bron: Jolpica (gratis; een uitslag verschijnt daar soms pas een paar uur na de sessie). Foto's alleen als vrije foto van Wikipedia/Wikimedia Commons, met maker en licentie in de bronregel; anders de afkorting van de coureur. In Instellingen → Sport → Motorsport zet je 'Uitslagen Formule 1' aan of uit (standaard aan; gaat mee in de backup). De uitleg bij de Formule 1 (live-zender, meer raceklassen kiezen) blijft in deze app staan, voor nieuwe gebruikers.
 
+## Balk onderin (december 2026)
+
+Volgorde van de balk onderin (december 2026): Vandaag · Mijn lijst · Sport · Deze week (Deze week helemaal rechts, op verzoek van de eigenaar).
+
 ## Werklijst
 
 (Nog leeg. Wensen van de eigenaar of van gebruikers komen hier.)

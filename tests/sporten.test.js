@@ -20,3 +20,17 @@ describe('tennis, darten en vechtsport', () => {
     expect(naarUfc({})).toBeNull();
   });
 });
+
+import { naarBoks, VECHT_DELEN, GLORY as _GLORY } from '../src/sporten.js';
+describe('Vechtsport in onderdelen', () => {
+  it('elk gevecht hoort bij een onderdeel', () => {
+    for (const k of _GLORY.koersen) expect(k.deel).toBe('kick');
+    expect(Object.keys(VECHT_DELEN)).toEqual(['kick', 'mma', 'boks']);
+  });
+  it('maakt van een bokspartij een regel in de kalender', () => {
+    const b = naarBoks({ strEvent: 'David Benavidez vs Michał Cieślak', dateEvent: '2026-12-05', strCountry: 'United States', strVenue: 'Desert Diamond Arena' });
+    expect(b).toMatchObject({ naam: 'David Benavidez – Michał Cieślak', soort: 'Boksen · Desert Diamond Arena', deel: 'boks' });
+    expect(b.noot).toMatch(/nacht van zaterdag op zondag/);
+    expect(naarBoks({})).toBeNull();
+  });
+});

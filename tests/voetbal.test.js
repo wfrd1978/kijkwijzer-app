@@ -60,3 +60,21 @@ describe('oranjeZender', () => {
     expect(oranjeZender('International Friendlies')[0].naam).toBe('NOS');
   });
 });
+
+import { isClubId as _isClubId, ploegenPerCompetitie as _ppc } from '../src/voetbal.js';
+describe('Tweede Divisie: clubs van TheSportsDB', () => {
+  it('accepteert tsdb-clubs als club', () => {
+    expect(_isClubId(142696)).toBe(true);
+    expect(_isClubId('tsdb-142696')).toBe(true);
+    expect(_isClubId('iets')).toBe(false);
+  });
+  it('maakt clubs uit de Tweede Divisie kiesbaar, maar niet die uit de Europa League', () => {
+    const p = (id, naam) => ({ id, naam });
+    const per = _ppc([
+      { competitie: 'TD', thuis: p('tsdb-1', 'GVVV'), uit: p('tsdb-2', 'AFC') },
+      { competitie: 'EL', thuis: p('tsdb-3', 'Roma'), uit: p('tsdb-4', 'Lille') },
+    ]);
+    expect(per.TD.map((x) => x.naam)).toEqual(['AFC', 'GVVV']);
+    expect(per.EL).toBeUndefined();
+  });
+});

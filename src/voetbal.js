@@ -17,6 +17,8 @@ export const COMPETITIES = {
   EL: { naam: 'Europa League', kort: 'EL', zenders: [{ naam: 'Ziggo Sport', zeker: false }] },
   ECL: { naam: 'Conference League', kort: 'Conference League', zenders: [{ naam: 'Ziggo Sport', zeker: false }] },
   KNVB: { naam: 'KNVB Beker', kort: 'KNVB Beker', zenders: [{ naam: 'ESPN', zeker: false }] },
+  // De Tweede Divisie (onder andere GVVV), ook van TheSportsDB; de clubs zijn te kiezen. Meestal niet op tv.
+  TD: { naam: 'Tweede Divisie', kort: 'Tweede Divisie', zenders: [], eigenClubs: true },
   // Landenteams, ook van TheSportsDB.
   UNL: { naam: 'Nations League', kort: 'Nations League', zenders: [{ naam: 'Ziggo Sport', zeker: false }], landen: true },
   EC: { naam: 'EK', kort: 'EK', zenders: [{ naam: 'NOS', zeker: false }], landen: true },
@@ -58,12 +60,14 @@ export const VOLG_LANDEN = {
 // landen: landenteams (VOLG_LANDEN). Wie nog nooit landen koos, volgt Oranje (zoals altijd al).
 
 const OPSLAG = 'voetbal';
+// Een club: het nummer bij football-data, of 'tsdb-…' voor een club van TheSportsDB (Tweede Divisie).
+export const isClubId = (id) => Number.isInteger(id) || /^tsdb-\d+$/.test(id ?? '');
 
 export function leesVoetbalKeuzes() {
   try {
     const k = JSON.parse(localStorage.getItem(OPSLAG) || '{}');
     return {
-      clubs: Array.isArray(k.clubs) ? k.clubs.filter(Number.isInteger) : [],
+      clubs: Array.isArray(k.clubs) ? k.clubs.filter(isClubId) : [],
       alles: Array.isArray(k.alles) ? k.alles.filter((c) => c in COMPETITIES) : [],
       landen: Array.isArray(k.landen) ? k.landen.filter((c) => c in VOLG_LANDEN) : ['NL'],
     };
@@ -88,7 +92,7 @@ export function ploegenPerCompetitie(wedstrijden) {
   const per = {};
   for (const w of wedstrijden) {
     for (const p of [w.thuis, w.uit]) {
-      if (!Number.isInteger(p.id)) continue;
+      if (!Number.isInteger(p.id) && !(COMPETITIES[w.competitie]?.eigenClubs && isClubId(p.id))) continue;
       (per[w.competitie] ??= new Map()).set(p.id, p);
     }
   }

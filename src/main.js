@@ -21,7 +21,8 @@ import { weekDagen, weekTekst } from './vandaag.js';
 import { kanaalVoor } from './espn.js';
 import { haalExtraWedstrijden, alBekend, EXTRA_ZENDERS } from './beker.js';
 import { vanVandaag, ruimOudeDagenOp, dagSleutel } from './dagcache.js';
-import { nieuwsVoorJou } from './nieuws.js';
+import { nieuwsVoorJou, clubNamen } from './nieuws.js';
+import { verhalenVoorJou, SPORT_NAAM, vers } from './verhalen.js';
 import { SERIES, leesMotorKeuzes, zetMotorKeuzes, komendeMotorraces, isTraining, f1Volgen, zetF1Volgen } from './motorsport.js';
 import { bronVoor, inLiveVenster, vanVandaagNog, uitOpenLigaDB, uitEspn, vindStand, standTekst } from './live.js';
 import { SFEREN, SOORT_KEUZES, VOOR_WIE, PERIODES, maakVraag, genresVoor, periodeGrenzen, smaakUitOordeel, weegUitkomsten, begrepen } from './opmaat.js';
@@ -1170,7 +1171,7 @@ const VANDAAG_BLOKKEN = [
   { id: 'verder', naam: 'Verder kijken', uitleg: 'Series waar je mee bezig bent', films: true },
   { id: 'afleveringen', naam: 'Nieuwe afleveringen', uitleg: 'Van series op je lijst', films: true },
   { id: 'sport', naam: 'Sport vandaag', uitleg: 'Wedstrijden, races en koersen die je volgt', sport: true },
-  { id: 'sportnieuws', naam: 'Sportnieuws', uitleg: 'Koppen van NOS Sport', sport: true },
+  { id: 'sportnieuws', naam: 'Sportnieuws', uitleg: 'Verhalen om in de app te lezen, en de nieuwste koppen', sport: true },
   { id: 'kijktips', naam: 'Kijktips', uitleg: 'Uit je lijst, bij jouw diensten', sleutel: true, films: true },
   { id: 'npo', naam: 'Vanavond op de NPO', uitleg: 'Tips voor vanavond, en nieuw op NPO Plus', films: true },
   { id: 'stand', naam: 'De stand', uitleg: 'Top drie van je competities', sport: true },
@@ -1414,7 +1415,7 @@ async function toonVandaag({ plek = null } = {}) {
              <div id="sport-vandaag"><p class="bezig">Ophalen…</p></div>
            </section>
            <section class="vandaag-blok" id="sportnieuws-blok" hidden>
-             ${blokKop('Sportnieuws', { href: 'https://nos.nl/sport', tekst: 'Meer bij NOS' })}
+             ${blokKop('Sportnieuws', { href: '#/verhalen', tekst: 'Alle verhalen' })}
              <div id="sportnieuws"></div>
            </section>`
         : ''
@@ -1628,7 +1629,11 @@ async function toonVandaag({ plek = null } = {}) {
     document.getElementById('afleveringen-blok').hidden = !html;
   };
   const nieuwsBlok = async () => {
-    const html = await sportnieuwsHtml();
+    const [lezen, koppen] = await Promise.all([verhalenHtml().catch(() => ''), sportnieuwsHtml()]);
+    const html = [
+      lezen && `<h3 class="nieuws-sub"><span>Lees in de app</span><small>Samengevat in eigen woorden, uit meerdere bronnen</small></h3>${lezen}`,
+      koppen && `<h3 class="nieuws-sub"><span>Koppen van de NOS</span><small>Tik op een kop: het bericht opent op de site van de NOS ↗</small></h3>${koppen}`,
+    ].filter(Boolean).join('');
     if (nr !== schermNr || !html) return;
     document.getElementById('sportnieuws').innerHTML = html;
     document.getElementById('sportnieuws-blok').hidden = false;
@@ -2551,6 +2556,143 @@ async function sportnieuwsHtml() {
       </a></li>`
     )
     .join('')}</ol>${bronnen.length ? `<details class="uitslag-bronnen nieuws-bronnen"><summary>Foto's: Wikimedia Commons ›</summary><p>${bronnen.join('<br />')}</p></details>` : ''}`;
+}
+
+// De WK-stand van de Formule 1 zoals al bewaard (zonder op te halen).
+function f1StandBewaard() {
+  try {
+    return JSON.parse(localStorage.getItem('uur:f1-stand-v2') || 'null')?.data ?? null;
+  } catch {
+    return null;
+  }
+}
+
+// --- Sportverhalen: in eigen woorden samengevat, met bronnen; twee keer per dag geschreven door een
+// geplande taak in de andere Kijkwijzer (/kijkwijzer/verhalen.json; algemeen, voor iedereen hetzelfde). Te lezen in de app, anders dan de koppen hierboven.
+let verhalenGeladen = null;
+async function haalVerhalen() {
+  if (verhalenGeladen && Date.now() - verhalenGeladen.op < 10 * 60000) return verhalenGeladen.data;
+  const antwoord = await fetch('/kijkwijzer/verhalen.json', { cache: 'no-cache' });
+  if (!antwoord.ok) throw new Error(`status ${antwoord.status}`);
+  const data = await antwoord.json();
+  verhalenGeladen = { op: Date.now(), data };
+  return data;
+}
+
+// Wat je volgt, als sporten en namen (clubs, landen, coureurs en sporters).
+async function watIkVolg() {
+  const keuzes = leesVoetbalKeuzes();
+  const schema = keuzes.clubs.length ? await haalVoetbalSchema().catch(() => null) : null;
+  const ploegen = new Map((schema?.wedstrijden ?? []).flatMap((w) => [w.thuis, w.uit]).map((p) => [p.id, p]));
+  const clubs = keuzes.clubs.map((id) => ploegen.get(id)).filter(Boolean).flatMap((p) => clubNamen(p));
+  const landen = keuzes.landen.map((c) => (c === 'NL' ? 'Oranje' : VOLG_LANDEN[c]?.naam));
+  const codes = leesCoureurs();
+  const coureurs = (f1StandBewaard()?.tabel ?? []).filter((r) => codes.includes(r.code)).flatMap((r) => [r.naam, r.kort.replace(/^\S+\.\s/, '')]);
+  const sporters = Object.keys(SPORTERS).flatMap((k) => gevolgdeSporters(k).map((p) => p.naam));
+  const fiets = leesFietsKeuzes();
+  const sporten = [
+    keuzes.clubs.length || keuzes.alles.length || keuzes.landen.length ? 'voetbal' : '',
+    f1Volgen() ? 'f1' : '', leesMotorKeuzes().length ? 'motorsport' : '',
+    fiets.includes('weg') || fiets.includes('mtb') ? 'wielrennen' : '', fiets.includes('veld') ? 'veldrijden' : '',
+    schaatsenVolgen() ? 'schaatsen' : '', ...Object.keys(ANDERE_SPORTEN).filter(volgSport),
+  ].filter(Boolean);
+  return { sporten, namen: [...clubs, ...landen, ...coureurs, ...sporters].filter(Boolean) };
+}
+
+const verhaalDatum = (v) => {
+  const dag = v.datum === vandaag() ? 'Vandaag' : new Date(`${v.datum}T12:00:00Z`).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Amsterdam' });
+  return v.tijd ? `${dag} ${v.tijd}` : dag;
+};
+const bronNamen = (v) => [...new Set((v.bronnen ?? []).map((b) => b.naam).filter(Boolean))].join(', ');
+function verhaalRegel(v) {
+  return `<li><a class="verhaal-regel sport-${veilig(v.sport)}" href="#/verhaal/${encodeURIComponent(v.id)}">
+    <span class="verhaal-meta"><b>${veilig(SPORT_NAAM[v.sport] ?? 'Sport')}</b> · ${veilig(verhaalDatum(v))}${v.over?.length ? ` · ${veilig(v.over[0])}` : ''}</span>
+    <strong>${veilig(v.titel)}</strong>
+    ${v.intro ? `<span class="verhaal-intro">${veilig(v.intro)}</span>` : ''}
+    <span class="verhaal-bron">Met ${veilig(bronNamen(v) || 'bronnen')} · Lees ›</span>
+  </a></li>`;
+}
+
+async function verhalenHtml() {
+  const data = await haalVerhalen();
+  const lijst = verhalenVoorJou(data.verhalen, await watIkVolg(), 3);
+  return lijst.length ? `<ol class="verhalen">${lijst.map(verhaalRegel).join('')}</ol>` : '';
+}
+
+// Alle verhalen: eerst wat bij jou past, daarna de rest, per dag.
+async function toonVerhalen() {
+  const nr = schermNr;
+  app.innerHTML = `
+    <header class="kop">${terugKnop('#/', 'Vandaag')}</header>
+    ${schermKop('Sportnieuws', 'Lees in de app')}
+    <p class="zacht verhalen-uitleg">Twee keer per dag, 's ochtends en 's avonds laat, vat Kijkwijzer het belangrijkste sportnieuws in eigen woorden samen. Onder elk verhaal staan de bronnen, met een link naar het hele bericht.</p>
+    <div id="verhalen-lijst"><p class="leeg">Laden…</p></div>`;
+  let data;
+  try {
+    data = await haalVerhalen();
+  } catch {
+    data = null;
+  }
+  if (nr !== schermNr) return;
+  const vak = document.getElementById('verhalen-lijst');
+  const alle = (data?.verhalen ?? []).filter((v) => v?.id && v.titel && v.artikel?.length && vers(v, new Date(), 8));
+  if (!alle.length) {
+    vak.innerHTML = '<p class="leeg">Er staan nog geen verhalen klaar. Kijk vanavond of morgenochtend nog eens.</p>';
+    return;
+  }
+  const volg = await watIkVolg();
+  const voorJou = volg.sporten.length || volg.namen.length ? verhalenVoorJou(alle, volg, 6).filter((v) => v.score > 0) : [];
+  const ids = new Set(voorJou.map((v) => v.id));
+  const rest = alle.filter((v) => !ids.has(v.id)).sort((a, b) => `${b.datum}${b.tijd ?? ''}`.localeCompare(`${a.datum}${a.tijd ?? ''}`));
+  if (nr !== schermNr) return;
+  vak.innerHTML = `
+    ${voorJou.length ? `<h3 class="nieuws-sub"><span>Voor jou</span><small>Over jouw clubs, sporters en sporten</small></h3><ol class="verhalen">${voorJou.map(verhaalRegel).join('')}</ol>` : ''}
+    ${rest.length ? `<h3 class="nieuws-sub"><span>${voorJou.length ? 'Ander sportnieuws' : 'Alle verhalen'}</span><small>Het nieuwste eerst</small></h3><ol class="verhalen">${rest.map(verhaalRegel).join('')}</ol>` : ''}`;
+}
+
+// Eén verhaal, te lezen in de app, met de bronnen eronder.
+async function toonVerhaal(id) {
+  const nr = schermNr;
+  app.innerHTML = `<header class="kop">${terugKnop('#/verhalen', 'Sportnieuws')}</header><p class="leeg">Laden…</p>`;
+  let v;
+  try {
+    v = (await haalVerhalen()).verhalen?.find((x) => x?.id === id);
+  } catch {
+    v = null;
+  }
+  if (nr !== schermNr) return;
+  if (!v || !v.artikel?.length) {
+    app.innerHTML = `<header class="kop">${terugKnop('#/verhalen', 'Sportnieuws')}</header><p class="leeg">Dit verhaal staat er niet meer. Oudere verhalen worden na een paar dagen opgeruimd.</p>`;
+    return;
+  }
+  const woorden = v.artikel.join(' ').split(/\s+/).length;
+  const bronnen = (v.bronnen ?? []).filter((b) => veiligeUrl(b.url)?.startsWith('https://'));
+  app.innerHTML = `
+    <header class="kop">${terugKnop('#/verhalen', 'Sportnieuws')}</header>
+    <article class="verhaal sport-${veilig(v.sport)}">
+      <div class="verhaal-beeld" id="verhaal-beeld"><span>${veilig(SPORT_NAAM[v.sport] ?? 'Sport')}</span></div>
+      <p class="verhaal-meta"><b>${veilig(SPORT_NAAM[v.sport] ?? 'Sport')}</b> · ${veilig(verhaalDatum(v))} · ${Math.max(1, Math.round(woorden / 200))} min lezen</p>
+      <h1>${veilig(v.titel)}</h1>
+      ${v.intro ? `<p class="verhaal-lead">${veilig(v.intro)}</p>` : ''}
+      ${v.artikel.map((a) => `<p>${veilig(a)}</p>`).join('')}
+      <section class="verhaal-bronnen">
+        <h2>Bronnen</h2>
+        <p class="zacht">Kijkwijzer vatte dit samen uit deze berichten. Lees daar het hele verhaal.</p>
+        <ul>${bronnen.map((b) => `<li><a href="${veiligeUrl(b.url)}" target="_blank" rel="noopener noreferrer">${veilig(b.naam || new URL(b.url).hostname)} ↗</a></li>`).join('')}</ul>
+      </section>
+      <p class="bron" id="verhaal-fotobron"></p>
+    </article>`;
+  // Een vrije foto (Wikimedia Commons) van wie het verhaal over gaat, of het stadion van de club.
+  const namen = (v.namen ?? []).slice(0, 3);
+  const fotos = namen.length ? await haalCoureurFotos(namen).catch(() => ({})) : {};
+  await laadSportFotos().catch(() => null);
+  if (nr !== schermNr) return;
+  const naam = namen.find((n) => fotos[n]);
+  const club = naam ? null : namen.map((n) => clubInKop(n)).find(Boolean) ?? clubInKop(v.titel);
+  const f = naam ? { url: String(fotos[naam].foto).replace(/\/\d+px-/, '/960px-'), maker: fotos[naam].maker, licentie: fotos[naam].licentie, wat: naam } : club ? { url: club.foto, maker: club.maker, licentie: club.licentie, wat: club.plek } : null;
+  if (!f || !veiligeUrl(f.url)) return;
+  document.getElementById('verhaal-beeld').innerHTML = `<img src="${veiligeUrl(f.url)}" alt="" decoding="async" referrerpolicy="no-referrer" class="${naam ? 'is-persoon' : ''}" />`;
+  document.getElementById('verhaal-fotobron').textContent = `Foto: ${f.wat} · ${f.maker} · ${f.licentie} (Wikimedia Commons)`;
 }
 
 // Een club uit fotos.json die in de kop genoemd wordt (korte of volledige naam, als los woord).
@@ -5317,6 +5459,7 @@ async function route() {
   window.scrollTo(0, 0);
   const titelId = location.hash.match(/^#\/titel\/(\d+)(\/sterren)?$/);
   const acteurId = location.hash.match(/^#\/acteur\/(\d+)$/);
+  const verhaalId = location.hash.match(/^#\/verhaal\/([^/]+)$/);
   const standCode = location.hash.match(/^#\/stand\/(DED|CL|PL|BL1|PD|SA|f1|KNVB)$/);
   const welkomStap = location.hash.match(/^#\/welkom(?:\/(\w+))?$/);
   document.body.classList.toggle('welkom-modus', Boolean(welkomStap));
@@ -5327,7 +5470,7 @@ async function route() {
   if (location.hash === '#/sport' && !sportOpVandaag()) history.replaceState(null, '', '#/');
   if (['#/films', '#/ontdekken', '#/opmaat'].includes(location.hash) && !filmsAan()) history.replaceState(null, '', '#/');
   const plek =
-    { '#/films': 'films', '#/ontdekken': 'ontdekken', '#/opmaat': 'opmaat', '#/week': 'week', '#/sport': 'sport', '#/instellingen': 'instellingen', '#/instellingen/backup': 'instellingen', '#/profiel': 'profiel' }[location.hash] || (standCode ? 'stand' : titelId || acteurId ? 'films' : 'vandaag');
+    { '#/films': 'films', '#/ontdekken': 'ontdekken', '#/opmaat': 'opmaat', '#/week': 'week', '#/sport': 'sport', '#/instellingen': 'instellingen', '#/instellingen/backup': 'instellingen', '#/profiel': 'profiel', '#/verhalen': 'vandaag' }[location.hash] || (standCode ? 'stand' : titelId || acteurId ? 'films' : 'vandaag');
   document.querySelectorAll('.balk a').forEach((a) => a.classList.toggle('actief', a.dataset.plek === (['ontdekken', 'opmaat'].includes(plek) ? 'films' : plek === 'stand' ? 'sport' : plek)));
   // Naar een ander tabblad onderin: een openstaande zoekterm vergeten, zodat je bij terugkomen je lijst ziet.
   // (Een titel of acteur openen vanuit het zoeken hoort bij Mijn lijst; dan blijft hij staan.)
@@ -5337,6 +5480,8 @@ async function route() {
   }
   if (welkomStap) toonWelkom(welkomStap[1] ?? 'naam');
   else if (location.hash === '#/profiel') toonProfiel();
+  else if (location.hash === '#/verhalen') toonVerhalen();
+  else if (verhaalId) toonVerhaal(decodeURIComponent(verhaalId[1]));
   else if (plek === 'instellingen') toonInstellingen().then(() => location.hash === '#/instellingen/backup' && document.getElementById('backup-blok')?.scrollIntoView());
   else if (plek === 'sport') toonSport();
   else if (plek === 'week') toonWeek();

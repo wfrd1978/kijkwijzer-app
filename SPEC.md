@@ -152,6 +152,8 @@ Opslag: alleen nieuwe voorkeuren erbij (met `app:` ervoor); de lijst zelf is nie
 
 Na ruim anderhalve seconde vliegt de naam KIJKWIJZER. van het midden naar zijn plek bovenin Vandaag en krimpt daar tot de echte kop; streep en ondertitel vallen weg en de witte achtergrond wordt doorzichtig. Op een andere pagina of met 'minder beweging' alleen vervagen; zonder JavaScript vervaagt het na vier seconden vanzelf.
 
+- **Sportverhalen: nieuws lezen in de app (december 2026).** Op Vandaag bij Sportnieuws twee kopjes: **Lees in de app** (het belangrijkste sportnieuws in eigen woorden, met bronnen, te lezen in de app) en **Koppen van de NOS** (opent op nos.nl). De verhalen komen uit de andere Kijkwijzer (`/kijkwijzer/verhalen.json`), twee keer per dag geschreven door een geplande taak van de eigenaar; ze zijn algemeen. De app zet verhalen over je eigen clubs, landen, coureurs en sporters bovenaan, daarna over je sporten (`src/verhalen.js`). 'Alle verhalen' toont Voor jou en Ander sportnieuws; elk verhaal heeft de bronnen met links onderaan.
+
 ## Werklijst
 
 (Nog leeg. Wensen van de eigenaar of van gebruikers komen hier.)

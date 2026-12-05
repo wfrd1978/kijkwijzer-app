@@ -6,7 +6,7 @@ import { kaal } from './titels.js';
 const BASIS = 'https://www.thesportsdb.com/api/v1/json/123';
 
 // Competities die football-data al levert: die niet dubbel tonen.
-const AL_IN_SCHEMA = ['German Bundesliga', 'Dutch Eredivisie', 'UEFA Champions League', 'English Premier League', 'Spanish La Liga', 'Italian Serie A'];
+const AL_IN_SCHEMA = ['German Bundesliga', 'Dutch Eredivisie', 'Dutch Tweede Divisie', 'UEFA Champions League', 'English Premier League', 'Spanish La Liga', 'Italian Serie A'];
 
 // Nederlandse namen voor de bekendste andere competities.
 const NAMEN = {

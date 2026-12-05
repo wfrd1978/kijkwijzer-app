@@ -73,7 +73,9 @@ for (const [i, code] of COMPETITIES.entries()) {
 // we halen de ronde van de eerstvolgende wedstrijd op, en de ronde daarna.
 const TSDB = 'https://www.thesportsdb.com/api/v1/json/123';
 // KNVB: de KNVB Beker (4902); ronde 32 = 1/16 finales, daarna 16, 8, 4, 2.
-const UEFA = { KNVB: 4902, EL: 4481, ECL: 5071, UNL: 4490, EC: 4502, WC: 4429 };
+// TD: de Tweede Divisie (5098); daarvan de komende vier speelrondes.
+const UEFA = { KNVB: 4902, EL: 4481, ECL: 5071, UNL: 4490, EC: 4502, WC: 4429, TD: 5098 };
+const RONDES = { TD: 4 };
 const LANDENTOERNOOI = new Set(['UNL', 'EC', 'WC']);
 // Bekers: de hele lopende ronde (ook gespeelde duels, met uitslag) voor de bekerpagina in de app.
 const BEKERS = new Set(['KNVB']);
@@ -196,7 +198,7 @@ for (const [code, liga] of Object.entries(UEFA)) {
     const ronde = Number(eerst.intRound);
     const gezien = new Set();
     const hier = [];
-    for (const r of [ronde, ronde + 1]) {
+    for (const r of Array.from({ length: RONDES[code] ?? 2 }, (_, i) => ronde + i)) {
       for (const e of (await haalTsdb(`eventsround.php?id=${liga}&r=${r}&s=${encodeURIComponent(eerst.strSeason)}`)).events ?? []) {
         onthoudLogo(e.strHomeTeam, e.strHomeTeamBadge);
         onthoudLogo(e.strAwayTeam, e.strAwayTeamBadge);

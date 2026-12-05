@@ -161,3 +161,5 @@ De ij van KIJK in KIJKWIJZER is kleiner, met twee rode ogen als puntjes (gefocus
 ## Werklijst
 
 (Nog leeg. Wensen van de eigenaar of van gebruikers komen hier.)
+- **Tweede Divisie en GVVV** (5 dec 2026, uit de eigen app): de Tweede Divisie staat in het voetbalschema (TheSportsDB, competitie 5098, 's nachts via `scripts/voetbal.mjs`, de komende vier speelrondes). De clubs zijn te kiezen bij Je clubs (id `tsdb-…`), zoals GVVV uit Veenendaal; de hele competitie kan ook aan. Geen live stand en geen competitiestand; meestal niet op tv.
+- **Vechtsport in onderdelen** (5 dec 2026, uit de eigen app): Kickboksen (GLORY, nu ook GLORY Rivals 7 en GLORY 111 in 2027), MMA (UFC) en Boksen (nieuw: de eerstvolgende grote bokspartij van TheSportsDB, competitie 4445; zender verschilt per avond). In Instellingen → Andere sporten per onderdeel een tegel (`vechtDelen`, standaard alle drie; niets gekozen = vechtsport uit). In Sport bovenaan Alles · Kickboksen · MMA · Boksen (`vechtDeel`). Beide gaan mee in de backup; bestaande instellingen blijven gelden.

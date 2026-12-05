@@ -32,10 +32,17 @@ export const DARTEN = {
   ],
 };
 
+// Kickboksen: GLORY, met de hand bijgewerkt (gecontroleerd december 2026: GLORY en Wikipedia '2027 in Glory').
+// KIJK zond GLORY in 2026 uit; voor 2027 nog niet bevestigd.
+const KIJK_2027 = [{ naam: 'KIJK', zeker: false }];
 export const GLORY = {
-  seizoen: '2026',
+  seizoen: '2026-2027',
   bron: 'GLORY en KIJK',
-  koersen: [{ naam: 'GLORY Rivals', van: '2026-11-28', soort: 'GLORY kickboksen', zenders: [{ naam: 'KIJK', zeker: true }], noot: 'Pay-per-view bij KIJK.' }],
+  koersen: [
+    { naam: 'GLORY Rivals', van: '2026-11-28', soort: 'GLORY kickboksen', zenders: [{ naam: 'KIJK', zeker: true }], noot: 'Pay-per-view bij KIJK.', deel: 'kick' },
+    { naam: 'GLORY Rivals 7', van: '2027-01-16', soort: 'GLORY kickboksen · Almere', zenders: KIJK_2027, deel: 'kick' },
+    { naam: 'GLORY 111', van: '2027-02-06', soort: 'GLORY kickboksen · Rotterdam', zenders: KIJK_2027, noot: 'Eerste ronde van de GLORY Invitational.', deel: 'kick' },
+  ],
 };
 export const UFC_ZENDERS = [{ naam: 'HBO Max', zeker: true }];
 
@@ -52,6 +59,42 @@ export function naarUfc(e) {
     soort: /^UFC \d+/.test(e.strEvent) ? 'UFC · grote avond' : 'UFC · Fight Night',
     zenders: UFC_ZENDERS,
     noot: amerika ? `In de nacht van ${dag(e.dateEvent)} op ${dag(volgende)}.` : '',
+    deel: 'mma',
+  };
+}
+
+// Vechtsport in onderdelen: kickboksen (GLORY), MMA (UFC) en boksen. Standaard alle drie.
+export const VECHT_DELEN = { kick: 'Kickboksen', mma: 'MMA', boks: 'Boksen' };
+export function leesVechtKeuzes() {
+  try {
+    if (localStorage.getItem('vechtsport') === 'uit') return [];
+    const k = JSON.parse(localStorage.getItem('vechtDelen') || 'null');
+    return Array.isArray(k) ? k.filter((x) => x in VECHT_DELEN) : Object.keys(VECHT_DELEN);
+  } catch {
+    return Object.keys(VECHT_DELEN);
+  }
+}
+// Niets gekozen: vechtsport helemaal uit (zoals de schakelaar van vroeger).
+export function zetVechtKeuzes(keuzes) {
+  const goed = keuzes.filter((x) => x in VECHT_DELEN);
+  localStorage.setItem('vechtDelen', JSON.stringify(goed));
+  localStorage.setItem('vechtsport', goed.length ? 'aan' : 'uit');
+}
+
+// De eerstvolgende grote bokspartij (van TheSportsDB). Waar te zien verschilt per avond; vaak DAZN.
+export const BOKS_ZENDERS = [{ naam: 'DAZN', zeker: false }];
+export function naarBoks(e) {
+  if (!e?.strEvent || !/^\d{4}-\d{2}-\d{2}$/.test(e.dateEvent ?? '')) return null;
+  const amerika = /United States|USA|Canada|Mexico/i.test(e.strCountry ?? '');
+  const dag = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('nl-NL', { weekday: 'long', timeZone: 'UTC' });
+  const volgende = new Date(Date.parse(`${e.dateEvent}T12:00:00Z`) + 86400000).toISOString().slice(0, 10);
+  return {
+    naam: e.strEvent.replace(/\s+vs\.?\s+/i, ' – '),
+    van: e.dateEvent,
+    soort: `Boksen${e.strVenue ? ` · ${e.strVenue}` : ''}`,
+    zenders: BOKS_ZENDERS,
+    noot: [amerika ? `In de nacht van ${dag(e.dateEvent)} op ${dag(volgende)}.` : '', 'Zender verschilt per avond.'].filter(Boolean).join(' '),
+    deel: 'boks',
   };
 }
 

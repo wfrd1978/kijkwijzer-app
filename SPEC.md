@@ -150,7 +150,11 @@ Opslag: alleen nieuwe voorkeuren erbij (met `app:` ervoor); de lijst zelf is nie
 
 ## Startscherm loopt over in de app (december 2026, overgenomen uit de eigen app)
 
-Na ruim anderhalve seconde vliegt de naam KIJKWIJZER. van het midden naar zijn plek bovenin Vandaag en krimpt daar tot de echte kop; streep en ondertitel vallen weg en de witte achtergrond wordt doorzichtig. Op een andere pagina of met 'minder beweging' alleen vervagen; zonder JavaScript vervaagt het na vier seconden vanzelf.
+Als de ogen hebben geknipperd (zie Logo met ogen) vliegt de naam KIJKWIJZER van het midden naar zijn plek bovenin Vandaag en krimpt daar tot de echte kop; streep en ondertitel vallen weg en de witte achtergrond wordt doorzichtig. Op een andere pagina of met 'minder beweging' alleen vervagen; zonder JavaScript vervaagt het na zes en een halve seconde vanzelf.
+
+## Logo met ogen (december 2026, overgenomen uit de eigen app)
+
+De ij van KIJK in KIJKWIJZER is kleiner, met twee rode ogen als puntjes (gefocuste blik). Op het startscherm rollen de ogen als rode ballen over de letters binnen; de ij is dan nog even groot als de andere letters en krimpt zodra de ogen erop vallen. Ze fronsen en knipperen twee keer; daarna (plus een korte pauze) vliegt de naam naar de kop, met vijf seconden als uiterste. Ook in de kop van Vandaag en Over de app (`.ijk` in `src/style.css`). Het icoon is KijK met de rode ogen; de naam blijft Kijkwijzer. Een icoon op het beginscherm verandert pas als je de app opnieuw op het beginscherm zet.
 
 - **Sportverhalen: nieuws lezen in de app (december 2026).** Op Vandaag bij Sportnieuws twee kopjes: **Lees in de app** (het belangrijkste sportnieuws in eigen woorden, met bronnen, te lezen in de app) en **Koppen van de NOS** (opent op nos.nl). De verhalen komen uit de andere Kijkwijzer (`/kijkwijzer/verhalen.json`), twee keer per dag geschreven door een geplande taak van de eigenaar; ze zijn algemeen. De app zet verhalen over je eigen clubs, landen, coureurs en sporters bovenaan, daarna over je sporten (`src/verhalen.js`). 'Alle verhalen' toont Voor jou en Ander sportnieuws; elk verhaal heeft de bronnen met links onderaan.
 

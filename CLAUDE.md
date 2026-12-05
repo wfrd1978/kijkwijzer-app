@@ -12,7 +12,7 @@ De eigenaar heeft daarnaast een eigen Kijkwijzer (repository `kijkwijzer`, op /k
 
 Adres: https://wfrd1978.github.io/kijkwijzer-app/
 
-Naam in de app: **Kijkwijzer** — *Van aftrap tot aftiteling.* (De eigen app heet bij wijze van proef Spotlight; deze app bewust niet.)
+Naam in de app: **Kijkwijzer** — *Van aftrap tot aftiteling.* De kleine ij van KIJK heeft twee rode ogen als puntjes; het icoon is KijK met de rode ogen (december 2026, uit de eigen app).
 
 ## Gekozen techniek (en waarom, in gewoon Nederlands)
 

@@ -10,7 +10,7 @@ const LATER = 'backupLater';
 export const HERINNER_NA_DAGEN = 14;
 
 // Keuzes in de lijst en de weergave: klein, maar fijn om mee te verhuizen.
-const VOORKEUREN = ['filmsTab', 'sportTab', 'soort', 'sortering', 'weergave', 'diensten', 'sportzenders', 'voetbal', 'tvVoorkeuren', 'vandaagSport', 'appSoort', 'ontdekSoort', 'ontdekBron', 'naam', 'welkomKlaar', 'liveStanden', 'motorsport', 'f1Volgen', 'sportnieuws', 'sorteerWil', 'sorteerGezien', 'fietsen', 'schaatsen', 'fietsDeel', 'tennis', 'darten', 'vechtsport', 'vechtDelen', 'vechtDeel', 'vandaagBlokken', 'profielFoto', 'kijkprofiel', 'f1Coureurs', 'sporters'];
+const VOORKEUREN = ['filmsTab', 'sportTab', 'soort', 'sortering', 'weergave', 'diensten', 'sportzenders', 'voetbal', 'tvVoorkeuren', 'vandaagSport', 'appSoort', 'ontdekSoort', 'ontdekBron', 'naam', 'welkomKlaar', 'liveStanden', 'afgelopenSport', 'motorsport', 'f1Volgen', 'sportnieuws', 'sorteerWil', 'sorteerGezien', 'fietsen', 'schaatsen', 'fietsDeel', 'tennis', 'darten', 'vechtsport', 'vechtDelen', 'vechtDeel', 'vandaagBlokken', 'profielFoto', 'kijkprofiel', 'f1Coureurs', 'sporters'];
 
 function lees(sleutel) {
   try {

@@ -1354,7 +1354,6 @@ html.wn-open, html.wn-open body { overflow: hidden; }
 .topbalk { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 6px 0 0; min-height: 44px; }
 .logo { display: inline-flex; align-items: center; gap: 6px; color: var(--tekst); text-decoration: none; }
 .logo-woord { font-family: var(--kop); font-weight: 900; font-size: 1.55rem; line-height: 1; text-transform: uppercase; letter-spacing: 0.02em; }
-.logo-woord b { color: var(--accent); }
 .topbalk-rechts { display: inline-flex; align-items: center; gap: 10px; }
 .topbalk .tandwiel { width: 40px; height: 40px; }
 .schermkop.onder-balk { margin-top: 18px; }
@@ -1512,7 +1511,6 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
 .uitslag-lijst li.is-mijn .uitslag-naam, .f1-stand li.is-mijn .stand-club strong { color: var(--accent); font-weight: 700; }
 .payoff-regel { margin: 0 2px 12px; color: var(--zacht); font-size: 0.9rem; }
 .payoff-regel strong { font-family: var(--kop); font-weight: 900; text-transform: uppercase; color: var(--tekst); margin-right: 6px; letter-spacing: 0.02em; }
-.payoff-regel b { color: var(--accent); }
 
 /* ===== Vandaag met omslag (december 2026, kleiner gemaakt) =====
    De belangrijkste sport van vandaag als brede kaart onder de naam: groter dan de andere kaarten,
@@ -1590,3 +1588,11 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
 .verhaal-bronnen p { font-size: 0.85rem; }
 .verhaal-bronnen ul { list-style: none; margin: 0; padding: 0; }
 .verhaal-bronnen li a { display: block; padding: 10px 0; border-bottom: 1px solid var(--lijn); font-weight: 700; color: var(--accent); text-decoration: none; }
+
+/* ===== Het logo: de ij van KIJK klein, met twee rode ogen als puntjes ===== */
+.ijk { display: inline-flex; align-items: baseline; font-size: 0.7em; gap: 0.07em; margin: 0 0.05em; font-weight: inherit; color: inherit; }
+.ijk > span { position: relative; display: inline-block; }
+.ijk .oog { position: absolute; top: -0.3em; width: 0.24em; height: 0.24em; border-radius: 50%; background: var(--accent); }
+.ijk .oog.l { left: 50%; margin-left: -0.12em; clip-path: polygon(0 38%, 100% 0, 100% 100%, 0 100%); }
+.ijk .oog.r { right: -0.01em; clip-path: polygon(0 0, 100% 38%, 100% 100%, 0 100%); }
+.logo-woord, .pf-merk, .payoff-regel strong { display: inline-flex; align-items: baseline; }

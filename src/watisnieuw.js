@@ -22,6 +22,17 @@ export function markeerWatIsNieuw() {
 // De schermen. 'beeld' is een kleine nagebouwde schets van het onderdeel (geen echte gegevens).
 const SCHERMEN = ({ foto }) => [
   {
+    label: 'Kijkwijzer',
+    titel: 'Het logo kijkt mee',
+    tekst: 'De ij van KIJK is klein geworden, met <b>twee rode ogen</b> als puntjes. Bij het openen rollen ze als ballen over de letters, vallen op hun plek en knipperen. Het icoon is nu <b>KijK</b> met de rode ogen; de naam blijft Kijkwijzer. (Je icoon verandert pas als je de app opnieuw op je beginscherm zet.)',
+    waar: 'Startscherm, bovenin Vandaag en je icoon',
+    beeld: `
+      <div class="wn-schets" style="display:grid;place-items:center;min-height:120px">
+        <span class="logo-woord" style="font-size:2.6rem;color:#fff">K<b class="ijk"><span>I<i class="oog l"></i></span><span>J<i class="oog r"></i></span></b>KWIJZER</span>
+      </div>`,
+    kleur: ['#ff4d3d', '#3a0b06'],
+  },
+  {
     label: 'Sportnieuws',
     titel: 'Lees het nieuws in de app',
     tekst: 'Bij Sportnieuws op Vandaag staat nu <b>Lees in de app</b>: twee keer per dag, \'s ochtends en \'s avonds laat, het belangrijkste sportnieuws in eigen woorden samengevat, met de bronnen eronder. Verhalen over <b>jouw clubs en sporters</b> staan bovenaan. De <b>koppen</b> daaronder openen op de site van de NOS.',

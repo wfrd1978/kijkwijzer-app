@@ -27,24 +27,40 @@
       #opening {
         position: fixed; inset: 0; z-index: 9999; background: #fff; color: #111;
         display: grid; place-items: center; align-content: center; gap: 14px;
-        animation: opening-weg 0.45s ease-in 4s forwards;
+        animation: opening-weg 0.45s ease-in 6.5s forwards;
       }
       .geen-opening #opening { display: none; }
       #opening .o-naam {
         position: relative; margin: 0; font: 900 clamp(2.8rem, 15vw, 5rem)/0.9 'Spotlight Opening', 'Arial Narrow', sans-serif;
-        text-transform: uppercase; letter-spacing: 0.02em; display: flex;
+        text-transform: uppercase; letter-spacing: 0.02em; display: flex; align-items: baseline; overflow: visible;
       }
       #opening .o-naam span { display: inline-block; opacity: 0; transform: translateY(0.45em); filter: blur(6px);
-        animation: opening-letter 0.55s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(0.12s + var(--i) * 0.055s); }
-      #opening .o-punt { color: #e63b2e; opacity: 0; transform: scale(0); transform-origin: 50% 80%;
-        animation: opening-punt 0.5s cubic-bezier(.3,1.8,.5,1) 0.84s forwards; }
+        animation: opening-letter 0.7s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(0.2s + var(--i) * 0.08s); }
+      /* De ij van KIJK is klein; twee rode ballen rollen over de letters binnen, vallen boven de ij op hun plek,
+         fronsen en knipperen (dan zijn het de puntjes van de ij, en ogen). */
+      #opening .o-ijk { display: inline-flex; align-items: baseline; font-size: 0.7em; gap: 0.07em; margin: 0 0.05em; 
+        animation: ijk-krimp 0.45s cubic-bezier(.3,1.35,.5,1) 2.05s both; }
+      #opening .o-oog { position: absolute; top: -0.3em; width: 0.24em; height: 0.24em; border-radius: 50%; background: #e63b2e;
+        transform: translate(9em, -0.5em);
+        animation: oog-rol 1.3s cubic-bezier(.25,.6,.3,1) 1.15s both, oog-frons 0.35s 2.55s both, oog-knipper 0.6s 3s; }
+      #opening .o-oog.l { left: 50%; margin-left: -0.12em; clip-path: polygon(0 38%, 100% 0, 100% 100%, 0 100%); }
+      #opening .o-oog.r { right: -0.01em; clip-path: polygon(0 0, 100% 38%, 100% 100%, 0 100%); animation-delay: 1.27s, 2.55s, 3s; }
+      #opening .o-oog::after { content: ''; position: absolute; width: 30%; height: 30%; left: 18%; top: 18%; border-radius: 50%;
+        background: rgb(255 255 255 / 0.55); animation: oog-glans 1.4s 1.15s both; }
+      @keyframes oog-rol { 0% { transform: translate(9em, -0.5em) rotate(900deg); } 72% { transform: translate(0, -0.5em) rotate(0deg); }
+        86% { transform: translate(0, 0.04em); } 93% { transform: translate(0, -0.06em); } 100% { transform: none; } }
+      /* De ij begint even groot als de andere letters en krimpt zodra de ogen erop vallen. */
+      @keyframes ijk-krimp { from { font-size: 1em; gap: 0; margin: 0; } }
+      @keyframes oog-glans { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes oog-frons { 0% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } }
+      @keyframes oog-knipper { 0%, 40%, 100% { transform: none; } 18% { transform: scaleY(0.08); } 62% { transform: scaleY(0.08); } 80% { transform: none; } }
       /* Een lichtbundel die over de naam schuift, als een spot die aangaat. */
       #opening .o-licht { position: absolute; inset: -30% -20%; pointer-events: none; mix-blend-mode: screen;
         background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,.95) 50%, transparent 65%);
-        transform: translateX(-100%); animation: opening-licht 0.9s ease-in-out 0.7s forwards; }
-      #opening .o-lijn { width: 0; height: 3px; border-radius: 3px; background: #e63b2e; animation: opening-lijn 0.6s cubic-bezier(.2,.8,.2,1) 0.85s forwards; }
+        transform: translateX(-100%); animation: opening-licht 1.1s ease-in-out 1.1s forwards; }
+      #opening .o-lijn { width: 0; height: 3px; border-radius: 3px; background: #e63b2e; animation: opening-lijn 0.7s cubic-bezier(.2,.8,.2,1) 1.3s forwards; }
       #opening .o-payoff { margin: 0; font: 600 0.95rem/1.2 -apple-system, system-ui, sans-serif; color: #6b6b6b; letter-spacing: 0.04em;
-        opacity: 0; animation: opening-in 0.5s ease-out 1.05s forwards; }
+        opacity: 0; animation: opening-in 0.6s ease-out 1.55s forwards; }
       @keyframes opening-letter { to { opacity: 1; transform: none; filter: none; } }
       @keyframes opening-punt { to { opacity: 1; transform: none; } }
       @keyframes opening-licht { to { transform: translateX(100%); } }
@@ -59,7 +75,7 @@
   </head>
   <body>
     <div id="opening" aria-hidden="true">
-      <p class="o-naam"><span style="--i:0">K</span><span style="--i:1">i</span><span style="--i:2">j</span><span style="--i:3">k</span><span style="--i:4">w</span><span style="--i:5">i</span><span style="--i:6">j</span><span style="--i:7">z</span><span style="--i:8">e</span><span style="--i:9">r</span><b class="o-punt">.</b><i class="o-licht"></i></p>
+      <p class="o-naam"><span style="--i:0">K</span><b class="o-ijk"><span style="--i:1">i<i class="o-oog l"></i></span><span style="--i:2">j<i class="o-oog r"></i></span></b><span style="--i:3">k</span><span style="--i:4">w</span><span style="--i:5">i</span><span style="--i:6">j</span><span style="--i:7">z</span><span style="--i:8">e</span><span style="--i:9">r</span><i class="o-licht"></i></p>
       <div class="o-lijn"></div>
       <p class="o-payoff">Van aftrap tot aftiteling</p>
     </div>

@@ -18,6 +18,23 @@ const VLAG = {
   Japanese: '🇯🇵', Mexican: '🇲🇽', Monegasque: '🇲🇨', 'New Zealander': '🇳🇿', Polish: '🇵🇱', Spanish: '🇪🇸', Swedish: '🇸🇪', Swiss: '🇨🇭', Thai: '🇹🇭',
 };
 
+// De auto van elk team dit seizoen (Engelse Wikipedia). Per seizoen bijwerken; zonder pagina of vrije foto valt de kaart terug op het circuit.
+export const AUTO_WIKI = {
+  mclaren: 'McLaren MCL40', red_bull: 'Red Bull Racing RB22', ferrari: 'Ferrari SF-26', mercedes: 'Mercedes W17', aston_martin: 'Aston Martin AMR26',
+  alpine: 'Alpine A526', williams: 'Williams FW48', rb: 'Racing Bulls VCARB 03', haas: 'Haas VF-26', audi: 'Audi R26', cadillac: 'Cadillac MAC-26',
+};
+// Een foto van Wikimedia groter opvragen (de thumbnail is 240 pixels breed; voor een brede kaart 960).
+export const groteFoto = (url) => String(url ?? '').replace(/\/\d+px-/, '/960px-');
+// Al bewaarde foto's, zonder iets op te halen (voor kaarten die meteen getekend worden).
+export function bewaardeFoto(titel) {
+  try {
+    const f = JSON.parse(localStorage.getItem(FOTOS) || '{}')?.[titel];
+    return f?.foto ? f : null;
+  } catch {
+    return null;
+  }
+}
+
 export const vlagVan = (nationaliteit) => VLAG[nationaliteit] ?? '';
 
 const komma = (t) => String(t ?? '').replace('.', ',');
@@ -91,6 +108,29 @@ export async function haalF1Uitslag(races, { fetcher = fetch, nu = new Date() } 
     }
   }
   return null;
+}
+
+// De uitslag van één bepaalde sessie (kwalificatie, sprint of race), bijvoorbeeld als je op Vandaag op een
+// afgelopen kwalificatie tikt. Bewaard onder dezelfde sleutel als hierboven. null als hij er (nog) niet is.
+export async function haalF1SessieUitslag(jaar, ronde, soort, { fetcher = fetch } = {}) {
+  if (!(soort in SOORTEN)) return null;
+  const sleutel = `f1Uitslag:${jaar}:${ronde}:${soort}`;
+  try {
+    const bewaard = JSON.parse(localStorage.getItem(sleutel) || 'null');
+    if (bewaard && bewaard.coureurs?.every((c) => 'wiki' in c)) return bewaard;
+  } catch {
+    // geen opslag: gewoon ophalen
+  }
+  const antwoord = await fetcher(`${BASIS}/${jaar}/${ronde}/${SOORTEN[soort]}.json?limit=30`);
+  if (!antwoord.ok) return null;
+  const uitslag = naarUitslag(await antwoord.json(), soort);
+  if (!uitslag) return null;
+  try {
+    localStorage.setItem(sleutel, JSON.stringify(uitslag));
+  } catch {
+    // geen opslag: dan volgende keer opnieuw
+  }
+  return uitslag;
 }
 
 // --- Foto's van coureurs: alleen vrije foto's van Wikipedia/Wikimedia Commons, met maker en licentie ---

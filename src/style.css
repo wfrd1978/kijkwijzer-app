@@ -92,7 +92,6 @@ main {
 
 /* --- Koppen --- */
 
-
 button, input, select, textarea { font: inherit; color: inherit; }
 a { color: var(--accent); }
 
@@ -546,7 +545,6 @@ a.titel { text-decoration: none; }
 .kijktip-tekst span:last-child { font-size: 0.85rem; color: #e2ded6; }
 .vandaag-blok + .nieuw-melding { margin-top: 24px; }
 
-
 /* --- Sport met schakelaar --- */
 #sport-tabs + .sport-tip { margin: 0 0 12px; }
 
@@ -845,20 +843,6 @@ p.rij { display: block; }
 
 /* Sportnieuws (koppen van NOS Sport) */
 /* Sportnieuws: alleen typografie. Grote nummers en koppen in de smalle koppenletter. */
-.sportnieuws { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--tekst); }
-.sportnieuws li { border-bottom: 1px solid var(--lijn); }
-.nieuws-regel { display: flex; align-items: baseline; gap: 14px; padding: 14px 2px; color: var(--tekst); text-decoration: none; }
-.nieuws-nr {
-  flex: none; width: 2.1ch; font-family: var(--kop); font-weight: 800; font-size: 2.1rem; line-height: 0.8;
-  color: var(--accent); font-variant-numeric: tabular-nums;
-}
-.nieuws-wat { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
-.nieuws-wat strong {
-  font-family: var(--kop); font-weight: 700; font-size: 1.32rem; line-height: 1.1; letter-spacing: 0.005em;
-}
-.nieuws-regel:active strong { color: var(--accent); }
-.nieuws-meta { font-size: 0.7rem; color: var(--zacht); text-transform: uppercase; letter-spacing: 0.1em; }
-.nieuws-bron { color: var(--tekst); font-weight: 800; }
 
 /* Kop van een blok op Vandaag met een link rechts */
 .blok-kop { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
@@ -1087,9 +1071,6 @@ body:not(.welkom-modus) .uitleg { display: none; }
 .standen-logo img { width: 22px; height: 22px; object-fit: contain; }
 
 /* Sportnieuws zonder nummers (december 2026): het rood subtiel terug in een streepje en de bron */
-.sportnieuws .nieuws-regel { gap: 12px; padding: 14px 0; align-items: stretch; }
-.sportnieuws .nieuws-regel::before { content: ''; flex: none; width: 3px; border-radius: 2px; background: var(--accent); opacity: 0.85; }
-.sportnieuws .nieuws-bron { color: var(--accent); }
 
 /* --- De stand op Vandaag: kaarten om opzij te vegen, in de kleuren van de competitie --- */
 .stand-veeg { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 2px 16px 6px; scrollbar-width: none; }
@@ -1148,8 +1129,6 @@ body:not(.welkom-modus) .uitleg { display: none; }
 .race-volgend.met-foto h3 { text-shadow: 0 2px 8px rgb(0 0 0 / 0.8); }
 .race-volgend.met-foto > .fotobron, .race-volgend.met-foto > .livery-merk { position: absolute; }
 /* Sportnieuws met een vrije foto (sporter of stadion) rechts naast de kop. */
-.nieuws-beeld { flex: none; align-self: center; width: 64px; height: 64px; border-radius: 10px; object-fit: cover; object-position: 50% 25%; background: var(--vlak); }
-.nieuws-bronnen { color: var(--zacht); }
 
 /* Vandaag inrichten: per blok een schakelaar en pijltjes om te schuiven. */
 .inrichten-onder { margin: 28px 0 8px; text-align: center; }
@@ -1289,7 +1268,6 @@ html.wn-open, html.wn-open body { overflow: hidden; }
 .backup-inhoud > * { margin: 0; }
 .voetbal-meer { margin-top: 18px; }
 
-
 /* ===== Tribune: de laag die het geheel stoerder maakt =====
    Cijfers zijn het beeld, kaders verdwijnen, één rood signaal, foto's in zwart en rood. */
 
@@ -1309,7 +1287,6 @@ html.wn-open, html.wn-open body { overflow: hidden; }
 /* Grijze foto, vermenigvuldigd met een rood verloop: wit wordt rood, zwart blijft zwart. */
 .met-foto { background: linear-gradient(165deg, #ff4d3d, #7a140c 70%) !important; isolation: isolate; }
 .sportfoto { filter: grayscale(1) contrast(1.25) brightness(0.95); mix-blend-mode: multiply; }
-.nieuws-beeld img { filter: grayscale(1) contrast(1.1); }
 
 /* Live: een rood balkje links dat zacht pulseert. */
 .is-live { position: relative; }
@@ -1556,7 +1533,6 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
 .browser-gevolg p { margin: 0 0 6px; }
 .browser-gevolg ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
 
-
 /* ===== Sportnieuws: verhalen om in de app te lezen, en koppen die naar de bron gaan ===== */
 .nieuws-sub { display: flex; flex-direction: column; gap: 2px; margin: 18px 0 8px; padding-top: 10px; border-top: 2px solid var(--tekst); }
 .nieuws-sub:first-child { margin-top: 4px; }
@@ -1568,7 +1544,7 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
 .verhaal-intro { font-size: 0.92rem; color: var(--zacht); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .verhaal-meta { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--zacht); }
 .verhaal-meta b { color: var(--sport, var(--accent)); }
-.verhaal-bron { font-size: 0.8rem; font-weight: 700; color: var(--accent); }
+
 .sport-voetbal { --sport: #1f8a4c; } .sport-f1, .sport-motorsport { --sport: #e10600; } .sport-wielrennen, .sport-veldrijden { --sport: #d99a00; }
 .sport-schaatsen { --sport: #2b6f8f; } .sport-tennis { --sport: #b5541c; } .sport-darten { --sport: #3b3f8f; } .sport-vechtsport { --sport: #8a1c2b; }
 .verhalen-uitleg { margin: 0 0 8px; font-size: 0.9rem; }
@@ -1596,3 +1572,151 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
 .ijk .oog.l { left: 50%; margin-left: -0.12em; clip-path: polygon(0 38%, 100% 0, 100% 100%, 0 100%); }
 .ijk .oog.r { right: -0.01em; clip-path: polygon(0 0, 100% 38%, 100% 100%, 0 100%); }
 .logo-woord, .pf-merk, .payoff-regel strong { display: inline-flex; align-items: baseline; }
+
+/* ===== Formule 1 met racegevoel: de auto in kleur, finishvlag en teamkleuren ===== */
+.autofoto { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; pointer-events: none; }
+.finishvlag { display: block; height: 10px; background: repeating-conic-gradient(#111 0 25%, #fff 0 50%) 0 0 / 10px 10px; }
+.met-auto { position: relative; overflow: hidden; isolation: isolate; }
+.met-auto > .fotobron { z-index: 3; }
+/* Eerstvolgende race: de auto als brede foto bovenaan, de finishvlag eronder, dan het schema. */
+.race-volgend.met-auto { padding-top: 196px; background: #101114 !important; }
+.race-volgend.met-auto > .autofoto { position: absolute; height: 186px; }
+.race-volgend.met-auto > .finishvlag { position: absolute !important; left: 0; right: 0; top: 186px; }
+.race-volgend.met-auto::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 186px; z-index: 1; pointer-events: none; background: linear-gradient(to bottom, rgb(0 0 0 / 0.45), transparent 35%); }
+.race-volgend.met-auto > :not(.autofoto):not(.finishvlag):not(.fotobron):not(.livery-merk) { position: relative; z-index: 2; }
+.race-volgend.met-auto > .livery-merk { position: absolute; z-index: 2; }
+.race-volgend.met-auto .race-ronde { margin-top: 10px; }
+/* Strijd om het WK: drie coureurs met foto in een ring van hun teamkleur. */
+.wk-kop { margin: 14px 0 6px !important; font-family: var(--kop); font-weight: 800; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: #c9ccd3; }
+.wk-strook { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.wk-strook li { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: 10px 6px 8px; border-radius: 12px; background: rgb(255 255 255 / 0.07); border-bottom: 3px solid var(--team); text-align: center; }
+.wk-strook li.is-mijn { background: rgb(255 255 255 / 0.16); }
+.wk-strook span { display: flex; flex-direction: column; min-width: 0; max-width: 100%; line-height: 1.15; }
+.wk-strook b { font-family: var(--kop); font-weight: 800; text-transform: uppercase; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wk-strook small { font-size: 0.7rem; color: #c9ccd3; font-variant-numeric: tabular-nums; }
+.wk-foto { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; background: var(--team); box-shadow: 0 0 0 2px var(--team); }
+.wk-foto.zonder-foto { display: grid; place-items: center; font-family: var(--kop); font-weight: 800; font-size: 0.7rem; color: #111; }
+/* Jouw coureurs: een kaart per coureur met de auto van het team bovenaan. */
+.mijn-coureurs li.coureurkaart { display: block; padding: 0; overflow: hidden; border: 0; border-radius: 16px; background: #15161a; color: #fff; }
+.coureur-auto { position: relative; height: 128px; overflow: hidden;
+  background: repeating-linear-gradient(-60deg, transparent 0 18px, color-mix(in srgb, var(--team) 55%, transparent) 18px 26px), linear-gradient(120deg, color-mix(in srgb, var(--team) 70%, #000), #0b0c0e 85%); }
+.coureur-auto .finishvlag { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background-size: 8px 8px; }
+.coureur-auto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.55), transparent 50%); pointer-events: none; }
+.coureurkaart .coureur-rij { position: relative; display: flex; align-items: center; gap: 12px; padding: 0 14px 12px; margin-top: -26px; }
+.coureurkaart .coureur-foto { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; box-shadow: 0 0 0 3px var(--team), 0 4px 12px rgb(0 0 0 / 0.5); background: var(--team); flex: none; }
+.coureurkaart .coureur-foto.zonder-foto { display: grid; place-items: center; font-family: var(--kop); font-weight: 800; color: #111; }
+.coureurkaart .coureur-wie { flex: 1; min-width: 0; padding-top: 26px; display: flex; flex-direction: column; }
+.coureurkaart .coureur-wie strong { font-family: var(--kop); font-weight: 800; font-size: 1.25rem; text-transform: uppercase; line-height: 1; }
+.coureur-team { color: var(--team); font-weight: 700; font-size: 0.85rem; filter: brightness(1.25); }
+.coureurkaart .coureur-cijfers { padding-top: 26px; text-align: right; display: flex; flex-direction: column; }
+.coureurkaart .coureur-cijfers b { font-family: var(--kop); font-size: 1.8rem; line-height: 1; color: #fff; }
+.coureurkaart .coureur-cijfers small { color: #c9ccd3; }
+.coureurkaart .sporter-kop { display: block; margin: 0 14px 12px; padding-top: 10px; border-top: 1px solid #2a2d34; color: #fff; }
+/* Vandaag: de racekaart met de auto in kleur. */
+.racekaart.met-auto { background: #101114; }
+.racekaart.met-auto > .finishvlag { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; height: 8px; background-size: 8px 8px; }
+.racekaart.met-auto > .kijktip-tekst { position: absolute; z-index: 2; }
+.racekaart.met-auto > .livery-merk { z-index: 2; }
+
+/* ===== F1-logo: fotootje van de auto van Max Verstappen ===== */
+.f1-logo { position: relative; display: block; overflow: hidden; padding: 0 !important; background: #1b2340 !important; }
+.f1-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.f1-logo b { position: absolute; left: 3px; bottom: 1px; font-family: var(--kop); font-weight: 800; font-style: italic; font-size: 0.7rem; line-height: 1; color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / 0.8); }
+.f1-logo.zonder-foto { display: grid; place-items: center; background: #e10600 !important; }
+.f1-logo.zonder-foto b { position: static; font-size: 0.95rem; text-shadow: none; }
+.stand-kaart-merk.f1-logo { flex: none; }
+.keuze-merk.f1-logo { width: 54px; min-width: 54px; }
+
+/* Sportnieuws op Vandaag: Laatste nieuws (koppen) en Kijkwijzer sportnieuws (verhalen), beide kopjes in rood. */
+
+/* Landen kiezen: een getekend shirt in de landskleuren, met een klein vlaggetje (src/shirts.js). */
+.keuze-beeld:has(.keuze-shirt) { width: 52px; height: 52px; }
+.keuze-shirt { position: relative; display: block; width: 52px; height: 52px; }
+.keuze-shirt .shirt { width: 100%; height: 100%; filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.35)); }
+.shirt-vlag { position: absolute; right: -4px; bottom: -2px; font-size: 1.05rem; line-height: 1; }
+
+/* Sport vandaag en Deze week: clublogo's groter, schuin over elkaar in plaats van klein naast elkaar. */
+.agenda-beeld.duo { position: relative; display: block; padding: 0; background: none; width: 46px; height: 50px; }
+.agenda-beeld.duo .embleem { position: absolute; width: 30px; height: 30px; margin: 0; object-fit: contain; filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.25)); }
+.agenda-beeld.duo .embleem:first-child { left: 0; top: 0; }
+.agenda-beeld.duo .embleem:last-child { right: 0; bottom: 0; }
+.agenda-beeld.duo .embleem-leeg { display: grid; place-items: center; border-radius: 50%; background: var(--kaart, #222); font-family: var(--kop); font-weight: 800; }
+/* Een race die nu bezig is (op de klok). */
+.live-stand.race-live { color: var(--accent); font-size: 0.95rem; }
+.live-stand.race-klaar { color: var(--zacht); font-size: 0.95rem; }
+.kijktip-tekst .race-klaar { color: rgb(255 255 255 / 0.85); }
+
+/* ===== Wedstrijdkaart: emblemen boven de tekst in plaats van erachter =====
+   Bij een lange clubnaam (twee regels) liep de tekst door de emblemen. Nu staan ze onder elkaar en groeit de kaart mee. */
+.sportkaart.voetbalkaart { display: flex; flex-direction: column; height: auto; min-height: 190px; }
+.sportkaart.voetbalkaart > .sportkaart-beeld { position: relative; inset: auto; flex: 1; padding: 22px 0 0; z-index: 1; }
+.sportkaart.voetbalkaart > .kijktip-tekst { position: relative; inset: auto; z-index: 1; padding-top: 10px; background: none; }
+.sportkaart.voetbalkaart::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.15) 70%); pointer-events: none; }
+.omslag .sportkaart.voetbalkaart { height: auto; min-height: 230px; }
+.omslag .sportkaart.voetbalkaart > .sportkaart-beeld { padding-top: 30px; }
+
+/* ===== Sportverhalen in een lijst: foto, sport en tijd, kop, en in rood Lees (december 2026) ===== */
+.verhaal-regel { flex-direction: row; align-items: stretch; gap: 12px; padding: 10px; border-left-width: 1px; }
+.verhaal-foto { position: relative; flex: none; align-self: center; width: 92px; height: 84px; border-radius: 8px; overflow: hidden; display: grid; place-items: center;
+  background: linear-gradient(150deg, var(--sport, var(--accent)), #111 140%); }
+.verhaal-foto > span { font-family: var(--kop); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(255 255 255 / 0.85); padding: 4px; text-align: center; }
+.verhaal-foto.met-foto > span { display: none; }
+.verhaal-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.verhaal-foto img.is-persoon { object-position: 50% 20%; }
+.verhaal-wat { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; justify-content: center; }
+.verhaal-regel .verhaal-wat strong { font-size: 1.12rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.verhaal-regel .verhaal-intro { -webkit-line-clamp: 2; }
+.verhaal-lees { font-size: 0.85rem; font-weight: 700; color: var(--accent); }
+.verhaal-meta b { position: relative; padding-left: 10px; }
+.verhaal-meta b::before { content: ''; position: absolute; left: 0; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--sport, var(--accent)); }
+/* De eerste op Vandaag: groot, met de foto breed bovenaan. */
+.verhaal-regel.is-groot { flex-direction: column; padding: 0; gap: 0; overflow: hidden; }
+.verhaal-regel.is-groot .verhaal-foto { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 0; }
+.verhaal-regel.is-groot .verhaal-foto > span { font-size: 1.8rem; }
+.verhaal-regel.is-groot .verhaal-wat { padding: 12px 14px 14px; }
+.verhaal-regel.is-groot .verhaal-wat strong { font-size: 1.5rem; line-height: 1.02; }
+
+/* ===== De ogen in het logo bovenin knipperen af en toe, rustig (ongeveer elke dertien seconden twee keer kort) ===== */
+.topbalk .logo-woord .ijk .oog { transform-origin: 50% 60%; animation: logo-knipper 13s ease-in-out 5s infinite; }
+.topbalk .logo-woord .ijk .oog.r { animation-delay: 5.04s; }
+@keyframes logo-knipper {
+  0%, 93%, 95%, 97.2%, 100% { transform: none; }
+  94% { transform: scaleY(0.1); }
+  96.1% { transform: scaleY(0.1); }
+}
+@media (prefers-reduced-motion: reduce) { .topbalk .logo-woord .ijk .oog { animation: none; } }
+
+/* ===== Grotere beeldjes in Sport vandaag en Deze week (de regels hebben ruimte genoeg) ===== */
+.agenda-beeld { width: 60px; height: 60px; border-radius: 12px; }
+.agenda-beeld.poster { width: 54px; height: 80px; }
+.agenda-beeld.icoon { font-size: 1.15rem; }
+.agenda-beeld.icoon.wiel { font-size: 2.1rem; }
+.agenda-beeld.duo { width: 62px; height: 66px; }
+.agenda-beeld.duo .embleem { width: 42px; height: 42px; }
+.agenda-beeld.f1-logo b { font-size: 0.85rem; left: 5px; bottom: 3px; }
+
+/* ===== De stand: rustig en donker, als een ranglijst (december 2026) =====
+   Geen paarse vlakken en ballonnen meer: een donkere kaart zoals de profielkaart, met alleen een dun
+   streepje in de kleur van de competitie, en de top drie onder elkaar. */
+.stand-kaart { background: #141518; color: #f3f1ec; border-radius: 14px; box-shadow: none; border: 1px solid rgb(255 255 255 / 0.06); padding: 16px 16px 8px; }
+.stand-kaart::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--van), var(--tot)); }
+.stand-kaart::after { display: none; }
+.stand-kaart-kop { margin-bottom: 8px; }
+.stand-kaart-kop strong { font-size: 1.2rem; }
+.stand-kaart-kop small { color: rgb(243 241 236 / 0.6); opacity: 1; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.68rem; }
+.stand-kaart .standen-logo { width: 34px; height: 34px; border-radius: 8px; background: #fff; display: grid; place-items: center; }
+.stand-kaart .standen-logo img { width: 26px; height: 26px; }
+.stand-kaart-merk { width: 34px; height: 34px; border-radius: 8px; }
+.stand-podium { display: block; }
+.stand-podium li { display: grid; grid-template-columns: 26px 36px minmax(0, 1fr) auto; align-items: center; gap: 10px; text-align: left; padding: 9px 0 !important; border-top: 1px solid rgb(255 255 255 / 0.08); }
+.stand-podium .plek-1, .stand-podium .plek-2, .stand-podium .plek-3 { order: 0; }
+.stand-nr, .stand-podium .plek-1 .stand-nr { font-size: 1.35rem; opacity: 1; color: rgb(243 241 236 / 0.55); text-align: center; }
+.stand-podium .plek-1 .stand-nr { color: var(--accent); }
+.stand-embleem, .stand-coureur, .stand-podium .plek-1 .stand-embleem, .stand-podium .plek-1 .stand-coureur { width: 34px; height: 34px; box-shadow: none; font-size: 0.7rem; }
+.stand-embleem { background: #fff; }
+.stand-embleem img { width: 74%; height: 74%; }
+.stand-coureur i { font-size: 0.75rem; right: -5px; bottom: -4px; }
+.stand-podium strong { font-size: 1rem; font-weight: 700; }
+.stand-pt { background: none; padding: 0; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.stand-kaart .stand-fotobron { margin: 4px 0 0; }
+.beker-kaart .beker-kort .beker-duel { border-color: rgb(255 255 255 / 0.08); }

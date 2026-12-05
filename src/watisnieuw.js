@@ -35,14 +35,26 @@ const SCHERMEN = ({ foto }) => [
   {
     label: 'Sportnieuws',
     titel: 'Lees het nieuws in de app',
-    tekst: 'Bij Sportnieuws op Vandaag staat nu <b>Lees in de app</b>: twee keer per dag, \'s ochtends en \'s avonds laat, het belangrijkste sportnieuws in eigen woorden samengevat, met de bronnen eronder. Verhalen over <b>jouw clubs en sporters</b> staan bovenaan. De <b>koppen</b> daaronder openen op de site van de NOS.',
+    tekst: 'Bij Sportnieuws op Vandaag staan nu verhalen die je <b>in de app leest</b>, met een foto: twee keer per dag het belangrijkste sportnieuws in eigen woorden samengevat. Verhalen over <b>jouw clubs en sporters</b> staan bovenaan; de bronnen staan onder elk verhaal. Ga je terug, dan kom je op dezelfde plek uit.',
     waar: 'Vandaag → Sportnieuws, en Alle verhalen',
     beeld: `
       <div class="wn-schets wn-inrichten">
-        <div class="wn-rij wn-opgetild"><i class="wn-knop aan"></i><span>Lees in de app</span><b>›</b></div>
-        <div class="wn-rij"><i class="wn-knop aan"></i><span>Koppen van de NOS</span><b>↗</b></div>
+        <div class="wn-rij wn-opgetild"><i class="wn-knop aan"></i><span>Verhaal met foto</span><b>Lees ›</b></div>
+        <div class="wn-rij"><i class="wn-knop aan"></i><span>Over jouw club</span><b>Lees ›</b></div>
       </div>`,
     kleur: ['#1f8a4c', '#0b2a17'],
+  },
+  {
+    label: 'Sport',
+    titel: 'Meer sport, beter in beeld',
+    tekst: 'Races die nu bezig zijn krijgen <b>Live</b>; afgelopen sessies tonen <b>Afgelopen</b> met de uitslag (of laat ze weg, in Instellingen). Tik op een afgelopen kwalificatie of race voor de uitslag. Ook nieuw: de <b>Tweede Divisie</b> (zoals GVVV), vechtsport in <b>kickboksen, MMA en boksen</b>, shirts bij de landen, de auto bij de Formule 1 en grotere logo\'s.',
+    waar: 'Vandaag, Sport en Instellingen → Sport',
+    beeld: `
+      <div class="wn-schets wn-inrichten">
+        <div class="wn-rij wn-opgetild"><i class="wn-knop aan"></i><span>Kwalificatie · Afgelopen</span><b>›</b></div>
+        <div class="wn-rij"><i class="wn-knop aan"></i><span>GVVV – Jong Sparta</span><b>›</b></div>
+      </div>`,
+    kleur: ['#3671c6', '#0b0c0e'],
   },
   {
     label: 'Vandaag',

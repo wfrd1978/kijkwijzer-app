@@ -22,6 +22,18 @@ export function markeerWatIsNieuw() {
 // De schermen. 'beeld' is een kleine nagebouwde schets van het onderdeel (geen echte gegevens).
 const SCHERMEN = ({ foto }) => [
   {
+    label: 'Sportnieuws',
+    titel: 'Lees het nieuws in de app',
+    tekst: 'Bij Sportnieuws op Vandaag staat nu <b>Lees in de app</b>: twee keer per dag, \'s ochtends en \'s avonds laat, het belangrijkste sportnieuws in eigen woorden samengevat, met de bronnen eronder. Verhalen over <b>jouw clubs en sporters</b> staan bovenaan. De <b>koppen</b> daaronder openen op de site van de NOS.',
+    waar: 'Vandaag → Sportnieuws, en Alle verhalen',
+    beeld: `
+      <div class="wn-schets wn-inrichten">
+        <div class="wn-rij wn-opgetild"><i class="wn-knop aan"></i><span>Lees in de app</span><b>›</b></div>
+        <div class="wn-rij"><i class="wn-knop aan"></i><span>Koppen van de NOS</span><b>↗</b></div>
+      </div>`,
+    kleur: ['#1f8a4c', '#0b2a17'],
+  },
+  {
     label: 'Vandaag',
     titel: 'Richt Vandaag zelf in',
     tekst: 'Onderaan Vandaag staat nu <b>Vandaag inrichten</b>. Zet blokken aan of uit, en houd <b>⠿</b> vast om een blok met je vinger naar een andere plek te slepen. Zo staat wat jij belangrijk vindt bovenaan.',

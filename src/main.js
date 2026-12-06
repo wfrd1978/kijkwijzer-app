@@ -2958,19 +2958,14 @@ for (const gebeurtenis of ['resize', 'orientationchange', 'pageshow', 'hashchang
 window.visualViewport?.addEventListener('resize', () => requestAnimationFrame(zetBalkRecht));
 document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && setTimeout(zetBalkRecht, 300));
 setTimeout(zetBalkRecht, 1500);
-// Een staande foto van een persoon in een breed vlak toont anders maar een half hoofd:
-// dan de hele foto, met dezelfde foto vervaagd erachter.
+// Een staande foto van een persoon: het vak wordt wat hoger en de foto wordt op het hoofd en de
+// schouders gesneden, zodat het gezicht helemaal in beeld is (geen vage randen).
 document.addEventListener('load', (e) => {
   const img = e.target;
   if (!(img instanceof HTMLImageElement) || !img.classList.contains('is-persoon')) return;
   const vak = img.parentElement;
   if (!vak?.matches('.verhaal-beeld, .is-groot .verhaal-foto')) return;
-  const { naturalWidth: b, naturalHeight: h } = img;
-  if (!b || !h || !vak.clientWidth || !vak.clientHeight) return;
-  if (h / b > (vak.clientHeight / vak.clientWidth) * 1.25) {
-    vak.style.setProperty('--waas', `url("${img.currentSrc || img.src}")`);
-    vak.classList.add('hele-foto');
-  }
+  if (img.naturalHeight > img.naturalWidth * 0.95) vak.classList.add('staand');
 }, true);
 // Laadt een foto niet (offline, of weg bij Wikimedia), dan de kaart zonder foto.
 document.addEventListener('error', (e) => {

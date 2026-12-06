@@ -1785,6 +1785,7 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
 /* Tijdens het typen geen balk onderin (Safari zet hem na het toetsenbord soms midden in beeld). */
 body.typt .balk { display: none; }
 
-/* Staande foto in een breed vlak: hele foto, dezelfde foto vervaagd erachter (geen half hoofd). */
-.hele-foto::before { content: ''; position: absolute; inset: -24px; background: var(--waas) center / cover; filter: blur(20px) brightness(0.75); }
-.hele-foto img, .hele-foto img.is-persoon { object-fit: contain; object-position: 50% 50%; z-index: 1; }
+/* Staande foto van een persoon: hoger vak, gesneden op hoofd en schouders. */
+.verhaal-regel.is-groot .verhaal-foto.staand { aspect-ratio: 4 / 3; }
+.verhaal-beeld.staand { height: 260px; }
+.staand img.is-persoon { object-position: 50% 14%; }

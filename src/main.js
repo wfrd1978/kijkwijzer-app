@@ -2699,7 +2699,7 @@ async function verhalenHtml() {
   const data = await haalVerhalen();
   const lijst = verhalenVoorJou(data.verhalen, await watIkVolg(), 3);
   verhalenHtml.laatste = lijst;
-  return lijst.length ? `<ol class="verhalen op-vandaag">${lijst.map((v, i) => verhaalRegel(v, { groot: i === 0 })).join('')}</ol>` : '';
+  return lijst.length ? `<ol class="verhalen op-vandaag">${lijst.map((v) => verhaalRegel(v)).join('')}</ol>` : '';
 }
 
 // Alle verhalen: eerst wat bij jou past, daarna de rest, per dag.

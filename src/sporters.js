@@ -1,7 +1,7 @@
-// Sporters die je kunt volgen bij wielrennen en vechtsport (Formule 1-coureurs komen uit de stand
+// Sporters die je kunt volgen bij wielrennen, vechtsport, tennis, darten en schaatsen (Formule 1-coureurs komen uit de stand
 // van de F1 zelf). Er is geen gratis bron met startlijsten, daarom een vaste lijst bekende namen.
 // wiki: titel op de Engelse Wikipedia (voor een vrije foto); woorden: hoe de NOS hen in een kop noemt.
-// Bewaard als 'sporters' = { wielrennen: [id, …], vechtsport: [id, …] }; gaat mee in de backup.
+// Bewaard als 'sporters' = { wielrennen: [id, …], vechtsport: [id, …], tennis: […], … }; gaat mee in de backup.
 
 export const SPORTERS = {
   wielrennen: [
@@ -39,18 +39,58 @@ export const SPORTERS = {
     { id: 'jones', naam: 'Jon Jones', wiki: 'Jon Jones', woorden: ['Jon Jones'], info: 'MMA · UFC' },
     { id: 'usyk', naam: 'Oleksandr Usyk', wiki: 'Oleksandr Usyk', woorden: ['Usyk'], info: 'Boksen' },
   ],
+  tennis: [
+    { id: 'sinner', naam: "Jannik Sinner", wiki: "Jannik Sinner", woorden: ['Sinner'], info: 'Tennis · ATP' },
+    { id: 'alcaraz', naam: "Carlos Alcaraz", wiki: "Carlos Alcaraz", woorden: ['Alcaraz'], info: 'Tennis · ATP' },
+    { id: 'djokovic', naam: "Novak Djokovic", wiki: "Novak Djokovic", woorden: ['Djokovic'], info: 'Tennis · ATP' },
+    { id: 'zverev', naam: "Alexander Zverev", wiki: "Alexander Zverev", woorden: ['Zverev'], info: 'Tennis · ATP' },
+    { id: 'griekspoor', naam: "Tallon Griekspoor", wiki: "Tallon Griekspoor", woorden: ['Griekspoor'], info: 'Tennis · ATP' },
+    { id: 'vdzandschulp', naam: "Botic van de Zandschulp", wiki: "Botic van de Zandschulp", woorden: ['Van de Zandschulp'], info: 'Tennis · ATP' },
+    { id: 'dejong', naam: "Jesper de Jong", wiki: "Jesper de Jong", woorden: ['Jesper de Jong'], info: 'Tennis · ATP' },
+    { id: 'sabalenka', naam: "Aryna Sabalenka", wiki: "Aryna Sabalenka", woorden: ['Sabalenka'], info: 'Tennis · WTA' },
+    { id: 'swiatek', naam: "Iga Świątek", wiki: "Iga Świątek", woorden: ['Swiatek', 'Świątek'], info: 'Tennis · WTA' },
+    { id: 'gauff', naam: "Coco Gauff", wiki: "Coco Gauff", woorden: ['Gauff'], info: 'Tennis · WTA' },
+    { id: 'lamens', naam: "Suzan Lamens", wiki: "Suzan Lamens", woorden: ['Lamens'], info: 'Tennis · WTA' },
+  ],
+  darten: [
+    { id: 'littler', naam: "Luke Littler", wiki: "Luke Littler", woorden: ['Littler'], info: 'Darts · PDC' },
+    { id: 'humphries', naam: "Luke Humphries", wiki: "Luke Humphries", woorden: ['Humphries'], info: 'Darts · PDC' },
+    { id: 'vangerwen', naam: "Michael van Gerwen", wiki: "Michael van Gerwen", woorden: ['Van Gerwen'], info: 'Darts · PDC' },
+    { id: 'vanveen', naam: "Gian van Veen", wiki: "Gian van Veen", woorden: ['Van Veen'], info: 'Darts · PDC' },
+    { id: 'noppert', naam: "Danny Noppert", wiki: "Danny Noppert", woorden: ['Noppert'], info: 'Darts · PDC' },
+    { id: 'vduijvenbode', naam: "Dirk van Duijvenbode", wiki: "Dirk van Duijvenbode", woorden: ['Van Duijvenbode'], info: 'Darts · PDC' },
+    { id: 'vanbarneveld', naam: "Raymond van Barneveld", wiki: "Raymond van Barneveld", woorden: ['Van Barneveld'], info: 'Darts · PDC' },
+    { id: 'price', naam: "Gerwyn Price", wiki: "Gerwyn Price", woorden: ['Price'], info: 'Darts · PDC' },
+    { id: 'bunting', naam: "Stephen Bunting", wiki: "Stephen Bunting", woorden: ['Bunting'], info: 'Darts · PDC' },
+    { id: 'rock', naam: "Josh Rock", wiki: "Josh Rock", woorden: ['Josh Rock'], info: 'Darts · PDC' },
+  ],
+  schaatsen: [
+    { id: 'leerdam', naam: "Jutta Leerdam", wiki: "Jutta Leerdam", woorden: ['Leerdam'], info: 'Langebaan' },
+    { id: 'kok', naam: "Femke Kok", wiki: "Femke Kok", woorden: ['Femke Kok'], info: 'Langebaan' },
+    { id: 'beune', naam: "Joy Beune", wiki: "Joy Beune", woorden: ['Beune'], info: 'Langebaan' },
+    { id: 'groenewoud', naam: "Marijke Groenewoud", wiki: "Marijke Groenewoud", woorden: ['Groenewoud'], info: 'Langebaan' },
+    { id: 'rijpma', naam: "Antoinette Rijpma-de Jong", wiki: "Antoinette Rijpma-de Jong", woorden: ['Rijpma-de Jong'], info: 'Langebaan' },
+    { id: 'deboo', naam: "Jenning de Boo", wiki: "Jenning de Boo", woorden: ['De Boo'], info: 'Langebaan' },
+    { id: 'wennemars', naam: "Joep Wennemars", wiki: "Joep Wennemars", woorden: ['Wennemars'], info: 'Langebaan' },
+    { id: 'roest', naam: "Patrick Roest", wiki: "Patrick Roest", woorden: ['Roest'], info: 'Langebaan' },
+    { id: 'nuis', naam: "Kjeld Nuis", wiki: "Kjeld Nuis", woorden: ['Nuis'], info: 'Langebaan' },
+    { id: 'stolz', naam: "Jordan Stolz", wiki: "Jordan Stolz", woorden: ['Stolz'], info: 'Langebaan' },
+    { id: 'velzeboer', naam: "Xandra Velzeboer", wiki: "Xandra Velzeboer", woorden: ['Velzeboer'], info: 'Shorttrack' },
+    { id: 'schulting', naam: "Suzanne Schulting", wiki: "Suzanne Schulting", woorden: ['Schulting'], info: 'Shorttrack' },
+    { id: 'vantwout', naam: "Jens van 't Wout", wiki: "Jens van 't Wout", woorden: ["Van 't Wout"], info: 'Shorttrack' },
+  ],
 };
 
 // In welke NOS-feeds een kop over deze sport kan staan.
-const FEEDS = { wielrennen: ['wielrennen', 'sport'], vechtsport: ['sport'] };
+const FEEDS = { wielrennen: ['wielrennen', 'sport'], vechtsport: ['sport'], tennis: ['sport'], darten: ['sport'], schaatsen: ['sport'] };
 
 export function leesSporters() {
   try {
     const x = JSON.parse(localStorage.getItem('sporters') || '{}');
     const lijst = (s) => (Array.isArray(x?.[s]) ? x[s].filter((id) => SPORTERS[s].some((p) => p.id === id)) : []);
-    return { wielrennen: lijst('wielrennen'), vechtsport: lijst('vechtsport') };
+    return Object.fromEntries(Object.keys(SPORTERS).map((s) => [s, lijst(s)]));
   } catch {
-    return { wielrennen: [], vechtsport: [] };
+    return Object.fromEntries(Object.keys(SPORTERS).map((s) => [s, []]));
   }
 }
 

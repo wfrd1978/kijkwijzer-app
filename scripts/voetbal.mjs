@@ -9,7 +9,7 @@ import { LANDEN } from '../src/voetbal.js';
 const SLEUTEL = process.env.FOOTBALL_DATA_KEY;
 // Eredivisie, Champions League, Premier League, Bundesliga, LaLiga, Serie A (gratis bij football-data).
 const COMPETITIES = ['DED', 'CL', 'PL', 'BL1', 'PD', 'SA'];
-const DAGEN_VOORUIT = 15;
+const DAGEN_VOORUIT = 29;
 const WACHT = 7000; // de gratis versie staat 10 vragen per minuut toe
 
 if (!SLEUTEL) {

@@ -1577,6 +1577,52 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
 .autofoto { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; pointer-events: none; }
 .finishvlag { display: block; height: 10px; background: repeating-conic-gradient(#111 0 25%, #fff 0 50%) 0 0 / 10px 10px; }
 .met-auto { position: relative; overflow: hidden; isolation: isolate; }
+
+/* ===== Profiel zoals in Uitgelezen (december 2026): profielkaart, grote cijfers, favorieten ===== */
+.pf-kaart { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin: 4px 0 18px; padding: 22px 20px 20px; border-radius: 18px;
+  color: #fff; background: radial-gradient(120% 90% at 100% 0%, rgb(255 255 255 / 0.12), transparent 60%), linear-gradient(150deg, #23262e, #0f1013); }
+.pf-merk { position: absolute; right: 18px; top: 16px; font-family: var(--kop); font-weight: 900; font-size: 0.95rem; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(255 255 255 / 0.55); }
+.pf-merk b { color: var(--accent); }
+.pf-kaart .avatar-groot { width: 92px; height: 92px; font-size: 2.6rem; box-shadow: 0 0 0 3px rgb(255 255 255 / 0.9), 0 10px 24px -8px rgb(0 0 0 / 0.5); }
+.pf-kaart .avatar-groot:not(.met-foto) { background: rgb(255 255 255 / 0.14); color: #fff; }
+.pf-wie h1 { margin: 0; font-family: var(--kop); font-weight: 900; font-size: 2.4rem; line-height: 0.95; text-transform: uppercase; overflow-wrap: anywhere; }
+.pf-wie p { margin: 6px 0 0; font-size: 0.9rem; color: rgb(255 255 255 / 0.78); }
+.pf-foto-tip { color: #fff; font-weight: 600; cursor: pointer; }
+.avatar-vak { position: relative; flex: none; }
+.foto-bewerk { display: grid; place-items: center; position: absolute; right: -4px; bottom: -4px; width: 34px; height: 34px; padding: 0; border-radius: 50%;
+  border: 2px solid #0f1013; background: var(--accent); color: #fff; cursor: pointer; }
+.foto-bewerk::before { content: ''; position: absolute; inset: -8px; }
+.foto-bewerk[aria-expanded='true'] { background: #fff; color: #111; }
+.foto-menu:not([hidden]) { display: flex; gap: 8px; margin: -4px 0 0; }
+.foto-menu-knop { font: inherit; font-size: 0.9rem; font-weight: 600; padding: 7px 14px; border-radius: 999px; cursor: pointer; border: 0; background: rgb(255 255 255 / 0.16); color: #fff; }
+.pf-cijfers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 0 0 28px; }
+.pf-cijfer { display: flex; flex-direction: column; gap: 4px; padding: 14px 12px 12px; border-radius: 14px; background: var(--vlak); }
+.pf-cijfer strong { font-family: var(--kop); font-weight: 900; font-size: 2.6rem; line-height: 0.95; color: var(--accent); }
+.pf-cijfer span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.pf-groep { margin: 0 0 16px; }
+.pf-groep-kop { margin: 0 0 8px; }
+.pf-rij { list-style: none; margin: 0 -16px; padding: 0 16px 4px; display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; }
+.pf-rij::-webkit-scrollbar { display: none; }
+.pf-rij li { flex: none; width: 76px; }
+.pf-rij a { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: var(--tekst); text-align: center; }
+.pf-rij a > span:last-child { font-size: 0.78rem; font-weight: 600; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pf-foto, .pf-logo { width: 64px; height: 64px; border-radius: 50%; box-sizing: border-box; }
+.pf-foto { object-fit: cover; object-position: 50% 15%; border: 3px solid var(--team); background: var(--team); }
+.pf-foto.zonder-foto { display: grid; place-items: center; color: #fff; font-family: var(--kop); font-weight: 800; font-size: 1.1rem; }
+.pf-logo { object-fit: contain; padding: 10px; background: #fff; box-shadow: 0 0 0 1px var(--lijn); }
+.pf-logo.embleem-leeg, .pf-vlag { display: grid; place-items: center; font-size: 1.8rem; color: #111; }
+.pf-over { margin-top: 8px; border-top: 1px solid var(--lijn); padding-top: 6px; }
+.pf-over > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 6px 0 12px; }
+.pf-over > summary::-webkit-details-marker { display: none; }
+.pf-over > summary .vak-kop { margin: 0; }
+.pf-over > summary .zacht { font-size: 0.85rem; }
+.pf-over > summary .zacht::after { content: ' ›'; display: inline-block; margin-left: 4px; transition: transform 0.2s; }
+.pf-over[open] > summary .zacht::after { transform: rotate(90deg); }
+.instellingen .wn-blok .wn-ingang { margin-top: 0; }
+.pf-groepen { display: flex; flex-wrap: wrap; gap: 18px 20px; margin-bottom: 14px; }
+.pf-groepen .pf-groep { margin: 0; max-width: 100%; }
+.pf-groepen .pf-rij { margin: 0; padding: 0; gap: 10px; flex-wrap: wrap; overflow: visible; }
+.pf-groep-kop { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--zacht); }
 .met-auto > .fotobron { z-index: 3; }
 /* Eerstvolgende race: de auto als brede foto bovenaan, de finishvlag eronder, dan het schema. */
 .race-volgend.met-auto { padding-top: 196px; background: #101114 !important; }
@@ -1623,6 +1669,21 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
 .f1-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
 .f1-logo b { position: absolute; left: 3px; bottom: 1px; font-family: var(--kop); font-weight: 800; font-style: italic; font-size: 0.7rem; line-height: 1; color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / 0.8); }
 .f1-logo.zonder-foto { display: grid; place-items: center; background: #e10600 !important; }
+
+/* Live-knop in Sport → Voetbal, zoals bij Sofascore: een rondje dat vol rood wordt als er iets bezig is */
+.live-knop { display: inline-flex; align-items: center; gap: 7px; }
+.live-stip { width: 11px; height: 11px; border-radius: 50%; box-sizing: border-box; border: 2px solid currentColor; }
+.live-knop.is-nu { color: var(--accent); border-color: var(--accent); }
+.live-knop.is-nu .live-stip { background: var(--accent); animation: live-puls 1.6s ease-in-out infinite; }
+.live-knop.actief { background: var(--accent); border-color: var(--accent); color: #fff; }
+.live-knop.actief .live-stip { border-color: #fff; background: #fff; }
+@keyframes live-puls { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .live-knop.is-nu .live-stip { animation: none; } }
+#voetbal-week { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+#voetbal-week::-webkit-scrollbar { display: none; }
+#voetbal-week .keuze { flex: none; }
+#voetbal-week { gap: 6px; }
+#voetbal-week .keuze { padding: 7px 10px; font-size: 0.8rem; }
 .f1-logo.zonder-foto b { position: static; font-size: 0.95rem; text-shadow: none; }
 .stand-kaart-merk.f1-logo { flex: none; }
 .keuze-merk.f1-logo { width: 54px; min-width: 54px; }
@@ -1661,7 +1722,7 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
   background: linear-gradient(150deg, var(--sport, var(--accent)), #111 140%); }
 .verhaal-foto > span { font-family: var(--kop); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(255 255 255 / 0.85); padding: 4px; text-align: center; }
 .verhaal-foto.met-foto > span { display: none; }
-.verhaal-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.verhaal-foto img, .verhaal-foto.met-foto > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .verhaal-foto img.is-persoon { object-position: 50% 20%; }
 .verhaal-wat { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; justify-content: center; }
 .verhaal-regel .verhaal-wat strong { font-size: 1.12rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -1720,3 +1781,10 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
 .stand-pt { background: none; padding: 0; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
 .stand-kaart .stand-fotobron { margin: 4px 0 0; }
 .beker-kaart .beker-kort .beker-duel { border-color: rgb(255 255 255 / 0.08); }
+
+/* Tijdens het typen geen balk onderin (Safari zet hem na het toetsenbord soms midden in beeld). */
+body.typt .balk { display: none; }
+
+/* Staande foto in een breed vlak: hele foto, dezelfde foto vervaagd erachter (geen half hoofd). */
+.hele-foto::before { content: ''; position: absolute; inset: -24px; background: var(--waas) center / cover; filter: blur(20px) brightness(0.75); }
+.hele-foto img, .hele-foto img.is-persoon { object-fit: contain; object-position: 50% 50%; z-index: 1; }

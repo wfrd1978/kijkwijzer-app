@@ -27,8 +27,8 @@ const NAMEN = {
 };
 export const competitieNaam = (liga) => NAMEN[liga] ?? liga ?? 'Overige wedstrijd';
 
-// Waar te zien in Nederland, voor zover bekend (gecontroleerd oktober 2026). Onbekend: geen zender.
-export const EXTRA_ZENDERS = { 'KNVB Beker': [{ naam: 'ESPN', zeker: false }] };
+// Waar te zien in Nederland, voor zover bekend (gecontroleerd december 2026: handboek KNVB Beker 2026/27). Onbekend: geen zender.
+export const EXTRA_ZENDERS = { 'KNVB Beker': [{ naam: 'ESPN', zeker: true }] };
 
 const woorden = (x) => kaal(x).replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length >= 2 && !['fc', 'sc', 'sv', 'ac', 'cf', 'afc'].includes(w));
 

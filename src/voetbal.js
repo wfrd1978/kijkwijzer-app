@@ -1,22 +1,23 @@
 // Voetbal: het schema dat GitHub dagelijks klaarzet (voetbal.json), je eigen keuzes, en de zenders.
 // De zenders per competitie staan hier vast (geen gratis bron geeft ze mee); gecontroleerd bij
-// VI (augustus 2026). Bijwerken als de rechten wisselen.
+// VI (augustus 2026); Premier League, Bundesliga, Europa League, Conference League bij Ziggo en de KNVB Beker
+// in het handboek van de KNVB 2026/27 nagekeken in december 2026. Bijwerken als de rechten wisselen.
 
-export const VOETBAL_GECONTROLEERD = 'oktober 2026';
+export const VOETBAL_GECONTROLEERD = 'december 2026';
 
 export const COMPETITIES = {
   DED: { naam: 'Eredivisie', kort: 'Eredivisie', zenders: [{ naam: 'ESPN', zeker: true }] },
   // Vrouwen Eredivisie (november 2026): programma van ESPN, 's nachts opgehaald (scripts/voetbal.mjs). Alle duels bij ESPN.
   VED: { naam: 'Vrouwen Eredivisie', kort: 'Vrouwen Eredivisie', zenders: [{ naam: 'ESPN', zeker: true }] },
   CL: { naam: 'Champions League', kort: 'CL', zenders: [{ naam: 'Ziggo Sport', zeker: true }], noot: 'Duels van Nederlandse clubs gratis via Ziggo Sport Free' },
-  PL: { naam: 'Premier League', kort: 'PL', zenders: [{ naam: 'Viaplay', zeker: false }], noot: 'Gaat mogelijk naar Videoland; één duel per speelronde bij Amazon Prime' },
-  BL1: { naam: 'Bundesliga', kort: 'Bundesliga', zenders: [{ naam: 'Viaplay', zeker: false }], noot: 'Gaat mogelijk naar Videoland' },
+  PL: { naam: 'Premier League', kort: 'PL', zenders: [{ naam: 'Viaplay', zeker: true }], noot: 'Viaplay is overgenomen door Videoland; enkele duels alleen bij Amazon Prime' },
+  BL1: { naam: 'Bundesliga', kort: 'Bundesliga', zenders: [{ naam: 'Viaplay', zeker: true }], noot: 'Viaplay is overgenomen door Videoland' },
   PD: { naam: 'LaLiga', kort: 'LaLiga', zenders: [{ naam: 'Ziggo Sport', zeker: true }] },
   SA: { naam: 'Serie A', kort: 'Serie A', zenders: [{ naam: 'Ziggo Sport', zeker: true }] },
   // Deze drie komen van TheSportsDB (football-data heeft ze niet gratis).
-  EL: { naam: 'Europa League', kort: 'EL', zenders: [{ naam: 'Ziggo Sport', zeker: false }] },
-  ECL: { naam: 'Conference League', kort: 'Conference League', zenders: [{ naam: 'Ziggo Sport', zeker: false }] },
-  KNVB: { naam: 'KNVB Beker', kort: 'KNVB Beker', zenders: [{ naam: 'ESPN', zeker: false }] },
+  EL: { naam: 'Europa League', kort: 'EL', zenders: [{ naam: 'Ziggo Sport', zeker: true }] },
+  ECL: { naam: 'Conference League', kort: 'Conference League', zenders: [{ naam: 'Ziggo Sport', zeker: true }] },
+  KNVB: { naam: 'KNVB Beker', kort: 'KNVB Beker', zenders: [{ naam: 'ESPN', zeker: true }] },
   // De Tweede Divisie (onder andere GVVV), ook van TheSportsDB; de clubs zijn te kiezen. Meestal niet op tv.
   TD: { naam: 'Tweede Divisie', kort: 'Tweede Divisie', zenders: [], eigenClubs: true },
   // Landenteams, ook van TheSportsDB.

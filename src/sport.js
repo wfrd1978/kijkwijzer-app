@@ -1,8 +1,11 @@
 // Sport: schema's van buiten de app (Formule 1 via Jolpica, de gratis opvolger van Ergast).
 // De zenders staan hier vast: geen enkele gratis bron geeft ze mee. Bijwerken als de rechten wisselen.
 
+// December 2026: Viaplay Nederland is overgenomen door Videoland (DPG Media, goedgekeurd door de ACM). Vanaf 2027
+// zendt Videoland de F1 uit (rechten tot en met 2029), als apart sportaanbod. Viaplay-abonnementen lopen voorlopig door;
+// 'live' omzetten naar Videoland zodra de eigenaar Videoland als sportzender wil (keuze voorgelegd).
 export const F1_ZENDERS = {
-  gecontroleerd: 'oktober 2026',
+  gecontroleerd: 'december 2026',
   live: 'Viaplay',
   extra: 'Ziggo Sport: samenvattingen, voorbeschouwingen en Race Café (geen live races)',
 };

@@ -1,9 +1,10 @@
 // Motorsport naast de Formule 1: welke raceklassen er zijn, waar je ze ziet, en welke jij volgt.
 // De kalenders zet GitHub elke nacht klaar (scripts/motorsport.mjs → motorsport.json).
 
-// ids: nummers bij TheSportsDB. Zenders in Nederland, onder voorbehoud (gecontroleerd oktober 2026).
+// ids: nummers bij TheSportsDB. Zenders in Nederland, onder voorbehoud (gecontroleerd december 2026;
+// MotoGP bevestigd: Ziggo Sport tot en met 2029, volgens motogp.com).
 export const SERIES = {
-  motogp: { naam: 'MotoGP', ids: [4407], zenders: [{ naam: 'Ziggo Sport', zeker: false }] },
+  motogp: { naam: 'MotoGP', ids: [4407], zenders: [{ naam: 'Ziggo Sport', zeker: true }] },
   dtm: { naam: 'DTM', uitleg: 'GT3-auto’s', ids: [4438], zenders: [{ naam: 'YouTube', zeker: false }] },
   gtwc: {
     naam: 'GT World Challenge',

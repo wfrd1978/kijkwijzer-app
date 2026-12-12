@@ -54,3 +54,20 @@ describe('live standen', () => {
     expect(standTekst(vindStand(w('BL1', 'Leverkusen', 'Stuttgart', '2026-10-31T14:30:00Z'), standen))).toEqual({ live: false, tekst: '2-4' });
   });
 });
+
+import { uitTsdb as tsdbStanden } from '../src/live.js';
+describe('TheSportsDB (Tweede Divisie)', () => {
+  const w = { id: 'tsdb-2517201', start: '2026-12-12T13:30:00.000Z', thuis: { naam: 'GVVV' }, uit: { naam: 'Andere club' } };
+  it('leest een lopende wedstrijd en vindt hem op nummer', () => {
+    const s = tsdbStanden([{ idEvent: '2517201', strHomeTeam: 'GVVV', strAwayTeam: 'X', intHomeScore: '2', intAwayScore: '2', strStatus: '2H', strProgress: '74', strTimestamp: '2026-12-12T13:30:00' }]);
+    expect(standTekst(vindStand(w, s))).toEqual({ live: true, tekst: "2-2 · 74'" });
+  });
+  it('rust en eindstand', () => {
+    expect(tsdbStanden([{ idEvent: '1', strStatus: 'HT', strProgress: '45+2', intHomeScore: '1', intAwayScore: '0' }])[0].minuut).toBe('rust');
+    const klaar = tsdbStanden([{ idEvent: '1', strStatus: 'FT', intHomeScore: '1', intAwayScore: '3' }])[0];
+    expect(standTekst(klaar)).toEqual({ live: false, tekst: '1-3' });
+  });
+  it('nog niet begonnen: geen stand', () => {
+    expect(standTekst(tsdbStanden([{ idEvent: '1', strStatus: 'NS', intHomeScore: null, intAwayScore: null }])[0])).toBeNull();
+  });
+});

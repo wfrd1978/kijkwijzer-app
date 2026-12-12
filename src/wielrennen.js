@@ -50,20 +50,45 @@ export function koersDatum(k) {
 }
 
 // --- Veldrijden en mountainbiken (november 2026) ---
-// Ook met de hand bijgewerkt. Veldrijden: alleen de wereldbeker (keuze van de eigenaar).
-// Bronnen: UCI-kalender via Domestique en Cyclingnews (veldrijden), ucimtbworldseries.com (MTB).
-// Zenders: veldrijden vooral HBO Max (Eurosport), de NOS zendt een deel uit (onder voorbehoud);
-// MTB: HBO Max nog niet bevestigd. Gecontroleerd november 2026.
+// Ook met de hand bijgewerkt. Veldrijden: de wereldbeker, en sinds 12 december 2026 (keuze van de eigenaar)
+// ook de Superprestige, de X²O Trofee, de HG Cross (voorheen Exact Cross), het NK en het WK.
+// Bronnen: UCI-kalender via Domestique en Cyclingnews (wereldbeker); voor de rest de kalenders van
+// Velozine (bijgewerkt 11 december 2026), Wielerkrant en Wikipedia, die met elkaar overeenkomen.
+// Zenders in Nederland: wereldbeker HBO Max (Eurosport), de NOS een deel; de andere crossen meestal
+// Eurosport/HBO Max, maar niet elke cross (onder voorbehoud); NK en WK bij de NOS.
+// MTB: HBO Max nog niet bevestigd. Gecontroleerd december 2026.
 const VELD_ZENDERS = [{ naam: 'HBO Max', zeker: true }, { naam: 'NOS', zeker: false }];
+const CROSS_ZENDERS = [{ naam: 'HBO Max', zeker: false }];
+const KAMPIOEN_ZENDERS = [{ naam: 'NOS', zeker: true }, { naam: 'HBO Max', zeker: false }];
+const WERELDBEKER = [
+  ['Ostrava', '2026-11-27'], ['Tábor', '2026-11-29'], ['Glasgow', '2026-12-13'], ['Antwerpen', '2026-12-19'],
+  ['Koksijde', '2026-12-20'], ['Gavere', '2026-12-26'], ['Namen', '2026-12-27'], ['Besançon', '2026-12-29'],
+  ['Zonhoven', '2027-01-03'], ['Benidorm', '2027-01-17'], ['Hamme', '2027-01-23'], ['Hoogerheide', '2027-01-24'],
+].map(([plaats, van], i) => ({ naam: `Wereldbeker ${plaats}`, van, soort: `Wereldbeker veldrijden · ronde ${i + 1}`, zenders: VELD_ZENDERS }));
+// [naam, datum, klassement]
+const ANDERE_CROSSEN = [
+  ['Dendermonde', '2026-10-11', 'HG Cross'], ['Berencross Meulebeke', '2026-10-17', 'HG Cross'],
+  ['Cross Heerderstrand (Heerde)', '2026-10-24', 'HG Cross'], ['Druivencross Overijse', '2026-10-25', 'Superprestige'],
+  ['Koppenbergcross', '2026-11-01', 'X²O Trofee'], ['Noordzeecross Middelkerke', '2026-11-05', 'Superprestige'],
+  ['Jaarmarktcross Niel', '2026-11-11', 'Superprestige'], ['Aardbeiencross Merksplas', '2026-11-14', 'Superprestige'],
+  ['Hamme-Zogge', '2026-11-15', 'X²O Trofee'], ['Rapencross Lokeren', '2026-11-21', 'HG Cross'],
+  ['Beringen', '2026-11-22', 'X²O Trofee'], ['Ruddervoorde', '2026-12-06', 'Superprestige'],
+  ['Zilvermeercross Mol', '2026-12-17', 'HG Cross'], ['Plage Cross Hofstade', '2026-12-22', 'X²O Trofee'],
+  ['Azencross Loenhout', '2026-12-23', 'X²O Trofee'], ['Heusden-Zolder', '2026-12-25', 'Superprestige'],
+  ['Diegem', '2026-12-30', 'Superprestige'], ['GP Sven Nys (Baal)', '2027-01-01', 'X²O Trofee'],
+  ['Gullegem', '2027-01-02', 'Superprestige'], ['Parkcross Maldegem', '2027-02-03', 'HG Cross'],
+  ['Krawatencross Lille', '2027-02-07', 'X²O Trofee'], ['Waaslandcross Sint-Niklaas', '2027-02-13', 'HG Cross'],
+  ['Brussels Universities Cross', '2027-02-14', 'X²O Trofee'],
+].map(([naam, van, klassement]) => ({ naam, van, soort: `${klassement} veldrijden`, zenders: CROSS_ZENDERS }));
+const KAMPIOENSCHAPPEN = [
+  { naam: 'NK veldrijden (Gemert)', van: '2027-01-09', tot: '2027-01-10', soort: 'Nederlands kampioenschap', zenders: KAMPIOEN_ZENDERS },
+  { naam: 'WK veldrijden (Oostende)', van: '2027-01-29', tot: '2027-01-31', soort: 'Wereldkampioenschap', zenders: KAMPIOEN_ZENDERS },
+];
 export const VELDRIJDEN = {
   seizoen: '2026-2027',
-  gecontroleerd: 'november 2026',
-  bron: 'UCI-kalender wereldbeker veldrijden 2026-2027',
-  koersen: [
-    ['Ostrava', '2026-11-27'], ['Tábor', '2026-11-29'], ['Glasgow', '2026-12-13'], ['Antwerpen', '2026-12-19'],
-    ['Koksijde', '2026-12-20'], ['Gavere', '2026-12-26'], ['Namen', '2026-12-27'], ['Besançon', '2026-12-29'],
-    ['Zonhoven', '2027-01-03'], ['Benidorm', '2027-01-17'], ['Hamme', '2027-01-23'], ['Hoogerheide', '2027-01-24'],
-  ].map(([plaats, van], i) => ({ naam: `Wereldbeker ${plaats}`, van, soort: `Wereldbeker veldrijden · ronde ${i + 1}`, zenders: VELD_ZENDERS })),
+  gecontroleerd: 'december 2026',
+  bron: 'UCI-kalender wereldbeker veldrijden 2026-2027; kalenders van Velozine, Wielerkrant en Wikipedia',
+  koersen: [...WERELDBEKER, ...ANDERE_CROSSEN, ...KAMPIOENSCHAPPEN].sort((a, b) => a.van.localeCompare(b.van)),
 };
 
 const MTB_ZENDERS = [{ naam: 'HBO Max', zeker: false }];

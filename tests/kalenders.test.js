@@ -12,10 +12,12 @@ describe('kalenders schaatsen, veldrijden en MTB', () => {
       expect(van).toEqual([...van].sort());
     }
   });
-  it('veldrijden: alleen de 12 wereldbekerrondes, Hoogerheide als laatste', () => {
-    expect(VELDRIJDEN.koersen).toHaveLength(12);
-    expect(VELDRIJDEN.koersen.every((k) => k.naam.startsWith('Wereldbeker'))).toBe(true);
-    expect(VELDRIJDEN.koersen.at(-1)).toMatchObject({ naam: 'Wereldbeker Hoogerheide', van: '2027-01-24' });
+  it('veldrijden: wereldbeker, Superprestige, X²O Trofee, HG Cross, NK en WK', () => {
+    expect(VELDRIJDEN.koersen.filter((k) => k.naam.startsWith('Wereldbeker'))).toHaveLength(12);
+    expect(VELDRIJDEN.koersen.filter((k) => k.soort === 'Superprestige veldrijden')).toHaveLength(8);
+    expect(VELDRIJDEN.koersen.filter((k) => k.soort === 'X²O Trofee veldrijden')).toHaveLength(8);
+    expect(VELDRIJDEN.koersen.find((k) => k.van === '2026-12-30')).toMatchObject({ naam: 'Diegem', soort: 'Superprestige veldrijden' });
+    expect(VELDRIJDEN.koersen.at(-1)).toMatchObject({ naam: 'Brussels Universities Cross', van: '2027-02-14' });
   });
   it('schaatsen: zes wereldbekers plus EK en WK; op 8 november is Beijing de eerstvolgende', () => {
     expect(SCHAATSEN.koersen.filter((k) => k.soort.startsWith('Wereldbeker'))).toHaveLength(6);

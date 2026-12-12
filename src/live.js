@@ -2,10 +2,12 @@
 // dat is hiervoor te traag). Vaste bron: het scorebord van ESPN, voor alle competities. Dat is geen
 // officieel aangeboden dienst en kan zonder aankondiging stoppen (bewuste keuze van de eigenaar).
 // Antwoordt ESPN niet, dan als reserve OpenLigaDB (gratis en open, maar door vrijwilligers
-// bijgehouden: buiten Duitsland vaak niet tijdens de wedstrijd).
+// bijgehouden: buiten Duitsland vaak niet tijdens de wedstrijd). De Tweede Divisie heeft ESPN sinds
+// 2026/27 niet meer; die komt van het live-overzicht van TheSportsDB (gratis sleutel '123').
 
 const OLDB = (liga) => ({ bron: 'oldb', liga });
 const ESPN = (liga, reserve = null) => ({ bron: 'espn', liga, reserve });
+const TSDB = (liga) => ({ bron: 'tsdb', liga });
 export const LIVE_BRON = {
   DED: ESPN('ned.1'),
   VED: ESPN('ned.w.1'),
@@ -20,6 +22,7 @@ export const LIVE_BRON = {
   UNL: ESPN('uefa.nations'),
   EC: ESPN('uefa.euro'),
   WC: ESPN('fifa.world'),
+  TD: TSDB('5098'),
 };
 // Losse clubwedstrijden van TheSportsDB (bekers en dergelijke), op naam van de competitie.
 const PER_NAAM = { 'KNVB Beker': LIVE_BRON.KNVB, 'DFB-Pokal': ESPN('ger.dfb_pokal', OLDB('dfb')), 'Europa League': LIVE_BRON.EL, 'Conference League': LIVE_BRON.ECL };
@@ -70,6 +73,32 @@ export function uitOpenLigaDB(wedstrijden) {
   });
 }
 
+// TheSportsDB: het live-overzicht (livescore.php) of een losse wedstrijd (lookupevent.php).
+// Status: NS = nog niet begonnen; 1H, HT, 2H, ET, BT, P = bezig; FT, AET, PEN = klaar.
+const TSDB_KLAAR = ['FT', 'AET', 'PEN', 'AP', 'Match Finished'];
+const TSDB_NOG = ['NS', 'TBD', 'PST', 'CANC', 'ABD', 'Not Started', ''];
+export function uitTsdb(lijst) {
+  return (lijst ?? []).map((e) => {
+    const status = e.strStatus ?? '';
+    const toestand = TSDB_KLAAR.includes(status) ? 'klaar' : TSDB_NOG.includes(status) ? 'nog' : 'live';
+    const getal = (x) => (x == null || x === '' ? null : Number(x));
+    const stamp = e.strTimestamp ? (/[zZ]|[+-]\d\d:?\d\d$/.test(e.strTimestamp) ? e.strTimestamp : `${e.strTimestamp}Z`) : null;
+    const minuut = status === 'HT' ? 'rust' : e.strProgress && /^\d/.test(e.strProgress) ? `${e.strProgress}'` : null;
+    return {
+      id: `tsdb-${e.idEvent}`,
+      start: stamp,
+      thuis: e.strHomeTeam ?? '',
+      uit: e.strAwayTeam ?? '',
+      thuisNamen: [e.strHomeTeam].filter(Boolean),
+      uitNamen: [e.strAwayTeam].filter(Boolean),
+      doelThuis: getal(e.intHomeScore),
+      doelUit: getal(e.intAwayScore),
+      toestand,
+      minuut: toestand === 'live' ? minuut : null,
+    };
+  });
+}
+
 const namenVan = (team) => [team?.displayName, team?.shortDisplayName, team?.abbreviation, team?.name].filter(Boolean);
 
 export function uitEspn(antwoord) {
@@ -108,6 +137,7 @@ const eenLijkt = (onze, hun) => onze.filter(Boolean).some((a) => hun.filter(Bool
 export function vindStand(w, standen) {
   const t = new Date(w.start).getTime();
   return (
+    standen.find((s) => s.id && String(s.id) === String(w.id)) ??
     standen.find(
       (s) =>
         Math.abs(new Date(s.start).getTime() - t) <= 10 * 60000 &&

@@ -25,7 +25,7 @@ import { vanVandaag, ruimOudeDagenOp, dagSleutel } from './dagcache.js';
 import { clubNamen } from './nieuws.js';
 import { verhalenVoorJou, SPORT_NAAM, vers } from './verhalen.js';
 import { SERIES, leesMotorKeuzes, zetMotorKeuzes, komendeMotorraces, isTraining, f1Volgen, zetF1Volgen } from './motorsport.js';
-import { bronVoor, inLiveVenster, vanVandaagNog, uitOpenLigaDB, uitEspn, vindStand, standTekst } from './live.js';
+import { bronVoor, inLiveVenster, vanVandaagNog, uitOpenLigaDB, uitEspn, uitTsdb, vindStand, standTekst } from './live.js';
 import { SFEREN, SOORT_KEUZES, VOOR_WIE, PERIODES, maakVraag, genresVoor, periodeGrenzen, smaakUitOordeel, weegUitkomsten, begrepen } from './opmaat.js';
 import { nieuwVoorJou, kijktipsVanDag, GENRE_NAMEN, bekendeGenres, vulGenresAan } from './nieuw.js';
 import { vanavond, lijstOpNpo, npoLink, TV_GENRES, leesTvVoorkeuren, zetTvVoorkeuren, omroepenIn, metKorteNamen } from './tv.js';
@@ -2815,16 +2815,43 @@ function liveVak(w) {
 
 const liveCache = new Map(); // bron|liga|dag → { op, standen }
 // 'vers': er is een wedstrijd bezig, dan hooguit 50 seconden oud; anders is wat er is goed genoeg.
-async function haalStanden({ bron, liga }, dag, vers) {
+async function haalStanden({ bron, liga }, dag, vers, wedstrijden = []) {
   const sleutel = `${bron}|${liga}|${dag}`;
   const bewaard = liveCache.get(sleutel);
   if (bewaard && (!vers || Date.now() - bewaard.op < 50000)) return bewaard.standen;
+  if (bron === 'tsdb') {
+    const standen = await haalTsdbStanden(liga, wedstrijden, bewaard?.standen ?? []);
+    liveCache.set(sleutel, { op: Date.now(), standen });
+    return standen;
+  }
   const adres = bron === 'oldb' ? `https://api.openligadb.de/getmatchdata/${liga}` : `https://site.api.espn.com/apis/site/v2/sports/soccer/${liga}/scoreboard?dates=${dag.replaceAll('-', '')}`;
   const antwoord = await fetch(adres);
   if (!antwoord.ok) throw new Error(`status ${antwoord.status}`);
   const data = await antwoord.json();
   const standen = bron === 'oldb' ? uitOpenLigaDB(data) : uitEspn(data);
   liveCache.set(sleutel, { op: Date.now(), standen });
+  return standen;
+}
+
+// TheSportsDB: het live-overzicht van alle voetbal (gratis), gefilterd op de competitie. Een wedstrijd die
+// begonnen is maar daar niet (meer) in staat, zoeken we los op, voor de eindstand; is die al bekend, dan niet opnieuw.
+async function haalTsdbStanden(liga, wedstrijden, eerder) {
+  const antwoord = await fetch('https://www.thesportsdb.com/api/v1/json/123/livescore.php?s=Soccer');
+  if (!antwoord.ok) throw new Error(`status ${antwoord.status}`);
+  const data = await antwoord.json();
+  const standen = uitTsdb((data.livescore ?? []).filter((e) => String(e.idLeague) === String(liga)));
+  for (const w of wedstrijden) {
+    if (!String(w.id).startsWith('tsdb-') || standen.some((s) => s.id === String(w.id))) continue;
+    if (Date.now() < new Date(w.start).getTime()) continue;
+    const klaar = eerder.find((s) => s.id === String(w.id) && s.toestand === 'klaar');
+    if (klaar) { standen.push(klaar); continue; }
+    try {
+      const los = await fetch(`https://www.thesportsdb.com/api/v1/json/123/lookupevent.php?id=${encodeURIComponent(String(w.id).slice(5))}`);
+      if (los.ok) standen.push(...uitTsdb((await los.json()).events));
+    } catch {
+      // Geen stand voor deze wedstrijd; de rest gewoon wel.
+    }
+  }
   return standen;
 }
 
@@ -2860,7 +2887,7 @@ async function werkLiveBij() {
     for (const g of groepen.values()) {
       let standen;
       try {
-        standen = await haalStanden(g.b, g.dag, g.wedstrijden.some((w) => inLiveVenster(w)));
+        standen = await haalStanden(g.b, g.dag, g.wedstrijden.some((w) => inLiveVenster(w)), g.wedstrijden);
       } catch {
         // De vaste bron lukt nu niet: dan de reserve, en anders geen stand (de rest gewoon wel).
         if (!g.b.reserve) continue;

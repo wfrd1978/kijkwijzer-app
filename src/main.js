@@ -1673,7 +1673,7 @@ async function toonVandaag({ plek = null } = {}) {
   const npoPlusBlok = async () => {
     if (!leesSleutel()) return;
     const vanaf = new Date(Date.now() - 183 * 86400000).toISOString().slice(0, 10);
-    const lijst = await vanVandaag('npo-plus', async () => {
+    const lijst = await vanVandaag('npo-plus-taal', async () => {
       const [films, series] = await Promise.all(['film', 'serie'].map((soort) => haalNieuwOpNpo(soort, vanaf).catch(() => [])));
       const om = [];
       for (let i = 0; i < Math.max(films.length, series.length); i++) om.push(...[series[i], films[i]].filter(Boolean));
@@ -2046,7 +2046,7 @@ async function toonFilms() {
   }
   if (leesSleutel()) {
     // Drie posters van wat deze week trending is op de Ontdek-kaart (één keer per dag opgehaald).
-    vanVandaag('ontdek-voorproef', async () => (await haalTrending('film')).filter((t) => t.poster).slice(0, 3).map((t) => t.poster))
+    vanVandaag('ontdek-voorproef-taal', async () => (await haalTrending('film')).filter((t) => t.poster).slice(0, 3).map((t) => t.poster))
       .then((posters) => {
         const plek = document.getElementById('ontdek-posters');
         if (plek && posters?.length) plek.innerHTML = posters.map((p) => `<img src="${posterUrl(p, 'w92')}" alt="" loading="lazy" />`).join('');
@@ -2357,7 +2357,7 @@ async function toonOntdekken({ terugNaarPlek = false } = {}) {
 
   // Tips worden opnieuw berekend als je favorieten of je lijst veranderen.
   // ('nagekeken': sinds de controle per titel, zodat een eerder bewaarde, ongefilterde bladzijde niet meer telt.)
-  const sleutel = `${ontdekSoort}|${ontdekBron}|${eigen.join(',')}|${ontdekBron === 'diensten' ? 'nagekeken|' : ''}${
+  const sleutel = `${ontdekSoort}|${ontdekBron}|${eigen.join(',')}|taal|${ontdekBron === 'diensten' ? 'nagekeken|' : ''}${
     ontdekBron === 'tips' ? `${favorieten.map((f) => `${f.tmdbId}:${f.sterren}`).join(',')}|${mijnTitels.length}` : ''
   }`;
   const laad = async (pagina) => {

@@ -21,7 +21,7 @@ describe('naarTitel', () => {
   it('zet een film om', () => {
     expect(
       naarTitel({ media_type: 'movie', id: 1, title: 'Dune', original_title: 'Dune', release_date: '2021-09-15', poster_path: '/a.jpg', overview: 'Zand.' })
-    ).toEqual({ tmdbId: 1, soort: 'film', titel: 'Dune', origineel: 'Dune', jaar: '2021', poster: '/a.jpg', beschrijving: 'Zand.' });
+    ).toEqual({ tmdbId: 1, soort: 'film', titel: 'Dune', origineel: 'Dune', jaar: '2021', poster: '/a.jpg', beschrijving: 'Zand.', taal: '' });
   });
   it('zet een serie om, ook zonder datum en poster', () => {
     const t = naarTitel({ media_type: 'tv', id: 2, name: 'Thuis' });
@@ -174,5 +174,17 @@ describe('naarWaardering', () => {
     expect(naarWaardering({ vote_average: 8.369, vote_count: 3600 })).toEqual({ score: 8.4, stemmen: 3600 });
     expect(naarWaardering({ vote_average: 9, vote_count: 4 })).toBe(null);
     expect(naarWaardering({})).toBe(null);
+  });
+});
+
+import { isAziatisch } from '../src/tmdb.js';
+describe('taalfilter', () => {
+  it('naarTitel bewaart de originele taal; Japans, Chinees en Koreaans tellen als Aziatisch', () => {
+    const t = naarTitel({ id: 31911, media_type: 'tv', name: 'Fullmetal Alchemist: Brotherhood', original_language: 'ja' });
+    expect(t.taal).toBe('ja');
+    expect(isAziatisch(t)).toBe(true);
+    expect(isAziatisch({ taal: 'ko' })).toBe(true);
+    expect(isAziatisch({ taal: 'en' })).toBe(false);
+    expect(isAziatisch({})).toBe(false);
   });
 });

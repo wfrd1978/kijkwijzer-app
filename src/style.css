@@ -1816,3 +1816,10 @@ body.typt .balk { display: none; }
 .kalender-meer > summary { display: block; margin: 12px 0 4px; cursor: pointer; list-style: none; }
 .kalender-meer > summary::-webkit-details-marker { display: none; }
 .kalender-meer[open] > summary { display: none; }
+/* Laatste koppen onder Sportnieuws op Vandaag (NOS en Wielerflits, elk kwartier). */
+.vandaag-blok .laatste-label { margin: 22px 0 4px; }
+.laatste-koppen { list-style: none; margin: 0; padding: 0; }
+.laatste-koppen li + li { border-top: 1px solid var(--lijn); }
+.laatste-koppen a { display: block; padding: 10px 0; color: var(--tekst); text-decoration: none; font-weight: 600; line-height: 1.3; }
+.laatste-koppen .kop-meta { display: block; margin-bottom: 2px; color: var(--zacht, #8a8a8a); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.laatste-koppen .kop-meta b { color: var(--accent); font-weight: 800; }

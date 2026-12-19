@@ -22,7 +22,7 @@ import { weekDagen, weekTekst } from './vandaag.js';
 import { kanaalVoor } from './espn.js';
 import { haalExtraWedstrijden, alBekend, EXTRA_ZENDERS } from './beker.js';
 import { vanVandaag, ruimOudeDagenOp, dagSleutel } from './dagcache.js';
-import { clubNamen } from './nieuws.js';
+import { clubNamen, nieuwsVoorJou } from './nieuws.js';
 import { verhalenVoorJou, SPORT_NAAM, vers } from './verhalen.js';
 import { SERIES, leesMotorKeuzes, zetMotorKeuzes, komendeMotorraces, isTraining, f1Volgen, zetF1Volgen } from './motorsport.js';
 import { bronVoor, inLiveVenster, vanVandaagNog, uitOpenLigaDB, uitEspn, uitTsdb, vindStand, standTekst } from './live.js';
@@ -1515,6 +1515,7 @@ async function toonVandaag({ plek = null } = {}) {
            <section class="vandaag-blok" id="sportnieuws-blok" hidden>
              ${blokKop('Sportnieuws', { href: '#/verhalen', tekst: 'Alle verhalen' })}
              <div id="sportnieuws"></div>
+             <div id="laatste-koppen"></div>
            </section>`
         : ''
     }
@@ -1727,12 +1728,13 @@ async function toonVandaag({ plek = null } = {}) {
     document.getElementById('afleveringen-blok').hidden = !html;
   };
   const nieuwsBlok = async () => {
-    // Alleen de verhalen die je in de app leest (geen koppen die naar de NOS doorlinken).
-    const html = await verhalenHtml().catch(() => '');
-    if (nr !== schermNr || !html) return;
+    // De verhalen die je in de app leest (twee keer per dag), en daaronder de laatste NOS-koppen (elk uur).
+    const [html, koppen] = await Promise.all([verhalenHtml().catch(() => ''), laatsteKoppenHtml().catch(() => '')]);
+    if (nr !== schermNr || (!html && !koppen)) return;
     document.getElementById('sportnieuws').innerHTML = html;
+    document.getElementById('laatste-koppen').innerHTML = koppen;
     document.getElementById('sportnieuws-blok').hidden = false;
-    vulVerhaalFotos(document.getElementById('sportnieuws'), verhalenHtml.laatste ?? []);
+    if (html) vulVerhaalFotos(document.getElementById('sportnieuws'), verhalenHtml.laatste ?? []);
   };
   const er = (id) => Boolean(document.getElementById(id));
   await Promise.allSettled([er('sport-blok') || document.getElementById('omslag') ? sportBlok() : null, er('sportnieuws-blok') ? nieuwsBlok() : null, tipsBlokken(), er('npo-blok') ? npoBlok() : null, er('npo-blok') ? npoPlusBlok() : null, er('stand-blok') ? standBlok() : null, afleveringenBlok()].map((b) => b?.finally(() => zetPlek())));
@@ -2802,6 +2804,27 @@ async function verhalenHtml() {
   const lijst = verhalenVoorJou(data.verhalen, await watIkVolg(), 3);
   verhalenHtml.laatste = lijst;
   return lijst.length ? `<ol class="verhalen op-vandaag">${lijst.map((v) => verhaalRegel(v)).join('')}</ol>` : '';
+}
+
+// Laatste koppen op Vandaag: drie verse koppen (hooguit acht uur oud) van NOS Sport,
+// letterlijk met bron, tijd en link (NOS-voorwaarden artikel 7). Twee over wat jij volgt, en het nieuwste van de NOS.
+async function laatsteKoppenHtml() {
+  const data = await haalNieuws();
+  const grens = new Date(Date.now() - 8 * 3600000).toISOString();
+  const vers = (data?.items ?? []).filter((x) => x.titel && x.link && x.tijd >= grens);
+  if (!vers.length) return '';
+  const keuzes = leesVoetbalKeuzes();
+  const schema = keuzes.clubs.length ? await haalVoetbalSchema().catch(() => null) : null;
+  const ploegen = new Map((schema?.wedstrijden ?? []).flatMap((w) => [w.thuis, w.uit]).map((p) => [p.id, p]));
+  const clubs = keuzes.clubs.map((id) => ploegen.get(id)).filter(Boolean);
+  const voorJou = nieuwsVoorJou(vers, { clubs, alles: keuzes.alles, f1: f1Volgen(), }, 2);
+  const gezien = new Set(voorJou.map((x) => x.link));
+  const lijst = [...voorJou, ...vers.filter((x) => !x.bron && !gezien.has(x.link))].slice(0, 3).sort((a, b) => b.tijd.localeCompare(a.tijd));
+  const tijd = (x) => new Date(x.tijd).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' });
+  return `<h3 class="label sport-label laatste-label">Laatste koppen</h3>
+    <ul class="laatste-koppen">${lijst
+      .map((x) => `<li><a href="${veiligeUrl(x.link)}" target="_blank" rel="noopener noreferrer"><span class="kop-meta"><b>${veilig(x.bron ?? 'NOS')}</b> · ${veilig(tijd(x))}</span>${veilig(x.titel)}</a></li>`)
+      .join('')}</ul>`;
 }
 
 // Alle verhalen: eerst wat bij jou past, daarna de rest, per dag.

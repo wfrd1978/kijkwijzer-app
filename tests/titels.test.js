@@ -209,3 +209,11 @@ describe('laatst gezien, ook zonder datum', () => {
     expect(sorteerTitels(lijst, 'gezien').map((x) => x.id)).toEqual([4, 2, 3, 1]);
   });
 });
+
+describe('filterTitels op genre', () => {
+  it('vindt een komedie als je komedie typt', () => {
+    const lijst = [{ titel: 'A', origineel: '', notitie: '', soort: 'film', tmdbId: 1 }, { titel: 'B', origineel: '', notitie: '', soort: 'film', tmdbId: 2 }];
+    const genresVan = (t) => (t.tmdbId === 1 ? [35] : [18]);
+    expect(filterTitels(lijst, { zoek: 'komedie', genresVan }).map((t) => t.titel)).toEqual(['A']);
+  });
+});

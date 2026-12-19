@@ -151,3 +151,28 @@ describe('titels in een ander schrift', () => {
     expect(heeftAnderSchrift('')).toBe(false);
   });
 });
+
+import { naarLeeftijd } from '../src/tmdb.js';
+describe('naarLeeftijd (Kijkwijzer)', () => {
+  it('film: de Nederlandse bioscooprelease gaat voor', () => {
+    const data = { release_dates: { results: [
+      { iso_3166_1: 'US', release_dates: [{ type: 3, certification: 'R' }] },
+      { iso_3166_1: 'NL', release_dates: [{ type: 4, certification: '' }, { type: 3, certification: '12' }] },
+    ] } };
+    expect(naarLeeftijd('film', data)).toBe('12');
+  });
+  it('serie: AL uit de Nederlandse classificatie; onbekend is leeg', () => {
+    expect(naarLeeftijd('serie', { content_ratings: { results: [{ iso_3166_1: 'NL', rating: 'AL' }] } })).toBe('AL');
+    expect(naarLeeftijd('serie', { content_ratings: { results: [{ iso_3166_1: 'DE', rating: '12' }] } })).toBe('');
+    expect(naarLeeftijd('film', {})).toBe('');
+  });
+});
+
+import { naarWaardering } from '../src/tmdb.js';
+describe('naarWaardering', () => {
+  it('afgerond op één decimaal, pas vanaf tien stemmen', () => {
+    expect(naarWaardering({ vote_average: 8.369, vote_count: 3600 })).toEqual({ score: 8.4, stemmen: 3600 });
+    expect(naarWaardering({ vote_average: 9, vote_count: 4 })).toBe(null);
+    expect(naarWaardering({})).toBe(null);
+  });
+});

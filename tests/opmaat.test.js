@@ -15,6 +15,10 @@ describe('omschrijving lezen', () => {
     expect(o.woorden).toEqual(['heist']);
     expect(o.soort).toBe('serie');
   });
+  it('oorlog is een eigen sfeer, los van geschiedenis', () => {
+    expect(leesOmschrijving('film over de tweede wereldoorlog').sferen).toEqual(['oorlog']);
+    expect(leesOmschrijving('historisch drama').sferen).toEqual(['ontroerend', 'geschiedenis']);
+  });
   it('korte woorden alleen als heel woord: "eng" niet in "engels"', () => {
     expect(leesOmschrijving('engelse film').sferen).toEqual([]);
     expect(leesOmschrijving('iets engs').sferen).toEqual([]);

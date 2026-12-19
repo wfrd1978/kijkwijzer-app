@@ -885,7 +885,7 @@ async function sportItems(dagen) {
       }
     }
   }
-  // Fietsen (weg, veld, MTB) en schaatsen: wat je volgt, per dag (zonder starttijd).
+  // Fietsen (weg, veld, MTB) en schaatsen: wat je volgt, per dag (met starttijd als die bekend is).
   const kalenders = [
     ...leesFietsKeuzes().map((d) => ({ kal: FIETS_KALENDERS[d], sub: (k) => (d === 'weg' ? `Wielrennen · ${k.soort}` : k.soort), soort: 'wiel' })),
     ...(schaatsenVolgen() ? [{ kal: SCHAATSEN, sub: (k) => `Schaatsen · ${k.soort}`, soort: 'schaats' }] : []),
@@ -896,7 +896,9 @@ async function sportItems(dagen) {
   for (const dag of dagen) {
     for (const { kal, sub, soort } of kalenders) {
       for (const k of kal.koersen.filter((x) => x.van <= dag && (x.tot ?? x.van) >= dag)) {
-        items.push({ dag, start: `${dag}T00:00`, tijd: '', naam: k.naam, sub: sub(k), zenders: k.zenders, soort });
+        // Een begintijd alleen op de eerste dag (bij de wereldbeker veldrijden: de start van de vrouwen).
+        const tijd = k.tijd && dag === k.van ? k.tijd : '';
+        items.push({ dag, start: `${dag}T${tijd || '00:00'}`, tijd, naam: k.naam, sub: sub(k), zenders: k.zenders, soort });
       }
     }
   }
@@ -924,7 +926,7 @@ async function sportVandaagHtml() {
   // Eén grote kaart, zoals bij Vanavond op de NPO: wat nog moet komen en het meest van jou is
   // (je club, Oranje, een race), daaronder kort de rest.
   const nu = Date.now();
-  const nogTeGaan = (x) => !x.tijd || (['f1', 'motor'].includes(x.soort) ? !raceAfgelopen(x, nu) : new Date(x.start).getTime() + 2 * 3600000 > nu);
+  const nogTeGaan = (x) => !x.tijd || (['f1', 'motor'].includes(x.soort) ? !raceAfgelopen(x, nu) : new Date(x.start).getTime() + (x.soort === 'wiel' ? 3 : 2) * 3600000 > nu); // veldrijden: vrouwen en daarna mannen
   const gewicht = (x) =>
     x.mijnClub ? 6 : x.soort === 'oranje' || x.land ? (isOranje(x.land) ? 5 : 3) : ['f1', 'motor'].includes(x.soort) ? (/^(Race|Sprint)/.test(x.sessie) ? (x.soort === 'f1' ? 4.5 : 4) : 2) : x.soort === 'voetbal' ? 2 : 1;
   const [groot] = [...items].sort((a, b) => nogTeGaan(b) - nogTeGaan(a) || gewicht(b) - gewicht(a) || (nogTeGaan(a) ? a.start.localeCompare(b.start) : b.start.localeCompare(a.start)));

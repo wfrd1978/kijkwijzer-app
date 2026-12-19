@@ -67,7 +67,12 @@ const WERELDBEKER = [
   ['Ostrava', '2026-11-27'], ['Tábor', '2026-11-29'], ['Glasgow', '2026-12-13'], ['Antwerpen', '2026-12-19'],
   ['Koksijde', '2026-12-20'], ['Gavere', '2026-12-26'], ['Namen', '2026-12-27'], ['Besançon', '2026-12-29'],
   ['Zonhoven', '2027-01-03'], ['Benidorm', '2027-01-17'], ['Hamme', '2027-01-23'], ['Hoogerheide', '2027-01-24'],
-].map(([plaats, van], i) => ({ naam: `Wereldbeker ${plaats}`, van, soort: `Wereldbeker veldrijden · ronde ${i + 1}`, zenders: VELD_ZENDERS }));
+].map(([plaats, van], i) => ({
+  naam: `Wereldbeker ${plaats}`, van, soort: `Wereldbeker veldrijden · ronde ${i + 1}`, zenders: VELD_ZENDERS,
+  // Start elite (Nederlandse tijd, voor alle rondes gelijk; Glasgow 12:40/14:10 plaatselijke tijd).
+  // Bronnen: In de Leiderstrui, Kopstart en Veldritkrant (december 2026).
+  tijd: '13:40', noot: 'Start vrouwen 13:40 · mannen 15:10',
+}));
 // [naam, datum, klassement]
 const ANDERE_CROSSEN = [
   ['Dendermonde', '2026-10-11', 'HG Cross'], ['Berencross Meulebeke', '2026-10-17', 'HG Cross'],

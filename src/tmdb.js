@@ -56,6 +56,8 @@ export function naarTitel(r, standaard) {
     jaar: (r.release_date ?? r.first_air_date ?? '').slice(0, 4),
     poster: r.poster_path ?? '',
     beschrijving: r.overview ?? '',
+    // De originele taal (zoals 'en', 'nl', 'ja'), om tips in bepaalde talen weg te laten.
+    taal: r.original_language ?? '',
   };
 }
 
@@ -130,10 +132,18 @@ export function heeftAnderSchrift(tekst) {
   return ANDER_SCHRIFT.test(tekst ?? '');
 }
 
+// Keuze van de eigenaar (december 2026): geen tips in Aziatische talen (Japans, Chinees, Kantonees,
+// Koreaans), dus ook geen anime. Zelf zoeken op titel en de pagina van een acteur tonen ze wel.
+export const AZIATISCHE_TALEN = ['ja', 'zh', 'cn', 'ko'];
+export function isAziatisch(t) {
+  return AZIATISCHE_TALEN.includes(t?.taal);
+}
+
 // Zo'n titel krijgt de Engelse titel en poster; is er ook geen Engelse, dan valt hij weg.
+// Alles wat als tip of uitkomst getoond wordt komt hierlangs; titels in Aziatische talen vallen hier weg.
 async function leesbaar(lijst) {
   const uit = await Promise.all(
-    lijst.map(async (t) => {
+    lijst.filter((t) => !isAziatisch(t)).map(async (t) => {
       if (!heeftAnderSchrift(t.titel)) return t;
       try {
         const d = await vraag(`/${TMDB_SOORT[t.soort]}/${t.tmdbId}`, { language: 'en-US' });

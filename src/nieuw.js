@@ -145,7 +145,8 @@ export async function kijktipsVanDag({ titels, diensten, dag, haalGenres, haalTo
   const opLijst = new Set(titels.map(titelSleutel));
   const stand = lees('kijktips', { dag: '', tips: [] });
   const nog = stand.tips.filter((t) => !opLijst.has(titelSleutel(t)));
-  if (stand.dag === dag && nog.length) return nog;
+  // Tips van vóór het taalfilter (zonder 'taal'): opnieuw kiezen.
+  if (stand.dag === dag && nog.length && nog.every((t) => 'taal' in t)) return nog;
   const genres = await smaakGenres(titels, haalGenres);
   const [films, series] = await Promise.all(['film', 'serie'].map((soort) => haalTop(soort, diensten, genres[soort]).catch(() => [])));
   const tips = kiesKijktips(omEnOm(films, series), opLijst, dag, aantal);
@@ -157,7 +158,8 @@ export async function kijktipsVanDag({ titels, diensten, dag, haalGenres, haalTo
 export async function nieuwVoorJou({ titels, diensten, dag, haalGenres, haalNieuw }) {
   const opgeslagen = lees('nieuwVoorJou', { dag: '', keuzes: [], getoond: [] });
   // Tips van vóór de Engelse titels (in Chinese of Koreaanse tekens): opnieuw kiezen.
-  const stand = { ...opgeslagen, keuzes: (opgeslagen.keuzes ?? []).filter((t) => !heeftAnderSchrift(t.titel)) };
+  // En tips van vóór het taalfilter (zonder 'taal') ook.
+  const stand = { ...opgeslagen, keuzes: (opgeslagen.keuzes ?? []).filter((t) => !heeftAnderSchrift(t.titel) && 'taal' in t) };
   const opLijst = new Set(titels.map(titelSleutel));
   // Al drie tips voor vandaag die niet op je lijst staan: die, zonder opnieuw te vragen.
   const bewaard = kiesMeerVanDag([], opLijst, dag, stand);

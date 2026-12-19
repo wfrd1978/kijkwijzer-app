@@ -91,7 +91,8 @@ export async function haalF1({ fetcher = fetch } = {}) {
 
 // Mijn sportzenders: welke zenders en diensten je hebt, om te laten zien wat jij live kunt volgen.
 // Je kiest ze zelf in Instellingen; ze staan op de telefoon en gaan mee in de backup.
-export const SPORTZENDERS = ['NOS', 'ESPN', 'Viaplay', 'Ziggo Sport', 'HBO Max'];
+// Eurosport (december 2026): de tv-zender Eurosport 1 en 2 in een zenderpakket; dezelfde sport staat ook op HBO Max.
+export const SPORTZENDERS = ['NOS', 'ESPN', 'Viaplay', 'Ziggo Sport', 'HBO Max', 'Eurosport'];
 const MIJN_ZENDERS = 'sportzenders';
 
 // Waar je ziet op welk kanaal iets komt (bij Ziggo Sport: kanaal 1 tot en met 6).

@@ -54,12 +54,15 @@ export function koersDatum(k) {
 // ook de Superprestige, de X²O Trofee, de HG Cross (voorheen Exact Cross), het NK en het WK.
 // Bronnen: UCI-kalender via Domestique en Cyclingnews (wereldbeker); voor de rest de kalenders van
 // Velozine (bijgewerkt 11 december 2026), Wielerkrant en Wikipedia, die met elkaar overeenkomen.
-// Zenders in Nederland: wereldbeker HBO Max (Eurosport), de NOS een deel; de andere crossen meestal
-// Eurosport/HBO Max, maar niet elke cross (onder voorbehoud); NK en WK bij de NOS.
+// Zenders in Nederland (Velozine, bijgewerkt 18 december 2026): de wereldbeker live op Eurosport 1 en
+// HBO Max (Warner Bros. Discovery heeft de rechten), de NOS soms; de HG Cross live bij Eurosport; de
+// Superprestige en X²O Trofee 'regelmatig' of 'soms' bij Eurosport (onder voorbehoud); NK en WK bij de NOS.
 // MTB: HBO Max nog niet bevestigd. Gecontroleerd december 2026.
-const VELD_ZENDERS = [{ naam: 'HBO Max', zeker: true }, { naam: 'NOS', zeker: false }];
-const CROSS_ZENDERS = [{ naam: 'HBO Max', zeker: false }];
-const KAMPIOEN_ZENDERS = [{ naam: 'NOS', zeker: true }, { naam: 'HBO Max', zeker: false }];
+const EUROSPORT = (zeker) => ({ naam: 'Eurosport', kanaal: 'Eurosport 1', zeker });
+const VELD_ZENDERS = [EUROSPORT(true), { naam: 'HBO Max', zeker: true }, { naam: 'NOS', zeker: false }];
+const CROSS_ZENDERS = [EUROSPORT(false), { naam: 'HBO Max', zeker: false }];
+const HG_ZENDERS = [EUROSPORT(true), { naam: 'HBO Max', zeker: true }];
+const KAMPIOEN_ZENDERS = [{ naam: 'NOS', zeker: true }, EUROSPORT(false), { naam: 'HBO Max', zeker: false }];
 const WERELDBEKER = [
   ['Ostrava', '2026-11-27'], ['Tábor', '2026-11-29'], ['Glasgow', '2026-12-13'], ['Antwerpen', '2026-12-19'],
   ['Koksijde', '2026-12-20'], ['Gavere', '2026-12-26'], ['Namen', '2026-12-27'], ['Besançon', '2026-12-29'],
@@ -79,7 +82,7 @@ const ANDERE_CROSSEN = [
   ['Gullegem', '2027-01-02', 'Superprestige'], ['Parkcross Maldegem', '2027-02-03', 'HG Cross'],
   ['Krawatencross Lille', '2027-02-07', 'X²O Trofee'], ['Waaslandcross Sint-Niklaas', '2027-02-13', 'HG Cross'],
   ['Brussels Universities Cross', '2027-02-14', 'X²O Trofee'],
-].map(([naam, van, klassement]) => ({ naam, van, soort: `${klassement} veldrijden`, zenders: CROSS_ZENDERS }));
+].map(([naam, van, klassement]) => ({ naam, van, soort: `${klassement} veldrijden`, zenders: klassement === 'HG Cross' ? HG_ZENDERS : CROSS_ZENDERS }));
 const KAMPIOENSCHAPPEN = [
   { naam: 'NK veldrijden (Gemert)', van: '2027-01-09', tot: '2027-01-10', soort: 'Nederlands kampioenschap', zenders: KAMPIOEN_ZENDERS },
   { naam: 'WK veldrijden (Oostende)', van: '2027-01-29', tot: '2027-01-31', soort: 'Wereldkampioenschap', zenders: KAMPIOEN_ZENDERS },

@@ -17,7 +17,8 @@ export const SFEREN = {
   waargebeurd: { naam: 'Waargebeurd', film: [], serie: [], woord: 'based on true story' },
   docu: { naam: 'Documentaire', film: [99], serie: [99] },
   eng: { naam: 'Eng', film: [27], serie: [9648] },
-  geschiedenis: { naam: 'Geschiedenis', film: [36, 10752], serie: [10768] },
+  geschiedenis: { naam: 'Geschiedenis', film: [36], serie: [10768] },
+  oorlog: { naam: 'Oorlog', film: [10752], serie: [10768] },
 };
 
 export const SOORT_KEUZES = { beide: 'Allebei', film: 'Film', serie: 'Serie' };
@@ -41,7 +42,8 @@ const WOORDEN = [
   [['romantisch', 'romantiek', 'liefde', 'romcom'], { sfeer: 'romantisch' }],
   [['waargebeurd', 'echt gebeurd', 'waar gebeurd', 'biografie'], { sfeer: 'waargebeurd' }],
   [['documentaire', 'docu'], { sfeer: 'docu' }],
-  [['oorlog', 'geschiedenis', 'historisch'], { sfeer: 'geschiedenis' }],
+  [['oorlog', 'wereldoorlog', 'wo2', 'wo ii', 'verzet'], { sfeer: 'oorlog' }],
+  [['geschiedenis', 'historisch'], { sfeer: 'geschiedenis' }],
   [['nieuw', 'recent'], { periode: 'nieuw' }],
   [['klassieker', 'oud'], { periode: 'klassiek' }],
   [['serie'], { soort: 'serie' }],

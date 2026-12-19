@@ -27,7 +27,7 @@ import { verhalenVoorJou, SPORT_NAAM, vers } from './verhalen.js';
 import { SERIES, leesMotorKeuzes, zetMotorKeuzes, komendeMotorraces, isTraining, f1Volgen, zetF1Volgen } from './motorsport.js';
 import { bronVoor, inLiveVenster, vanVandaagNog, uitOpenLigaDB, uitEspn, uitTsdb, vindStand, standTekst } from './live.js';
 import { SFEREN, SOORT_KEUZES, VOOR_WIE, PERIODES, maakVraag, genresVoor, periodeGrenzen, smaakUitOordeel, weegUitkomsten, begrepen } from './opmaat.js';
-import { nieuwVoorJou, kijktipsVanDag, GENRE_NAMEN, bekendeGenres, vulGenresAan } from './nieuw.js';
+import { nieuwVoorJou, kijktipsVanDag, GENRE_NAMEN, bekendeGenres, vulGenresAan, onthoudGenres } from './nieuw.js';
 import { vanavond, lijstOpNpo, npoLink, TV_GENRES, leesTvVoorkeuren, zetTvVoorkeuren, omroepenIn, metKorteNamen } from './tv.js';
 import { leesAfleveringen, werkAfleveringenBij, afleveringenOp, afleveringenNa, afleveringKort } from './afleveringen.js';
 import { KEUZES, leesKeuzes, zetKeuze, zetAlleKeuzes, keuzeVan, nieuwBijJou, verdeelDiensten, doorklikLink, beperkDiensten } from './diensten.js';
@@ -2011,9 +2011,10 @@ async function toonFilms() {
   // Zoeken: eerst wat al op je lijst staat (meteen), daarna nieuwe titels en acteurs bij TMDB.
   const tekenZoek = () => {
     if (!document.getElementById('eigen-vondsten')) vak.innerHTML = '<div id="eigen-vondsten"></div><div id="resultaten"></div>';
-    const eigen = sorteerTitels(filterTitels(titels, { zoek: filmsZoek }), 'titel');
+    const genres = bekendeGenres();
+    const eigen = sorteerTitels(filterTitels(titels, { zoek: filmsZoek, genresVan: (t) => genres[titelSleutel(t)] }), 'titel');
     document.getElementById('eigen-vondsten').innerHTML = eigen.length
-      ? `<p class="label zoek-kop">In je lijst</p><ul class="lijst">${eigen.slice(0, 20).map((t) => titelRegel(t, filmsZoek)).join('')}</ul>`
+      ? `<p class="label zoek-kop">In je lijst</p><ul class="lijst">${eigen.slice(0, 50).map((t) => titelRegel(t, filmsZoek)).join('')}</ul>`
       : leesSleutel()
         ? ''
         : `<p class="leeg">Niets gevonden in je lijst. Om ook nieuwe titels te zoeken, plak eerst je TMDB-sleutel in <a href="#/instellingen">Instellingen</a>.</p>`;
@@ -2496,6 +2497,69 @@ async function verversDiensten(titel, bewaar, nr) {
   if (vak()) vak().innerHTML = dienstenHtml(titel);
 }
 
+// Kijkwijzer-leeftijd en genres onder de titel. Tik op een genre: alles uit dat genre in Mijn lijst.
+const LEEFTIJD_UITLEG = { AL: 'Alle leeftijden' };
+// Een waardering als 7,8 (Nederlandse komma, altijd één decimaal).
+const cijfer = (n) => n.toFixed(1).replace('.', ',');
+function titelInfoHtml(titel) {
+  const genres = [...new Set((bekendeGenres()[titelSleutel(titel)] ?? []).map((g) => categorieenVan([g])[0]).filter(Boolean))];
+  const l = titel.leeftijd;
+  const leeftijd = l
+    ? `<span class="leeftijd leeftijd-${veilig(l)}" title="Kijkwijzer: ${veilig(LEEFTIJD_UITLEG[l] ?? `${l} jaar en ouder`)}" aria-label="Kijkwijzer: ${veilig(LEEFTIJD_UITLEG[l] ?? `${l} jaar en ouder`)}">${veilig(l)}</span>`
+    : '';
+  const w = titel.waardering;
+  const waardering = w
+    ? `<span class="waardering" aria-label="Waardering van TMDB-gebruikers: ${cijfer(w.score)} van 10, ${w.stemmen} stemmen">★ ${cijfer(w.score)} <small>TMDB</small></span>`
+    : '';
+  if (!leeftijd && !waardering && !genres.length) return '';
+  return `${leeftijd}${waardering}${genres.map((g) => `<button class="categorie" data-genre="${veilig(g)}">${veilig(g)}</button>`).join('')}`;
+}
+
+// --- Meer zoals dit: films of series die op deze titel lijken (aanbevelingen en 'vergelijkbaar' van TMDB) ---
+const MAX_LIJKT_OP = 12;
+const lijktOpGeladen = new Map(); // zolang de app open is, zodat terugkomen meteen gaat
+let lijktOpScroll = 0;
+
+function kiesLijktOp(kandidaten, titel, max = MAX_LIJKT_OP) {
+  const gezien = new Set([titelSleutel(titel)]);
+  return kandidaten.filter((t) => {
+    const k = titelSleutel(t);
+    if (gezien.has(k) || t.stemmen < 20) return false;
+    gezien.add(k);
+    return true;
+  }).slice(0, max);
+}
+
+async function toonLijktOp(titel, nr, terugNaarPlek) {
+  const vak = () => (nr === schermNr ? document.getElementById('lijkt-op') : null);
+  if (!leesSleutel()) return;
+  const sleutel = titelSleutel(titel);
+  let lijst = lijktOpGeladen.get(sleutel);
+  if (!lijst) {
+    try {
+      lijst = kiesLijktOp(await haalLijktOp(titel.soort, titel.tmdbId), titel);
+      lijktOpGeladen.set(sleutel, lijst);
+    } catch {
+      return; // Geen verbinding: dan staat de rij er niet.
+    }
+  }
+  const opLijst = new Map((await alleTitels()).map((t) => [titelSleutel(t), t]));
+  if (!vak() || !lijst.length) return;
+  // Het hoofdgenre: het eerste dat TMDB noemt.
+  const onder = (t) =>
+    [t.jaar, (t.genreIds ?? []).map((g) => categorieenVan([g])[0]).find(Boolean), t.score && t.stemmen >= 10 ? `★ ${cijfer(t.score)}` : '']
+      .filter(Boolean).map(veilig).join(' · ') || '&nbsp;';
+  vak().innerHTML = `<p class="label">Meer zoals dit</p>${rasterHtml(lijst, opLijst, onder)}`;
+  vak().querySelectorAll('.raster-titel').forEach((knop) =>
+    knop.addEventListener('click', () => {
+      lijktOpScroll = window.scrollY;
+      const t = lijst[Number(knop.dataset.i)];
+      toonBevestigen(t, opLijst.get(titelSleutel(t)), { naam: titel.titel, toon: () => toonTitel(titel.id, { terugNaarPlek: true }) });
+    })
+  );
+  if (terugNaarPlek) window.scrollTo(0, lijktOpScroll);
+}
+
 // --- Trailer en acteurs ---
 
 function extraHtml(titel) {
@@ -2550,15 +2614,21 @@ async function verversExtra(titel, bewaar, nr) {
   // Titels van vóór de voorplaat (zonder 'achtergrond') worden één keer extra bijgewerkt.
   // Series van vóór stap 15 (zonder seizoenen) ook.
   // Zonder acteurs (bijvoorbeeld omdat TMDB ze eerder even niet gaf) opnieuw proberen, hooguit één keer per dag.
-  const compleet = 'achtergrond' in titel && (titel.soort !== 'serie' || 'seizoenen' in titel) && (titel.acteurs?.length || titel.extraOp === vandaag());
+  // Titels van vóór de leeftijd en waardering (zonder 'waardering') ook één keer.
+  const compleet = 'achtergrond' in titel && 'waardering' in titel && (titel.soort !== 'serie' || 'seizoenen' in titel) && (titel.acteurs?.length || titel.extraOp === vandaag());
   if (titel.extraOp && compleet && dagenSinds(new Date(titel.extraOp)) < EXTRA_VERVERS_DAGEN) return;
   try {
-    await bewaar({ ...(await haalTrailerEnActeurs(titel.soort, titel.tmdbId)), extraOp: vandaag() });
+    // De genres staan apart (niet bij je titels en niet in de backup), net als in Mijn lijst.
+    const { genreIds, ...extra } = await haalTrailerEnActeurs(titel.soort, titel.tmdbId);
+    onthoudGenres(titelSleutel(titel), genreIds);
+    await bewaar({ ...extra, extraOp: vandaag() });
   } catch {
     return; // Geen verbinding: dan de volgende keer.
   }
   if (nr !== schermNr) return;
   document.getElementById('extra').innerHTML = extraHtml(titel);
+  const info = document.getElementById('titel-info');
+  if (info) info.innerHTML = titelInfoHtml(titel);
   toonTitel.tekenVoortgang?.();
 }
 
@@ -4260,7 +4330,7 @@ async function toonActeur(id, { terugNaarPlek = false } = {}) {
 
 // --- Eén titel van je lijst ---
 
-async function toonTitel(id, { naarSterren = false } = {}) {
+async function toonTitel(id, { naarSterren = false, terugNaarPlek = false } = {}) {
   const nr = schermNr;
   const titel = await haalTitel(id);
   if (nr !== schermNr) return;
@@ -4295,6 +4365,7 @@ async function toonTitel(id, { naarSterren = false } = {}) {
       ${posterHtml(titel, 'poster-groot')}
       <h2>${veilig(titel.titel)}</h2>
       <p>${soortJaar(titel)}${titel.origineel && titel.origineel !== titel.titel ? ` · ${veilig(titel.origineel)}` : ''}</p>
+      <div class="titel-info" id="titel-info">${titelInfoHtml(titel)}</div>
       ${titel.beschrijving ? `<p class="beschrijving">${veilig(titel.beschrijving)}</p>` : ''}
 
       <div class="mijn-blok">
@@ -4325,6 +4396,8 @@ async function toonTitel(id, { naarSterren = false } = {}) {
       <div id="diensten" class="diensten">${dienstenHtml(titel, true)}</div>
 
       <div id="extra">${extraHtml(titel)}</div>
+
+      <div id="lijkt-op"></div>
 
       <button class="verwijder" id="verwijder">Verwijder van mijn lijst</button>
     </section>
@@ -4357,8 +4430,21 @@ async function toonTitel(id, { naarSterren = false } = {}) {
   if (titel.nieuwBij?.length) bewaar({ nieuwBij: [] });
   verversDiensten(titel, bewaar, nr);
   verversExtra(titel, bewaar, nr);
+  toonLijktOp(titel, nr, terugNaarPlek);
   document.getElementById('extra').addEventListener('click', (e) => {
     if (e.target.closest('#trailer-start')) speelTrailer(titel.trailer);
+  });
+  document.getElementById('titel-info').addEventListener('click', (e) => {
+    const knop = e.target.closest('[data-genre]');
+    if (!knop) return;
+    // Naar het deel van Mijn lijst waar deze titel staat, met dat genre gekozen.
+    filmsTab = isAfgerond(titel) ? 'gezien' : 'wil';
+    bewaarKeuze('filmsTab', filmsTab);
+    soort = 'alle';
+    bewaarKeuze('soort', soort);
+    categorie = knop.dataset.genre;
+    filmsZoek = '';
+    location.hash = '#/films';
   });
 
   document.getElementById('statussen').addEventListener('click', async (e) => {

@@ -91,6 +91,12 @@ function bewaarGenres(nieuw, opLijst) {
   zet('genresPerTitel', alles);
 }
 
+// De genres van één titel bewaren, opgehaald op de titelpagina.
+export function onthoudGenres(sleutel, ids) {
+  if (!ids?.length) return;
+  zet('genresPerTitel', { ...lees('genresPerTitel', {}), [sleutel]: ids });
+}
+
 // De bekende genres per titel (voor de categorieën in Mijn lijst).
 export function bekendeGenres() {
   return lees('genresPerTitel', {});

@@ -203,6 +203,20 @@ a.titel { text-decoration: none; }
 .bevestig h2 { margin: 0 0 4px; font-family: var(--schreef); font-weight: 700; font-size: 1.6rem; line-height: 1.2; text-align: center; }
 .bevestig > p { margin: 0; text-align: center; color: var(--zacht); }
 .bevestig .reden { color: var(--accent); font-weight: 600; margin-top: 10px; }
+/* Kijkwijzer-leeftijd en genres onder de titel */
+.titel-info { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin-top: 12px; }
+.titel-info:empty { display: none; }
+.leeftijd {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 30px; padding: 0 6px;
+  border-radius: 6px; background: var(--tekst); color: var(--bg); font-weight: 800; font-size: 0.9rem; letter-spacing: 0.02em;
+}
+.waardering {
+  display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 10px; border-radius: 6px;
+  border: 1px solid var(--lijn); background: var(--vlak); color: var(--tekst); font-weight: 700; font-size: 0.9rem;
+}
+.waardering small { color: var(--zacht); font-weight: 600; font-size: 0.7rem; letter-spacing: 0.04em; }
+.leeftijd-AL { background: #3f9b3a; color: #fff; }
+.leeftijd-16, .leeftijd-18 { background: #c62828; color: #fff; }
 .bevestig .beschrijving { text-align: left; color: var(--tekst); margin-top: 18px; line-height: 1.5; }
 .bevestig .hoofdknop { margin-top: 24px; }
 .bevestig .label {

@@ -81,12 +81,13 @@ const zoekwoorden = (zoek) => kaal(zoek).split(/\s+/).filter(Boolean);
 const acteursnamen = (t) => (t.acteurs ?? []).map((a) => a.naam).join(' ');
 
 // Zoekt in titel, originele titel, notitie (zo vind je ook 'tip van …') en acteurs.
-export function filterTitels(titels, { tab = 'Alles', soort = 'alle', zoek = '' } = {}) {
+// Met 'genresVan' (de genrenummers van een titel) vind je ook op genre, zoals 'komedie'.
+export function filterTitels(titels, { tab = 'Alles', soort = 'alle', zoek = '', genresVan = () => [] } = {}) {
   const woorden = zoekwoorden(zoek);
   return titels.filter((t) => {
     if (tab !== 'Alles' && t.status !== tab) return false;
     if (soort !== 'alle' && t.soort !== soort) return false;
-    const tekst = kaal(`${t.titel} ${t.origineel} ${t.notitie} ${acteursnamen(t)}`);
+    const tekst = kaal(`${t.titel} ${t.origineel} ${t.notitie} ${acteursnamen(t)} ${categorieenVan(genresVan(t) ?? []).join(' ')}`);
     return woorden.every((w) => tekst.includes(w));
   });
 }

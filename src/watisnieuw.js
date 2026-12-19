@@ -37,7 +37,7 @@ const SCHERMEN = () => [
     label: 'Films en series',
     titel: 'Leeftijd, waardering en genre',
     tekst: 'Op de pagina van een film of serie zie je nu de <b>leeftijd volgens de Kijkwijzer</b> (AL, 6, 9, 12, 14, 16 of 18) en de <b>waardering</b> van kijkers bij TMDB. De <b>genres</b> staan erbij: tik op een genre en je ziet alles uit dat genre in je lijst. Je kunt ook een genre typen in het zoekveld, zoals <b>komedie</b>.',
-    waar: 'Mijn lijst → tik op een film of serie',
+    waar: 'Films & series → tik op een film of serie',
     beeld: `
       <div class="wn-schets" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px">
         <span class="leeftijd">12</span>

@@ -760,7 +760,8 @@ function toonBevestigen(t, alOpLijst, terug = { naam: 'Mijn lijst', toon: () => 
 }
 
 // Een raster met posters (Ontdekken, acteurs). 'onder' is een extra regel per titel, zoals een rol.
-function rasterHtml(titels, opLijst, onder = (t) => (t.jaar ? veilig(t.jaar) : '&nbsp;')) {
+// 'dienst': waar je hem kunt kijken (bij jouw diensten), als los labeltje onder de tekst.
+function rasterHtml(titels, opLijst, onder = (t) => (t.jaar ? veilig(t.jaar) : '&nbsp;'), dienst = () => '') {
   return `<ul class="raster">${titels
     .map(
       (t, i) => `
@@ -769,6 +770,7 @@ function rasterHtml(titels, opLijst, onder = (t) => (t.jaar ? veilig(t.jaar) : '
         ${opLijst.has(titelSleutel(t)) ? `<span class="raster-label">${veilig(opLijst.get(titelSleutel(t)).status ?? 'Op je lijst')}</span>` : ''}
         <strong>${veilig(t.titel)}</strong>
         <span>${onder(t)}</span>
+        ${dienst(t) ? `<span class="raster-dienst">${veilig(dienst(t))}</span>` : ''}
       </button></li>`
     )
     .join('')}</ul>`;
@@ -1987,7 +1989,7 @@ async function toonFilms() {
   const titels = await alleTitels();
   if (nr !== schermNr) return;
   app.innerHTML = `
-    ${schermKop('Mijn lijst', aantalTekst(titels.length) + ' · films en series', '', { balk: true })}
+    ${schermKop('Films & series', '', '', { balk: true })}
     <form class="films-zoek" id="films-zoek-form" role="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
       <input id="films-zoek" type="search" placeholder="Zoek een film of serie" autocomplete="off" enterkeyhint="search" value="${veilig(filmsZoek)}" aria-label="Zoek een film, serie of acteur" />
@@ -1999,6 +2001,7 @@ async function toonFilms() {
       <span class="ontdek-posters" id="ontdek-posters" aria-hidden="true"></span>
       <span class="ontdek-pijl" aria-hidden="true">›</span>
     </a>
+    <div class="blok-kop lijst-kop" id="lijst-kop"><h2 class="vak-kop">Mijn lijst</h2><span class="zacht" id="lijst-aantal">${aantalTekst(titels.length)}</span></div>
     <div class="segment tabs-lijn" id="films-tabs" role="tablist">${Object.entries(FILMS_TABS)
       .map(([k, naam]) => `<button role="tab" aria-selected="${k === filmsTab}" data-tab="${k}">${naam} <span class="tab-aantal" data-aantal="${k}">${titels.filter((t) => LIJST_STATUSSEN[k].includes(t.status)).length}</span></button>`)
       .join('')}</div>
@@ -2024,13 +2027,14 @@ async function toonFilms() {
     for (const k of Object.keys(FILMS_TABS)) {
       document.querySelector(`[data-aantal="${k}"]`).textContent = titels.filter((t) => LIJST_STATUSSEN[k].includes(t.status)).length;
     }
-    const kop = document.querySelector('.schermkop-boven');
-    if (kop) kop.textContent = `${aantalTekst(titels.length)} · films en series`;
+    const aantal = document.getElementById('lijst-aantal');
+    if (aantal) aantal.textContent = aantalTekst(titels.length);
     toonLijstTab(vak, filmsTab, titels, naWijziging);
   };
   const tekenVak = () => {
     const zoekt = Boolean(filmsZoek.trim());
     segment.hidden = zoekt;
+    document.getElementById('lijst-kop').hidden = zoekt;
     document.getElementById('ontdek-link').hidden = zoekt;
     if (zoekt) tekenZoek();
     else toonLijstTab(vak, filmsTab, titels, naWijziging);
@@ -2071,6 +2075,7 @@ async function toonFilms() {
     }
     tekenZoek();
     segment.hidden = true;
+    document.getElementById('lijst-kop').hidden = true;
     document.getElementById('ontdek-link').hidden = true;
     if (leesSleutel()) wacht = setTimeout(() => zoek(filmsZoek), 400);
   });
@@ -2263,7 +2268,7 @@ async function tekenOpMaatUit() {
     <p class="opmaat-begrepen"><b>Gezocht op</b> ${veilig(uitleg || 'alles')}</p>
     ${
       titels.length
-        ? `${rasterHtml(titels, opLijst, (t) => [t.reden || t.jaar, t.bijJou?.[0]].filter(Boolean).map(veilig).join(' · ') || '&nbsp;')}${BRON}`
+        ? `${rasterHtml(titels, opLijst, (t) => veilig(t.reden || t.jaar || '') || '&nbsp;', (t) => t.bijJou?.[0])}${BRON}`
         : '<p class="leeg">Niets gevonden. Kies wat minder, of probeer andere woorden.</p>'
     }`;
   vak.querySelectorAll('.raster-titel').forEach((knop) =>
@@ -2408,7 +2413,7 @@ async function toonOntdekken({ terugNaarPlek = false } = {}) {
   const metMeer = ontdekBron !== 'tips' && stand.pagina < 5;
   const teken = () => {
     vak.innerHTML = stand.titels.length
-      ? `${rasterHtml(stand.titels, opLijst, (t) => [t.jaar, t.bijJou?.[0]].filter(Boolean).map(veilig).join(' · ') || '&nbsp;')}
+      ? `${rasterHtml(stand.titels, opLijst, undefined, (t) => t.bijJou?.[0])}
          ${metMeer ? '<button class="tweede-knop" id="meer">Meer laden</button>' : ''}
          ${ontdekBron === 'diensten' ? JUSTWATCH : ''}${BRON}`
       : `<p class="leeg">${ontdekBron === 'tips' ? 'Nog geen tips gevonden. Geef meer titels 4 of 5 sterren.' : 'Niets gevonden.'}</p>`;

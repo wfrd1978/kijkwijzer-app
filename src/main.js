@@ -2101,7 +2101,9 @@ function keuzeRij(naam, opties, gekozen, meer = false) {
     .join('')}</div>`;
 }
 
-function toonOpMaat() {
+// Waar je was in de uitkomsten, om na het bekijken van een titel daar terug te komen.
+let opMaatScroll = 0;
+function toonOpMaat({ terugNaarPlek = false } = {}) {
   const nr = schermNr;
   const k = opMaat.keuzes;
   const heeftDiensten = eigenDiensten().length > 0;
@@ -2176,7 +2178,25 @@ function toonOpMaat() {
     k.diensten = Boolean(document.getElementById('opmaat-diensten')?.checked);
     await zoekOpMaat(nr);
   });
-  if (opMaat.uitkomst) tekenOpMaatUit();
+  if (opMaat.uitkomst) tekenOpMaatUit().then(() => terugNaarPlek && nr === schermNr && window.scrollTo(0, opMaatScroll));
+}
+
+// Houdt alleen titels over die met een van jouw abonnementen (of gratis bij een van jouw diensten)
+// te zien zijn, volgens de Nederlandse streaminginformatie van TMDB. Telkens acht tegelijk, tot er
+// genoeg zijn. Elke titel krijgt de naam van de dienst erbij.
+async function alleenBijJou(titels, eigen, max, nogNodig = () => true) {
+  const mijn = new Set(eigen);
+  const uit = [];
+  for (let i = 0; i < titels.length && uit.length < max && i < 96 && nogNodig(); i += 8) {
+    const blok = await Promise.all(
+      titels.slice(i, i + 8).map((t) => haalDiensten(t.soort, t.tmdbId).then((d) => ({ t, d }), () => ({ t, d: null })))
+    );
+    for (const { t, d } of blok) {
+      const bij = [...(d?.abonnement ?? []), ...(d?.gratis ?? [])].filter((x) => mijn.has(x.id));
+      if (bij.length) uit.push({ ...t, bijJou: [...new Set(bij.map((x) => x.naam))] });
+    }
+  }
+  return uit.slice(0, max);
 }
 
 // Zoeken bij TMDB en wegen met je eigen oordeel.
@@ -2217,9 +2237,12 @@ async function zoekOpMaat(nr) {
     const titels = await alleTitels();
     const genres = bekendeGenres();
     const smaak = smaakUitOordeel(titels, (t) => genres[titelSleutel(t)]);
-    const uit = weegUitkomsten(kandidaten, vraag, { opLijst: new Set(titels.map(titelSleutel)), smaak, zoals });
+    const gewogen = weegUitkomsten(kandidaten, vraag, { opLijst: new Set(titels.map(titelSleutel)), smaak, zoals });
+    // Alleen bij jouw diensten: het filter van TMDB is ruim (huren telt soms mee, en 'zoals …' wordt
+    // niet gefilterd). Daarom per titel nakijken waar hij echt te zien is.
+    const uit = diensten.length ? await alleenBijJou(gewogen, diensten, 24, () => nr === schermNr) : gewogen.slice(0, 24);
     if (nr !== schermNr) return;
-    opMaat.uitkomst = { titels: uit.slice(0, 24), uitleg: begrepen(vraag, zoals) };
+    opMaat.uitkomst = { titels: uit, uitleg: begrepen(vraag, zoals) };
     tekenOpMaatUit();
     document.getElementById('opmaat-uit')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (fout) {
@@ -2240,13 +2263,14 @@ async function tekenOpMaatUit() {
     <p class="opmaat-begrepen"><b>Gezocht op</b> ${veilig(uitleg || 'alles')}</p>
     ${
       titels.length
-        ? `${rasterHtml(titels, opLijst, (t) => veilig(t.reden || t.jaar || '') || '&nbsp;')}${BRON}`
+        ? `${rasterHtml(titels, opLijst, (t) => [t.reden || t.jaar, t.bijJou?.[0]].filter(Boolean).map(veilig).join(' · ') || '&nbsp;')}${BRON}`
         : '<p class="leeg">Niets gevonden. Kies wat minder, of probeer andere woorden.</p>'
     }`;
   vak.querySelectorAll('.raster-titel').forEach((knop) =>
     knop.addEventListener('click', () => {
       const t = titels[Number(knop.dataset.i)];
-      toonBevestigen(t, opLijst.get(titelSleutel(t)), { naam: 'Zoek op maat', toon: () => toonOpMaat() });
+      opMaatScroll = window.scrollY;
+      toonBevestigen(t, opLijst.get(titelSleutel(t)), { naam: 'Zoek op maat', toon: () => toonOpMaat({ terugNaarPlek: true }) });
     })
   );
 }
@@ -2327,12 +2351,14 @@ async function toonOntdekken({ terugNaarPlek = false } = {}) {
   }
 
   // Tips worden opnieuw berekend als je favorieten of je lijst veranderen.
-  const sleutel = `${ontdekSoort}|${ontdekBron}|${eigen.join(',')}|${
+  // ('nagekeken': sinds de controle per titel, zodat een eerder bewaarde, ongefilterde bladzijde niet meer telt.)
+  const sleutel = `${ontdekSoort}|${ontdekBron}|${eigen.join(',')}|${ontdekBron === 'diensten' ? 'nagekeken|' : ''}${
     ontdekBron === 'tips' ? `${favorieten.map((f) => `${f.tmdbId}:${f.sterren}`).join(',')}|${mijnTitels.length}` : ''
   }`;
   const laad = async (pagina) => {
     if (ontdekBron === 'trending') return haalTrending(ontdekSoort, pagina);
-    if (ontdekBron === 'diensten') return haalOpDiensten(ontdekSoort, eigen, pagina);
+    // Het dienstenfilter van TMDB is ruim: per titel nakijken of hij echt bij jouw abonnementen staat.
+    if (ontdekBron === 'diensten') return alleenBijJou(await haalOpDiensten(ontdekSoort, eigen, pagina), eigen, 99, () => nr === schermNr);
     // Lukt het bij één favoriet niet, dan tellen de andere gewoon mee.
     const per = await Promise.all(
       favorieten.map((favoriet) =>
@@ -2382,7 +2408,7 @@ async function toonOntdekken({ terugNaarPlek = false } = {}) {
   const metMeer = ontdekBron !== 'tips' && stand.pagina < 5;
   const teken = () => {
     vak.innerHTML = stand.titels.length
-      ? `${rasterHtml(stand.titels, opLijst)}
+      ? `${rasterHtml(stand.titels, opLijst, (t) => [t.jaar, t.bijJou?.[0]].filter(Boolean).map(veilig).join(' · ') || '&nbsp;')}
          ${metMeer ? '<button class="tweede-knop" id="meer">Meer laden</button>' : ''}
          ${ontdekBron === 'diensten' ? JUSTWATCH : ''}${BRON}`
       : `<p class="leeg">${ontdekBron === 'tips' ? 'Nog geen tips gevonden. Geef meer titels 4 of 5 sterren.' : 'Niets gevonden.'}</p>`;

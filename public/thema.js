@@ -7,6 +7,7 @@
   // De gewone leesfunctie bewaren: src/opslag.js zet er later zelf 'app:' voor, en dan zou
   // hier 'app:app:weergave' gelezen worden.
   var lees = Storage.prototype.getItem;
+  var schrijf = Storage.prototype.setItem;
 
   function keuze() {
     try {
@@ -32,6 +33,13 @@
   }
 
   toepassen();
+  // De openingsanimatie één keer per dag: heb je hem vandaag al gezien, dan opent de app meteen.
+  try {
+    var d = new Date();
+    var dag = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+    if (lees.call(localStorage, 'app:openingGezien') === dag) document.documentElement.classList.add('geen-opening');
+    else schrijf.call(localStorage, 'app:openingGezien', dag);
+  } catch (e) {}
   // Elke minuut even kijken, en als de app weer in beeld komt: zo wisselt hij vanzelf om 20:00 en 7:00.
   setInterval(toepassen, 60000);
   document.addEventListener('visibilitychange', function () {

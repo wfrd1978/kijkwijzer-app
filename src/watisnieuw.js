@@ -20,19 +20,8 @@ export function markeerWatIsNieuw() {
 }
 
 // De schermen. 'beeld' is een kleine nagebouwde schets van het onderdeel (geen echte gegevens).
-// Ronde 2026-12-2: leeftijd, waardering, genres en Meer zoals dit; met een bedankje voor de tips.
+// Ronde 2026-12-2: leeftijd, waardering, genres en Meer zoals dit.
 const SCHERMEN = () => [
-  {
-    label: 'Dank je wel',
-    titel: 'Met dank aan een gebruiker',
-    tekst: 'Hartelijk dank aan gebruiker een gebruiker die met zijn geweldige tips de app <b>wéér</b> een stukje beter heeft gemaakt. Veeg verder en zie wat er veranderd is.',
-    waar: 'Nieuw bij films en series',
-    beeld: `
-      <div class="wn-schets" style="display:grid;place-items:center;min-height:120px">
-        <span style="font-size:5rem;line-height:1">♥</span>
-      </div>`,
-    kleur: ['#ff4d3d', '#5a0f09'],
-  },
   {
     label: 'Films en series',
     titel: 'Leeftijd, waardering en genre',
